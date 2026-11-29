@@ -53,7 +53,7 @@
     "smart": {
       "2026-11-30": 56
     },
-    "rankUscita": 13,
+    "rankUscita": 11,
     "rankVoto": 0
   },
   {
@@ -68,73 +68,30 @@
     },
     "releaseDate": "2026-11-05",
     "showtimes": [
-      "18:40",
-      "21:20"
+      "16:30"
     ],
-    "showtimesDate": "2026-11-29",
+    "showtimesDate": "2026-11-30",
     "days": {
-      "2026-11-29": [
-        "18:40",
-        "21:20"
+      "2026-11-30": [
+        "16:30"
       ]
     },
     "shows": {
-      "2026-11-29": [
+      "2026-11-30": [
         {
-          "time": "18:40",
-          "tags": []
-        },
-        {
-          "time": "21:20",
-          "tags": []
-        }
-      ]
-    },
-    "room": "Sala 6",
-    "vo": false,
-    "url": "https://roma.andromeda.18tickets.it/film/86088",
-    "smart": {
-      "2026-11-29": 53
-    },
-    "rankUscita": 9,
-    "rankVoto": 1
-  },
-  {
-    "title": "Dio ride",
-    "poster": "https://image.tmdb.org/t/p/w185/p5cuENoUviYoK6IBHg2FS4oTRGD.jpg",
-    "rating": 7,
-    "ratings": {
-      "letterboxd": 6.7,
-      "imdb": 7.3,
-      "metacritic": null,
-      "mubi": null
-    },
-    "releaseDate": "2026-10-29",
-    "showtimes": [
-      "18:50"
-    ],
-    "showtimesDate": "2026-11-29",
-    "days": {
-      "2026-11-29": [
-        "18:50"
-      ]
-    },
-    "shows": {
-      "2026-11-29": [
-        {
-          "time": "18:50",
+          "time": "16:30",
           "tags": []
         }
       ]
     },
     "room": null,
     "vo": false,
-    "url": "https://roma.andromeda.18tickets.it/film/88991",
+    "url": "https://roma.andromeda.18tickets.it/film/86088",
     "smart": {
-      "2026-11-29": 42
+      "2026-11-30": 46
     },
-    "rankUscita": 11,
-    "rankVoto": 2
+    "rankUscita": 8,
+    "rankVoto": 1
   },
   {
     "title": "Hunger Games - L'alba sulla mietitura",
@@ -151,15 +108,15 @@
       "17:30",
       "21:00"
     ],
-    "showtimesDate": "2026-11-29",
+    "showtimesDate": "2026-11-30",
     "days": {
-      "2026-11-29": [
+      "2026-11-30": [
         "17:30",
         "21:00"
       ]
     },
     "shows": {
-      "2026-11-29": [
+      "2026-11-30": [
         {
           "time": "17:30",
           "tags": []
@@ -174,10 +131,10 @@
     "vo": false,
     "url": "https://roma.andromeda.18tickets.it/film/92557",
     "smart": {
-      "2026-11-29": 58
+      "2026-11-30": 58
     },
-    "rankUscita": 5,
-    "rankVoto": 3
+    "rankUscita": 4,
+    "rankVoto": 2
   },
   {
     "title": "Il fuoco che ti porti dentro",
@@ -191,36 +148,30 @@
     },
     "releaseDate": "2026-11-19",
     "showtimes": [
-      "15:20",
-      "17:10"
+      "16:45"
     ],
-    "showtimesDate": "2026-11-29",
+    "showtimesDate": "2026-11-30",
     "days": {
-      "2026-11-29": [
-        "15:20",
-        "17:10"
+      "2026-11-30": [
+        "16:45"
       ]
     },
     "shows": {
-      "2026-11-29": [
+      "2026-11-30": [
         {
-          "time": "15:20",
-          "tags": []
-        },
-        {
-          "time": "17:10",
+          "time": "16:45",
           "tags": []
         }
       ]
     },
-    "room": "Sala 8",
+    "room": null,
     "vo": false,
     "url": "https://roma.andromeda.18tickets.it/film/93974",
     "smart": {
-      "2026-11-29": 57
+      "2026-11-30": 50
     },
-    "rankUscita": 6,
-    "rankVoto": 4
+    "rankUscita": 5,
+    "rankVoto": 3
   },
   {
     "title": "La vita da grandi",
@@ -256,8 +207,8 @@
     "smart": {
       "2026-12-02": 47
     },
-    "rankUscita": 12,
-    "rankVoto": 5
+    "rankUscita": 10,
+    "rankVoto": 4
   },
   {
     "title": "Il rumore delle cose nuove",
@@ -271,20 +222,20 @@
     },
     "releaseDate": "2026-11-12",
     "showtimes": [
-      "16:20",
+      "18:45",
       "21:20"
     ],
-    "showtimesDate": "2026-11-29",
+    "showtimesDate": "2026-11-30",
     "days": {
-      "2026-11-29": [
-        "16:20",
+      "2026-11-30": [
+        "18:45",
         "21:20"
       ]
     },
     "shows": {
-      "2026-11-29": [
+      "2026-11-30": [
         {
-          "time": "16:20",
+          "time": "18:45",
           "tags": []
         },
         {
@@ -297,10 +248,10 @@
     "vo": false,
     "url": "https://roma.andromeda.18tickets.it/film/89849",
     "smart": {
-      "2026-11-29": 48
+      "2026-11-30": 48
     },
-    "rankUscita": 7,
-    "rankVoto": 6
+    "rankUscita": 6,
+    "rankVoto": 5
   },
   {
     "title": "Hexe - Il regno delle streghe",
@@ -314,32 +265,20 @@
     },
     "releaseDate": "2026-11-26",
     "showtimes": [
-      "15:20",
-      "16:20",
-      "17:30",
+      "17:00",
       "18:30"
     ],
-    "showtimesDate": "2026-11-29",
+    "showtimesDate": "2026-11-30",
     "days": {
-      "2026-11-29": [
-        "15:20",
-        "16:20",
-        "17:30",
+      "2026-11-30": [
+        "17:00",
         "18:30"
       ]
     },
     "shows": {
-      "2026-11-29": [
+      "2026-11-30": [
         {
-          "time": "15:20",
-          "tags": []
-        },
-        {
-          "time": "16:20",
-          "tags": []
-        },
-        {
-          "time": "17:30",
+          "time": "17:00",
           "tags": []
         },
         {
@@ -352,10 +291,10 @@
     "vo": false,
     "url": "https://roma.andromeda.18tickets.it/film/95592",
     "smart": {
-      "2026-11-29": 69
+      "2026-11-30": 55
     },
     "rankUscita": 0,
-    "rankVoto": 7
+    "rankVoto": 6
   },
   {
     "title": "Scrooge e gli spiriti del Natale",
@@ -369,26 +308,26 @@
     },
     "releaseDate": "2026-11-12",
     "showtimes": [
-      "16:30",
-      "19:30",
+      "16:20",
+      "19:10",
       "21:30"
     ],
-    "showtimesDate": "2026-11-29",
+    "showtimesDate": "2026-11-30",
     "days": {
-      "2026-11-29": [
-        "16:30",
-        "19:30",
+      "2026-11-30": [
+        "16:20",
+        "19:10",
         "21:30"
       ]
     },
     "shows": {
-      "2026-11-29": [
+      "2026-11-30": [
         {
-          "time": "16:30",
+          "time": "16:20",
           "tags": []
         },
         {
-          "time": "19:30",
+          "time": "19:10",
           "tags": []
         },
         {
@@ -401,10 +340,10 @@
     "vo": false,
     "url": "https://roma.andromeda.18tickets.it/film/88595",
     "smart": {
-      "2026-11-29": 49
+      "2026-11-30": 49
     },
-    "rankUscita": 8,
-    "rankVoto": 8
+    "rankUscita": 7,
+    "rankVoto": 7
   },
   {
     "title": "La notte delle fragole",
@@ -418,32 +357,26 @@
     },
     "releaseDate": "2026-11-26",
     "showtimes": [
-      "15:30",
-      "17:20",
-      "19:20",
+      "17:00",
+      "19:00",
       "21:20"
     ],
-    "showtimesDate": "2026-11-29",
+    "showtimesDate": "2026-11-30",
     "days": {
-      "2026-11-29": [
-        "15:30",
-        "17:20",
-        "19:20",
+      "2026-11-30": [
+        "17:00",
+        "19:00",
         "21:20"
       ]
     },
     "shows": {
-      "2026-11-29": [
+      "2026-11-30": [
         {
-          "time": "15:30",
+          "time": "17:00",
           "tags": []
         },
         {
-          "time": "17:20",
-          "tags": []
-        },
-        {
-          "time": "19:20",
+          "time": "19:00",
           "tags": []
         },
         {
@@ -456,10 +389,10 @@
     "vo": false,
     "url": "https://roma.andromeda.18tickets.it/film/93908",
     "smart": {
-      "2026-11-29": 64
+      "2026-11-30": 57
     },
     "rankUscita": 1,
-    "rankVoto": 9
+    "rankVoto": 8
   },
   {
     "title": "Il gatto col cappello",
@@ -473,18 +406,18 @@
     },
     "releaseDate": "2026-11-05",
     "showtimes": [
-      "15:30"
+      "16:50"
     ],
-    "showtimesDate": "2026-11-29",
+    "showtimesDate": "2026-11-30",
     "days": {
-      "2026-11-29": [
-        "15:30"
+      "2026-11-30": [
+        "16:50"
       ]
     },
     "shows": {
-      "2026-11-29": [
+      "2026-11-30": [
         {
-          "time": "15:30",
+          "time": "16:50",
           "tags": []
         }
       ]
@@ -493,10 +426,10 @@
     "vo": false,
     "url": "https://roma.andromeda.18tickets.it/film/86057",
     "smart": {
-      "2026-11-29": 29
+      "2026-11-30": 29
     },
-    "rankUscita": 10,
-    "rankVoto": 10
+    "rankUscita": 9,
+    "rankVoto": 9
   },
   {
     "title": "Ti presento i Fotter",
@@ -510,26 +443,20 @@
     },
     "releaseDate": "2026-11-26",
     "showtimes": [
-      "17:30",
-      "19:30",
+      "19:00",
       "21:30"
     ],
-    "showtimesDate": "2026-11-29",
+    "showtimesDate": "2026-11-30",
     "days": {
-      "2026-11-29": [
-        "17:30",
-        "19:30",
+      "2026-11-30": [
+        "19:00",
         "21:30"
       ]
     },
     "shows": {
-      "2026-11-29": [
+      "2026-11-30": [
         {
-          "time": "17:30",
-          "tags": []
-        },
-        {
-          "time": "19:30",
+          "time": "19:00",
           "tags": []
         },
         {
@@ -542,10 +469,10 @@
     "vo": false,
     "url": "https://roma.andromeda.18tickets.it/film/93844",
     "smart": {
-      "2026-11-29": 53
+      "2026-11-30": 46
     },
     "rankUscita": 2,
-    "rankVoto": 11
+    "rankVoto": 10
   },
   {
     "title": "È andata così",
@@ -559,20 +486,20 @@
     },
     "releaseDate": "2026-11-26",
     "showtimes": [
-      "19:00",
+      "18:45",
       "21:20"
     ],
-    "showtimesDate": "2026-11-29",
+    "showtimesDate": "2026-11-30",
     "days": {
-      "2026-11-29": [
-        "19:00",
+      "2026-11-30": [
+        "18:45",
         "21:20"
       ]
     },
     "shows": {
-      "2026-11-29": [
+      "2026-11-30": [
         {
-          "time": "19:00",
+          "time": "18:45",
           "tags": []
         },
         {
@@ -585,46 +512,9 @@
     "vo": false,
     "url": "https://roma.andromeda.18tickets.it/film/86087",
     "smart": {
-      "2026-11-29": 62
+      "2026-11-30": 62
     },
     "rankUscita": 3,
-    "rankVoto": 12
-  },
-  {
-    "title": "Lorenzo - L’incredibile avventura di Jovanotti",
-    "poster": "https://image.tmdb.org/t/p/w185/bDaSr4TwA8jvKRuWBgEDCK6lJL.jpg",
-    "rating": null,
-    "ratings": {
-      "letterboxd": null,
-      "imdb": null,
-      "metacritic": null,
-      "mubi": null
-    },
-    "releaseDate": "2026-11-26",
-    "showtimes": [
-      "21:00"
-    ],
-    "showtimesDate": "2026-11-29",
-    "days": {
-      "2026-11-29": [
-        "21:00"
-      ]
-    },
-    "shows": {
-      "2026-11-29": [
-        {
-          "time": "21:00",
-          "tags": []
-        }
-      ]
-    },
-    "room": null,
-    "vo": false,
-    "url": "https://roma.andromeda.18tickets.it/film/93909",
-    "smart": {
-      "2026-11-29": 54
-    },
-    "rankUscita": 4,
-    "rankVoto": 13
+    "rankVoto": 11
   }
 ]
