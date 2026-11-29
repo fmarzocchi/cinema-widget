@@ -5,32 +5,21 @@
     "rating": 9.1,
     "ratings": {
       "letterboxd": 9.3,
-      "imdb": 8.9,
+      "imdb": 8.8,
       "metacritic": 9.7,
       "mubi": 8.6
     },
     "releaseDate": "2026-11-27",
     "showtimes": [
-      "13:15"
+      "22:00"
     ],
-    "showtimesDate": "2026-11-28",
+    "showtimesDate": "2026-11-29",
     "days": {
-      "2026-11-28": [
-        "13:15"
-      ],
       "2026-11-29": [
         "22:00"
       ]
     },
     "shows": {
-      "2026-11-28": [
-        {
-          "time": "13:15",
-          "tags": [
-            "VO"
-          ]
-        }
-      ],
       "2026-11-29": [
         {
           "time": "22:00",
@@ -42,8 +31,7 @@
     "vo": false,
     "url": "https://www.liveticket.it/opera.aspx?Id=709223",
     "smart": {
-      "2026-11-28": 85,
-      "2026-11-29": 85
+      "2026-11-29": 84
     },
     "rankUscita": 2,
     "rankVoto": 0
@@ -73,6 +61,10 @@
         "00:30",
         "15:15",
         "20:15"
+      ],
+      "2026-12-05": [
+        "00:30",
+        "18:00"
       ]
     },
     "shows": {
@@ -109,6 +101,20 @@
             "VO"
           ]
         }
+      ],
+      "2026-12-05": [
+        {
+          "time": "00:30",
+          "tags": [
+            "VO"
+          ]
+        },
+        {
+          "time": "18:00",
+          "tags": [
+            "VO"
+          ]
+        }
       ]
     },
     "room": null,
@@ -116,10 +122,50 @@
     "url": "https://www.liveticket.it/opera.aspx?Id=717343",
     "smart": {
       "2026-12-03": 98,
-      "2026-12-04": 98
+      "2026-12-04": 98,
+      "2026-12-05": 98
     },
     "rankUscita": 0,
     "rankVoto": 1
+  },
+  {
+    "title": "Testimone d'accusa",
+    "poster": "https://image.tmdb.org/t/p/w185/qPQfoDIZaDE6D74qgH448fxfrFP.jpg",
+    "rating": 8.3,
+    "ratings": {
+      "letterboxd": 8.8,
+      "imdb": 8.4,
+      "metacritic": 7.6,
+      "mubi": 8.3
+    },
+    "releaseDate": "1957-12-17",
+    "showtimes": [
+      "11:00"
+    ],
+    "showtimesDate": "2026-12-05",
+    "days": {
+      "2026-12-05": [
+        "11:00"
+      ]
+    },
+    "shows": {
+      "2026-12-05": [
+        {
+          "time": "11:00",
+          "tags": [
+            "VO"
+          ]
+        }
+      ]
+    },
+    "room": null,
+    "vo": true,
+    "url": "https://www.liveticket.it/opera.aspx?Id=712487",
+    "smart": {
+      "2026-12-05": 55
+    },
+    "rankUscita": 11,
+    "rankVoto": 2
   },
   {
     "title": "The Witch",
@@ -155,8 +201,8 @@
     "smart": {
       "2026-12-02": 62
     },
-    "rankUscita": 9,
-    "rankVoto": 2
+    "rankUscita": 8,
+    "rankVoto": 3
   },
   {
     "title": "Fjord",
@@ -164,21 +210,17 @@
     "rating": 7.5,
     "ratings": {
       "letterboxd": 7.4,
-      "imdb": 7.6,
+      "imdb": 7.5,
       "metacritic": 7.8,
       "mubi": 7.2
     },
     "releaseDate": "2026-11-19",
     "showtimes": [
-      "16:30",
-      "21:30"
+      "12:15",
+      "17:00"
     ],
-    "showtimesDate": "2026-11-28",
+    "showtimesDate": "2026-11-29",
     "days": {
-      "2026-11-28": [
-        "16:30",
-        "21:30"
-      ],
       "2026-11-29": [
         "12:15",
         "17:00"
@@ -192,23 +234,12 @@
       ],
       "2026-12-04": [
         "17:30"
+      ],
+      "2026-12-05": [
+        "22:30"
       ]
     },
     "shows": {
-      "2026-11-28": [
-        {
-          "time": "16:30",
-          "tags": [
-            "VO"
-          ]
-        },
-        {
-          "time": "21:30",
-          "tags": [
-            "VO"
-          ]
-        }
-      ],
       "2026-11-29": [
         {
           "time": "12:15",
@@ -252,98 +283,28 @@
             "VO"
           ]
         }
+      ],
+      "2026-12-05": [
+        {
+          "time": "22:30",
+          "tags": [
+            "VO"
+          ]
+        }
       ]
     },
     "room": null,
     "vo": true,
     "url": "https://www.liveticket.it/opera.aspx?Id=709220",
     "smart": {
-      "2026-11-28": 80,
       "2026-11-29": 80,
       "2026-11-30": 80,
       "2026-12-02": 80,
-      "2026-12-04": 61
+      "2026-12-04": 61,
+      "2026-12-05": 65
     },
     "rankUscita": 4,
-    "rankVoto": 3
-  },
-  {
-    "title": "Sabrina",
-    "poster": "https://image.tmdb.org/t/p/w185/mfsgfChb73lCqRqODrLmxV8hX1P.jpg",
-    "rating": 7.5,
-    "ratings": {
-      "letterboxd": 7.7,
-      "imdb": 7.6,
-      "metacritic": 7.2,
-      "mubi": 7.5
-    },
-    "releaseDate": "1954-11-18",
-    "showtimes": [
-      "11:00"
-    ],
-    "showtimesDate": "2026-11-28",
-    "days": {
-      "2026-11-28": [
-        "11:00"
-      ]
-    },
-    "shows": {
-      "2026-11-28": [
-        {
-          "time": "11:00",
-          "tags": [
-            "VO"
-          ]
-        }
-      ]
-    },
-    "room": null,
-    "vo": true,
-    "url": "https://www.liveticket.it/opera.aspx?Id=712485",
-    "smart": {
-      "2026-11-28": 45
-    },
-    "rankUscita": 12,
     "rankVoto": 4
-  },
-  {
-    "title": "Resident Evil",
-    "poster": "https://image.tmdb.org/t/p/w185/D8rnntI88rgzWKDK2yuxm25HTQ.jpg",
-    "rating": 7.4,
-    "ratings": {
-      "letterboxd": 7.5,
-      "imdb": 7.4,
-      "metacritic": 7.9,
-      "mubi": 6.6
-    },
-    "releaseDate": "2026-09-17",
-    "showtimes": [
-      "00:30"
-    ],
-    "showtimesDate": "2026-11-29",
-    "days": {
-      "2026-11-29": [
-        "00:30"
-      ]
-    },
-    "shows": {
-      "2026-11-29": [
-        {
-          "time": "00:30",
-          "tags": [
-            "VO"
-          ]
-        }
-      ]
-    },
-    "room": null,
-    "vo": true,
-    "url": "https://www.liveticket.it/opera.aspx?Id=716651",
-    "smart": {
-      "2026-11-29": 46
-    },
-    "rankUscita": 7,
-    "rankVoto": 5
   },
   {
     "title": "The Dreamers - I sognatori",
@@ -381,8 +342,8 @@
     "smart": {
       "2026-11-30": 41
     },
-    "rankUscita": 10,
-    "rankVoto": 6
+    "rankUscita": 9,
+    "rankVoto": 5
   },
   {
     "title": "Se domani non torno",
@@ -390,7 +351,7 @@
     "rating": 7.1,
     "ratings": {
       "letterboxd": 7,
-      "imdb": 7.1,
+      "imdb": 7.2,
       "metacritic": null,
       "mubi": null
     },
@@ -398,22 +359,13 @@
     "showtimes": [
       "09:00"
     ],
-    "showtimesDate": "2026-11-28",
+    "showtimesDate": "2026-12-02",
     "days": {
-      "2026-11-28": [
-        "09:00"
-      ],
       "2026-12-02": [
         "09:00"
       ]
     },
     "shows": {
-      "2026-11-28": [
-        {
-          "time": "09:00",
-          "tags": []
-        }
-      ],
       "2026-12-02": [
         {
           "time": "09:00",
@@ -425,11 +377,10 @@
     "vo": false,
     "url": "https://www.liveticket.it/opera.aspx?Id=715083",
     "smart": {
-      "2026-11-28": 53,
-      "2026-12-02": 68
+      "2026-12-02": 67
     },
     "rankUscita": 5,
-    "rankVoto": 7
+    "rankVoto": 6
   },
   {
     "title": "Coward",
@@ -465,8 +416,8 @@
     "smart": {
       "2026-12-02": 54
     },
-    "rankUscita": 8,
-    "rankVoto": 8
+    "rankUscita": 7,
+    "rankVoto": 7
   },
   {
     "title": "Matilda 6 mitica",
@@ -502,8 +453,8 @@
     "smart": {
       "2026-11-29": 40
     },
-    "rankUscita": 11,
-    "rankVoto": 9
+    "rankUscita": 10,
+    "rankVoto": 8
   },
   {
     "title": "Butterfly Jam",
@@ -529,6 +480,9 @@
       "2026-12-04": [
         "11:00",
         "22:30"
+      ],
+      "2026-12-05": [
+        "16:00"
       ]
     },
     "shows": {
@@ -559,6 +513,14 @@
             "VO"
           ]
         }
+      ],
+      "2026-12-05": [
+        {
+          "time": "16:00",
+          "tags": [
+            "VO"
+          ]
+        }
       ]
     },
     "room": null,
@@ -566,10 +528,11 @@
     "url": "https://www.liveticket.it/opera.aspx?Id=717369",
     "smart": {
       "2026-12-03": 63,
-      "2026-12-04": 54
+      "2026-12-04": 54,
+      "2026-12-05": 49
     },
     "rankUscita": 1,
-    "rankVoto": 10
+    "rankVoto": 9
   },
   {
     "title": "È andata così",
@@ -583,13 +546,11 @@
     },
     "releaseDate": "2026-11-26",
     "showtimes": [
-      "19:15"
+      "14:45",
+      "19:45"
     ],
-    "showtimesDate": "2026-11-28",
+    "showtimesDate": "2026-11-29",
     "days": {
-      "2026-11-28": [
-        "19:15"
-      ],
       "2026-11-29": [
         "14:45",
         "19:45"
@@ -607,15 +568,13 @@
       ],
       "2026-12-04": [
         "13:00"
+      ],
+      "2026-12-05": [
+        "13:30",
+        "20:15"
       ]
     },
     "shows": {
-      "2026-11-28": [
-        {
-          "time": "19:15",
-          "tags": []
-        }
-      ],
       "2026-11-29": [
         {
           "time": "14:45",
@@ -657,21 +616,31 @@
           "time": "13:00",
           "tags": []
         }
+      ],
+      "2026-12-05": [
+        {
+          "time": "13:30",
+          "tags": []
+        },
+        {
+          "time": "20:15",
+          "tags": []
+        }
       ]
     },
     "room": null,
     "vo": false,
     "url": "https://www.liveticket.it/opera.aspx?Id=716595",
     "smart": {
-      "2026-11-28": 62,
-      "2026-11-29": 77,
-      "2026-11-30": 77,
-      "2026-12-01": 77,
+      "2026-11-29": 76,
+      "2026-11-30": 76,
+      "2026-12-01": 76,
       "2026-12-03": 62,
-      "2026-12-04": 58
+      "2026-12-04": 57,
+      "2026-12-05": 76
     },
     "rankUscita": 3,
-    "rankVoto": 11
+    "rankVoto": 10
   },
   {
     "title": "Fuksas - Da tutta la vita",
@@ -708,7 +677,7 @@
       "2026-12-03": 42
     },
     "rankUscita": 6,
-    "rankVoto": 12
+    "rankVoto": 11
   },
   {
     "title": "Novecento Atto I",
@@ -744,7 +713,7 @@
     "smart": {
       "2026-12-01": 50
     },
-    "rankUscita": 13,
-    "rankVoto": 13
+    "rankUscita": 12,
+    "rankVoto": 12
   }
 ]
