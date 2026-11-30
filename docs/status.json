@@ -1,14 +1,14 @@
 {
-  "updatedAt": "2026-11-29T22:29:18.204Z",
-  "today": "2026-11-29",
+  "updatedAt": "2026-11-30T14:55:38.793Z",
+  "today": "2026-11-30",
   "ratingScale": 10,
   "ratingSources": {
-    "film": 45,
-    "letterboxd": 33,
-    "imdb": 34,
-    "metacritic": 20,
-    "mubi": 22,
-    "media": 35
+    "film": 44,
+    "letterboxd": 32,
+    "imdb": 33,
+    "metacritic": 19,
+    "mubi": 21,
+    "media": 34
   },
   "widgetUrl": "https://fmarzocchi.github.io/cinema-widget/cinema.json",
   "feeds": [
@@ -24,7 +24,7 @@
       "key": "troisi",
       "label": "TROISI",
       "cinema": "Cinema Troisi",
-      "count": 13,
+      "count": 12,
       "state": "ok",
       "url": "https://fmarzocchi.github.io/cinema-widget/troisi.json"
     },
@@ -32,7 +32,7 @@
       "key": "andromeda",
       "label": "ANDROMEDA",
       "cinema": "Multisala Andromeda",
-      "count": 12,
+      "count": 13,
       "state": "ok",
       "url": "https://fmarzocchi.github.io/cinema-widget/andromeda.json"
     }

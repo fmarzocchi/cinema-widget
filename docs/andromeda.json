@@ -53,7 +53,7 @@
     "smart": {
       "2026-11-30": 56
     },
-    "rankUscita": 11,
+    "rankUscita": 12,
     "rankVoto": 0
   },
   {
@@ -88,9 +88,9 @@
     "vo": false,
     "url": "https://roma.andromeda.18tickets.it/film/86088",
     "smart": {
-      "2026-11-30": 46
+      "2026-11-30": 45
     },
-    "rankUscita": 8,
+    "rankUscita": 9,
     "rankVoto": 1
   },
   {
@@ -131,9 +131,9 @@
     "vo": false,
     "url": "https://roma.andromeda.18tickets.it/film/92557",
     "smart": {
-      "2026-11-30": 58
+      "2026-11-30": 57
     },
-    "rankUscita": 4,
+    "rankUscita": 5,
     "rankVoto": 2
   },
   {
@@ -168,9 +168,9 @@
     "vo": false,
     "url": "https://roma.andromeda.18tickets.it/film/93974",
     "smart": {
-      "2026-11-30": 50
+      "2026-11-30": 49
     },
-    "rankUscita": 5,
+    "rankUscita": 6,
     "rankVoto": 3
   },
   {
@@ -207,7 +207,7 @@
     "smart": {
       "2026-12-02": 47
     },
-    "rankUscita": 10,
+    "rankUscita": 11,
     "rankVoto": 4
   },
   {
@@ -248,9 +248,9 @@
     "vo": false,
     "url": "https://roma.andromeda.18tickets.it/film/89849",
     "smart": {
-      "2026-11-30": 48
+      "2026-11-30": 47
     },
-    "rankUscita": 6,
+    "rankUscita": 7,
     "rankVoto": 5
   },
   {
@@ -291,9 +291,9 @@
     "vo": false,
     "url": "https://roma.andromeda.18tickets.it/film/95592",
     "smart": {
-      "2026-11-30": 55
+      "2026-11-30": 54
     },
-    "rankUscita": 0,
+    "rankUscita": 1,
     "rankVoto": 6
   },
   {
@@ -340,10 +340,47 @@
     "vo": false,
     "url": "https://roma.andromeda.18tickets.it/film/88595",
     "smart": {
-      "2026-11-30": 49
+      "2026-11-30": 48
     },
-    "rankUscita": 7,
+    "rankUscita": 8,
     "rankVoto": 7
+  },
+  {
+    "title": "Succederà questa notte",
+    "poster": "https://image.tmdb.org/t/p/w185/z4WYphWimZ6bjWnaHBRKXeggSp6.jpg",
+    "rating": 5.8,
+    "ratings": {
+      "letterboxd": 6.2,
+      "imdb": 6.3,
+      "metacritic": null,
+      "mubi": 4.9
+    },
+    "releaseDate": "2026-12-03",
+    "showtimes": [
+      "16:00"
+    ],
+    "showtimesDate": "2026-12-06",
+    "days": {
+      "2026-12-06": [
+        "16:00"
+      ]
+    },
+    "shows": {
+      "2026-12-06": [
+        {
+          "time": "16:00",
+          "tags": []
+        }
+      ]
+    },
+    "room": null,
+    "vo": false,
+    "url": "https://roma.andromeda.18tickets.it/film/95625",
+    "smart": {
+      "2026-12-06": 67
+    },
+    "rankUscita": 0,
+    "rankVoto": 8
   },
   {
     "title": "La notte delle fragole",
@@ -389,10 +426,10 @@
     "vo": false,
     "url": "https://roma.andromeda.18tickets.it/film/93908",
     "smart": {
-      "2026-11-30": 57
+      "2026-11-30": 56
     },
-    "rankUscita": 1,
-    "rankVoto": 8
+    "rankUscita": 2,
+    "rankVoto": 9
   },
   {
     "title": "Il gatto col cappello",
@@ -426,10 +463,10 @@
     "vo": false,
     "url": "https://roma.andromeda.18tickets.it/film/86057",
     "smart": {
-      "2026-11-30": 29
+      "2026-11-30": 28
     },
-    "rankUscita": 9,
-    "rankVoto": 9
+    "rankUscita": 10,
+    "rankVoto": 10
   },
   {
     "title": "Ti presento i Fotter",
@@ -437,7 +474,7 @@
     "rating": 5.5,
     "ratings": {
       "letterboxd": 6.2,
-      "imdb": 6.2,
+      "imdb": 6.3,
       "metacritic": 4,
       "mubi": null
     },
@@ -469,10 +506,10 @@
     "vo": false,
     "url": "https://roma.andromeda.18tickets.it/film/93844",
     "smart": {
-      "2026-11-30": 46
+      "2026-11-30": 45
     },
-    "rankUscita": 2,
-    "rankVoto": 10
+    "rankUscita": 3,
+    "rankVoto": 11
   },
   {
     "title": "È andata così",
@@ -512,9 +549,9 @@
     "vo": false,
     "url": "https://roma.andromeda.18tickets.it/film/86087",
     "smart": {
-      "2026-11-30": 62
+      "2026-11-30": 61
     },
-    "rankUscita": 3,
-    "rankVoto": 11
+    "rankUscita": 4,
+    "rankVoto": 12
   }
 ]
