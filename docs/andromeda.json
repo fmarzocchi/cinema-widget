@@ -11,35 +11,39 @@
     },
     "releaseDate": "2026-12-03",
     "showtimes": [
-      "16:20",
       "21:00"
     ],
     "showtimesDate": "2026-12-04",
     "days": {
       "2026-12-04": [
-        "16:20",
         "21:00"
+      ],
+      "2026-12-05": [
+        "16:20"
       ]
     },
     "shows": {
       "2026-12-04": [
-        {
-          "time": "16:20",
-          "tags": []
-        },
         {
           "time": "21:00",
           "tags": [
             "VO"
           ]
         }
+      ],
+      "2026-12-05": [
+        {
+          "time": "16:20",
+          "tags": []
+        }
       ]
     },
     "room": null,
     "vo": false,
-    "url": "https://roma.andromeda.18tickets.it/film/96683",
+    "url": "https://roma.andromeda.18tickets.it/film/97307",
     "smart": {
-      "2026-12-04": 72
+      "2026-12-04": 82,
+      "2026-12-05": 63
     },
     "rankUscita": 1,
     "rankVoto": 0
@@ -56,18 +60,18 @@
     },
     "releaseDate": "2026-11-05",
     "showtimes": [
-      "18:40"
+      "19:00"
     ],
-    "showtimesDate": "2026-12-04",
+    "showtimesDate": "2026-12-05",
     "days": {
-      "2026-12-04": [
-        "18:40"
+      "2026-12-05": [
+        "19:00"
       ]
     },
     "shows": {
-      "2026-12-04": [
+      "2026-12-05": [
         {
-          "time": "18:40",
+          "time": "19:00",
           "tags": []
         }
       ]
@@ -76,7 +80,7 @@
     "vo": false,
     "url": "https://roma.andromeda.18tickets.it/film/86088",
     "smart": {
-      "2026-12-04": 46
+      "2026-12-05": 46
     },
     "rankUscita": 12,
     "rankVoto": 1
@@ -95,14 +99,14 @@
     "showtimes": [
       "17:30"
     ],
-    "showtimesDate": "2026-12-04",
+    "showtimesDate": "2026-12-05",
     "days": {
-      "2026-12-04": [
+      "2026-12-05": [
         "17:30"
       ]
     },
     "shows": {
-      "2026-12-04": [
+      "2026-12-05": [
         {
           "time": "17:30",
           "tags": []
@@ -113,7 +117,7 @@
     "vo": false,
     "url": "https://roma.andromeda.18tickets.it/film/92557",
     "smart": {
-      "2026-12-04": 49
+      "2026-12-05": 49
     },
     "rankUscita": 10,
     "rankVoto": 2
@@ -121,42 +125,36 @@
   {
     "title": "Novembre 1963 - L’assassinio di J.F. Kennedy",
     "poster": "https://image.tmdb.org/t/p/w185/2ijWA6uoodXUme0SdpVVU0xJoUz.jpg",
-    "rating": 6.5,
+    "rating": 6.6,
     "ratings": {
       "letterboxd": null,
-      "imdb": 6.5,
+      "imdb": 6.6,
       "metacritic": null,
       "mubi": null
     },
     "releaseDate": "2026-12-03",
     "showtimes": [
-      "19:00",
       "21:15"
     ],
     "showtimesDate": "2026-12-04",
     "days": {
       "2026-12-04": [
-        "19:00",
         "21:15"
       ]
     },
     "shows": {
       "2026-12-04": [
         {
-          "time": "19:00",
-          "tags": []
-        },
-        {
           "time": "21:15",
           "tags": []
         }
       ]
     },
-    "room": "Sala 7",
+    "room": null,
     "vo": false,
     "url": "https://roma.andromeda.18tickets.it/film/95723",
     "smart": {
-      "2026-12-04": 65
+      "2026-12-04": 76
     },
     "rankUscita": 2,
     "rankVoto": 3
@@ -193,7 +191,7 @@
     "vo": false,
     "url": "https://roma.andromeda.18tickets.it/film/95690",
     "smart": {
-      "2026-12-04": 55
+      "2026-12-04": 74
     },
     "rankUscita": 6,
     "rankVoto": 4
@@ -237,30 +235,36 @@
   },
   {
     "title": "Hexe - Il regno delle streghe",
-    "poster": "https://image.tmdb.org/t/p/w185/qR6ABfdY3NLLkkN1L5UusJ5TlHU.jpg",
+    "poster": "https://image.tmdb.org/t/p/w185/5VAYHj5c4XB3D5o9EP4QUuJbaAi.jpg",
     "rating": 6.1,
     "ratings": {
-      "letterboxd": 6.2,
+      "letterboxd": 6.1,
       "imdb": 6.6,
       "metacritic": 5.6,
-      "mubi": null
+      "mubi": 6.2
     },
     "releaseDate": "2026-11-26",
     "showtimes": [
-      "17:00",
+      "15:20",
+      "17:30",
       "18:40"
     ],
-    "showtimesDate": "2026-12-04",
+    "showtimesDate": "2026-12-05",
     "days": {
-      "2026-12-04": [
-        "17:00",
+      "2026-12-05": [
+        "15:20",
+        "17:30",
         "18:40"
       ]
     },
     "shows": {
-      "2026-12-04": [
+      "2026-12-05": [
         {
-          "time": "17:00",
+          "time": "15:20",
+          "tags": []
+        },
+        {
+          "time": "17:30",
           "tags": []
         },
         {
@@ -269,11 +273,11 @@
         }
       ]
     },
-    "room": "Sala 5",
+    "room": "Sala 1",
     "vo": false,
     "url": "https://roma.andromeda.18tickets.it/film/95592",
     "smart": {
-      "2026-12-04": 54
+      "2026-12-05": 64
     },
     "rankUscita": 7,
     "rankVoto": 6
@@ -281,33 +285,39 @@
   {
     "title": "La notte delle fragole",
     "poster": "https://image.tmdb.org/t/p/w185/zW9saC1YPpD4VPVCyDbhsGdzjxu.jpg",
-    "rating": 6,
+    "rating": 5.9,
     "ratings": {
       "letterboxd": null,
-      "imdb": 6,
+      "imdb": 5.9,
       "metacritic": null,
       "mubi": null
     },
     "releaseDate": "2026-11-26",
     "showtimes": [
-      "17:00",
-      "19:00"
+      "15:30",
+      "17:30",
+      "19:30"
     ],
-    "showtimesDate": "2026-12-04",
+    "showtimesDate": "2026-12-05",
     "days": {
-      "2026-12-04": [
-        "17:00",
-        "19:00"
+      "2026-12-05": [
+        "15:30",
+        "17:30",
+        "19:30"
       ]
     },
     "shows": {
-      "2026-12-04": [
+      "2026-12-05": [
         {
-          "time": "17:00",
+          "time": "15:30",
           "tags": []
         },
         {
-          "time": "19:00",
+          "time": "17:30",
+          "tags": []
+        },
+        {
+          "time": "19:30",
           "tags": []
         }
       ]
@@ -316,7 +326,7 @@
     "vo": false,
     "url": "https://roma.andromeda.18tickets.it/film/93908",
     "smart": {
-      "2026-12-04": 53
+      "2026-12-05": 62
     },
     "rankUscita": 8,
     "rankVoto": 7
@@ -333,33 +343,27 @@
     },
     "releaseDate": "2026-11-12",
     "showtimes": [
-      "19:10",
       "21:30"
     ],
     "showtimesDate": "2026-12-04",
     "days": {
       "2026-12-04": [
-        "19:10",
         "21:30"
       ]
     },
     "shows": {
       "2026-12-04": [
         {
-          "time": "19:10",
-          "tags": []
-        },
-        {
           "time": "21:30",
           "tags": []
         }
       ]
     },
-    "room": "Sala 1",
+    "room": null,
     "vo": false,
     "url": "https://roma.andromeda.18tickets.it/film/88595",
     "smart": {
-      "2026-12-04": 44
+      "2026-12-04": 53
     },
     "rankUscita": 11,
     "rankVoto": 8
@@ -378,14 +382,14 @@
     "showtimes": [
       "17:00"
     ],
-    "showtimesDate": "2026-12-04",
+    "showtimesDate": "2026-12-05",
     "days": {
-      "2026-12-04": [
+      "2026-12-05": [
         "17:00"
       ]
     },
     "shows": {
-      "2026-12-04": [
+      "2026-12-05": [
         {
           "time": "17:00",
           "tags": []
@@ -396,7 +400,7 @@
     "vo": false,
     "url": "https://roma.andromeda.18tickets.it/film/96682",
     "smart": {
-      "2026-12-04": 47
+      "2026-12-05": 47
     },
     "rankUscita": 3,
     "rankVoto": 9
@@ -413,15 +417,11 @@
     },
     "releaseDate": "2026-12-03",
     "showtimes": [
-      "16:30",
-      "18:45",
       "21:20"
     ],
     "showtimesDate": "2026-12-04",
     "days": {
       "2026-12-04": [
-        "16:30",
-        "18:45",
         "21:20"
       ],
       "2026-12-06": [
@@ -430,14 +430,6 @@
     },
     "shows": {
       "2026-12-04": [
-        {
-          "time": "16:30",
-          "tags": []
-        },
-        {
-          "time": "18:45",
-          "tags": []
-        },
         {
           "time": "21:20",
           "tags": []
@@ -450,7 +442,7 @@
         }
       ]
     },
-    "room": "Sala 6",
+    "room": null,
     "vo": false,
     "url": "https://roma.andromeda.18tickets.it/film/95624",
     "smart": {
@@ -459,6 +451,43 @@
     },
     "rankUscita": 4,
     "rankVoto": 10
+  },
+  {
+    "title": "Un'altra notte violenta e silenziosa",
+    "poster": "https://image.tmdb.org/t/p/w185/szO5Ym3jZtmdhW7pQEWDiEXuAyi.jpg",
+    "rating": 5.6,
+    "ratings": {
+      "letterboxd": 5.7,
+      "imdb": 6.2,
+      "metacritic": 4.8,
+      "mubi": null
+    },
+    "releaseDate": "2026-12-03",
+    "showtimes": [
+      "21:20"
+    ],
+    "showtimesDate": "2026-12-04",
+    "days": {
+      "2026-12-04": [
+        "21:20"
+      ]
+    },
+    "shows": {
+      "2026-12-04": [
+        {
+          "time": "21:20",
+          "tags": []
+        }
+      ]
+    },
+    "room": null,
+    "vo": false,
+    "url": "https://roma.andromeda.18tickets.it/film/96684",
+    "smart": {
+      "2026-12-04": 64
+    },
+    "rankUscita": 5,
+    "rankVoto": 11
   },
   {
     "title": "Ti presento i Fotter",
@@ -474,14 +503,14 @@
     "showtimes": [
       "17:00"
     ],
-    "showtimesDate": "2026-12-04",
+    "showtimesDate": "2026-12-05",
     "days": {
-      "2026-12-04": [
+      "2026-12-05": [
         "17:00"
       ]
     },
     "shows": {
-      "2026-12-04": [
+      "2026-12-05": [
         {
           "time": "17:00",
           "tags": []
@@ -492,52 +521,9 @@
     "vo": false,
     "url": "https://roma.andromeda.18tickets.it/film/93844",
     "smart": {
-      "2026-12-04": 38
+      "2026-12-05": 38
     },
     "rankUscita": 9,
-    "rankVoto": 11
-  },
-  {
-    "title": "Un'altra notte violenta e silenziosa",
-    "poster": "https://image.tmdb.org/t/p/w185/szO5Ym3jZtmdhW7pQEWDiEXuAyi.jpg",
-    "rating": 5.3,
-    "ratings": {
-      "letterboxd": 5.7,
-      "imdb": null,
-      "metacritic": 4.8,
-      "mubi": null
-    },
-    "releaseDate": "2026-12-03",
-    "showtimes": [
-      "19:10",
-      "21:20"
-    ],
-    "showtimesDate": "2026-12-04",
-    "days": {
-      "2026-12-04": [
-        "19:10",
-        "21:20"
-      ]
-    },
-    "shows": {
-      "2026-12-04": [
-        {
-          "time": "19:10",
-          "tags": []
-        },
-        {
-          "time": "21:20",
-          "tags": []
-        }
-      ]
-    },
-    "room": "Sala 3",
-    "vo": false,
-    "url": "https://roma.andromeda.18tickets.it/film/96684",
-    "smart": {
-      "2026-12-04": 50
-    },
-    "rankUscita": 5,
     "rankVoto": 12
   },
   {
@@ -595,33 +581,27 @@
     },
     "releaseDate": null,
     "showtimes": [
-      "16:45",
       "21:15"
     ],
     "showtimesDate": "2026-12-04",
     "days": {
       "2026-12-04": [
-        "16:45",
         "21:15"
       ]
     },
     "shows": {
       "2026-12-04": [
         {
-          "time": "16:45",
-          "tags": []
-        },
-        {
           "time": "21:15",
           "tags": []
         }
       ]
     },
-    "room": "Sala 4",
+    "room": null,
     "vo": false,
     "url": "https://roma.andromeda.18tickets.it/film/97208",
     "smart": {
-      "2026-12-04": 55
+      "2026-12-04": 64
     },
     "rankUscita": 14,
     "rankVoto": 14
@@ -658,7 +638,7 @@
     "vo": false,
     "url": "https://roma.andromeda.18tickets.it/film/97274",
     "smart": {
-      "2026-12-04": 45
+      "2026-12-04": 64
     },
     "rankUscita": 15,
     "rankVoto": 15

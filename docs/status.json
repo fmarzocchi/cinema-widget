@@ -1,13 +1,13 @@
 {
-  "updatedAt": "2026-12-04T08:54:28.262Z",
+  "updatedAt": "2026-12-04T18:45:03.043Z",
   "today": "2026-12-04",
   "ratingScale": 10,
   "ratingSources": {
-    "film": 44,
+    "film": 43,
     "letterboxd": 30,
-    "imdb": 31,
+    "imdb": 32,
     "metacritic": 22,
-    "mubi": 20,
+    "mubi": 21,
     "media": 32
   },
   "widgetUrl": "https://fmarzocchi.github.io/cinema-widget/cinema.json",
@@ -16,7 +16,7 @@
       "key": "porta",
       "label": "PORTA",
       "cinema": "UCI Cinemas Porta di Roma",
-      "count": 26,
+      "count": 25,
       "state": "ok",
       "url": "https://fmarzocchi.github.io/cinema-widget/porta.json"
     },
