@@ -35,32 +35,27 @@
     "smart": {
       "2026-12-09": 57
     },
-    "rankUscita": 10,
+    "rankUscita": 11,
     "rankVoto": 0
   },
   {
     "title": "Club Kid",
-    "poster": "https://image.tmdb.org/t/p/w185/o1qMU0ZB5XDX8IXJFFu3AkhOqjh.jpg",
+    "poster": "https://image.tmdb.org/t/p/w185/bf6WZ3fxnI7wqr3cjHooEAzUrdE.jpg",
     "rating": 8.3,
     "ratings": {
       "letterboxd": 8.9,
       "imdb": 8.1,
       "metacritic": 8.1,
-      "mubi": 8.1
+      "mubi": 8
     },
     "releaseDate": "2026-12-03",
     "showtimes": [
-      "11:00",
-      "22:00"
+      "15:15",
+      "20:15"
     ],
-    "showtimesDate": "2026-12-03",
+    "showtimesDate": "2026-12-04",
     "days": {
-      "2026-12-03": [
-        "11:00",
-        "22:00"
-      ],
       "2026-12-04": [
-        "00:30",
         "15:15",
         "20:15"
       ],
@@ -86,27 +81,7 @@
       ]
     },
     "shows": {
-      "2026-12-03": [
-        {
-          "time": "11:00",
-          "tags": [
-            "VO"
-          ]
-        },
-        {
-          "time": "22:00",
-          "tags": [
-            "VO"
-          ]
-        }
-      ],
       "2026-12-04": [
-        {
-          "time": "00:30",
-          "tags": [
-            "VO"
-          ]
-        },
         {
           "time": "15:15",
           "tags": [
@@ -195,13 +170,12 @@
     "vo": true,
     "url": "https://www.liveticket.it/opera.aspx?Id=717343",
     "smart": {
-      "2026-12-03": 98,
-      "2026-12-04": 98,
-      "2026-12-05": 98,
-      "2026-12-06": 98,
-      "2026-12-07": 98,
-      "2026-12-08": 83,
-      "2026-12-09": 98
+      "2026-12-04": 97,
+      "2026-12-05": 97,
+      "2026-12-06": 97,
+      "2026-12-07": 97,
+      "2026-12-08": 82,
+      "2026-12-09": 97
     },
     "rankUscita": 0,
     "rankVoto": 1
@@ -220,11 +194,8 @@
     "showtimes": [
       "09:00"
     ],
-    "showtimesDate": "2026-12-03",
+    "showtimesDate": "2026-12-05",
     "days": {
-      "2026-12-03": [
-        "09:00"
-      ],
       "2026-12-05": [
         "09:00"
       ],
@@ -233,14 +204,6 @@
       ]
     },
     "shows": {
-      "2026-12-03": [
-        {
-          "time": "09:00",
-          "tags": [
-            "VO"
-          ]
-        }
-      ],
       "2026-12-05": [
         {
           "time": "09:00",
@@ -262,11 +225,10 @@
     "vo": true,
     "url": "https://www.liveticket.it/opera.aspx?Id=718498",
     "smart": {
-      "2026-12-03": 55,
       "2026-12-05": 55,
       "2026-12-07": 50
     },
-    "rankUscita": 8,
+    "rankUscita": 9,
     "rankVoto": 2
   },
   {
@@ -305,7 +267,7 @@
     "smart": {
       "2026-12-05": 55
     },
-    "rankUscita": 11,
+    "rankUscita": 12,
     "rankVoto": 3
   },
   {
@@ -316,7 +278,7 @@
       "letterboxd": 7.4,
       "imdb": 7.5,
       "metacritic": 7.8,
-      "mubi": 7.2
+      "mubi": 7.1
     },
     "releaseDate": "2026-11-19",
     "showtimes": [
@@ -375,9 +337,9 @@
     "vo": true,
     "url": "https://www.liveticket.it/opera.aspx?Id=709220",
     "smart": {
-      "2026-12-04": 58,
-      "2026-12-05": 63,
-      "2026-12-06": 63,
+      "2026-12-04": 62,
+      "2026-12-05": 62,
+      "2026-12-06": 62,
       "2026-12-07": 58
     },
     "rankUscita": 3,
@@ -417,7 +379,7 @@
     "smart": {
       "2026-12-08": 45
     },
-    "rankUscita": 9,
+    "rankUscita": 10,
     "rankVoto": 5
   },
   {
@@ -509,7 +471,7 @@
     "vo": false,
     "url": "https://www.liveticket.it/opera.aspx?Id=715083",
     "smart": {
-      "2026-12-04": 47,
+      "2026-12-04": 51,
       "2026-12-06": 51,
       "2026-12-08": 51
     },
@@ -554,26 +516,59 @@
     "rankVoto": 8
   },
   {
+    "title": "Da quando te ne sei andato",
+    "poster": "https://image.tmdb.org/t/p/w185/7sZZnTairxpqYzctasIpPoiskBE.jpg",
+    "rating": 5.8,
+    "ratings": {
+      "letterboxd": 6.2,
+      "imdb": 5.4,
+      "metacritic": null,
+      "mubi": null
+    },
+    "releaseDate": "1998-06-06",
+    "showtimes": [
+      "21:00"
+    ],
+    "showtimesDate": "2026-12-10",
+    "days": {
+      "2026-12-10": [
+        "21:00"
+      ]
+    },
+    "shows": {
+      "2026-12-10": [
+        {
+          "time": "21:00",
+          "tags": []
+        }
+      ]
+    },
+    "room": null,
+    "vo": false,
+    "url": "https://www.liveticket.it/opera.aspx?Id=719425",
+    "smart": {
+      "2026-12-10": 38
+    },
+    "rankUscita": 8,
+    "rankVoto": 9
+  },
+  {
     "title": "Butterfly Jam",
     "poster": "https://image.tmdb.org/t/p/w185/51ZAUOiqz5HCMT1vkhiBocrrWLg.jpg",
-    "rating": 5.5,
+    "rating": 5.4,
     "ratings": {
-      "letterboxd": 5.8,
+      "letterboxd": 5.7,
       "imdb": 5.3,
       "metacritic": null,
       "mubi": 5.3
     },
     "releaseDate": "2026-12-03",
     "showtimes": [
-      "13:15",
-      "17:30"
+      "11:00",
+      "22:30"
     ],
-    "showtimesDate": "2026-12-03",
+    "showtimesDate": "2026-12-04",
     "days": {
-      "2026-12-03": [
-        "13:15",
-        "17:30"
-      ],
       "2026-12-04": [
         "11:00",
         "22:30"
@@ -596,20 +591,6 @@
       ]
     },
     "shows": {
-      "2026-12-03": [
-        {
-          "time": "13:15",
-          "tags": [
-            "VO"
-          ]
-        },
-        {
-          "time": "17:30",
-          "tags": [
-            "VO"
-          ]
-        }
-      ],
       "2026-12-04": [
         {
           "time": "11:00",
@@ -675,16 +656,15 @@
     "vo": true,
     "url": "https://www.liveticket.it/opera.aspx?Id=717369",
     "smart": {
-      "2026-12-03": 63,
-      "2026-12-04": 54,
-      "2026-12-05": 49,
-      "2026-12-06": 49,
-      "2026-12-07": 44,
-      "2026-12-08": 49,
-      "2026-12-09": 63
+      "2026-12-04": 61,
+      "2026-12-05": 47,
+      "2026-12-06": 47,
+      "2026-12-07": 42,
+      "2026-12-08": 47,
+      "2026-12-09": 61
     },
     "rankUscita": 1,
-    "rankVoto": 9
+    "rankVoto": 10
   },
   {
     "title": "È andata così",
@@ -698,13 +678,10 @@
     },
     "releaseDate": "2026-11-26",
     "showtimes": [
-      "15:15"
+      "13:00"
     ],
-    "showtimesDate": "2026-12-03",
+    "showtimesDate": "2026-12-04",
     "days": {
-      "2026-12-03": [
-        "15:15"
-      ],
       "2026-12-04": [
         "13:00"
       ],
@@ -729,12 +706,6 @@
       ]
     },
     "shows": {
-      "2026-12-03": [
-        {
-          "time": "15:15",
-          "tags": []
-        }
-      ],
       "2026-12-04": [
         {
           "time": "13:00",
@@ -792,20 +763,19 @@
     "vo": false,
     "url": "https://www.liveticket.it/opera.aspx?Id=716595",
     "smart": {
-      "2026-12-03": 58,
-      "2026-12-04": 54,
-      "2026-12-05": 73,
-      "2026-12-06": 73,
-      "2026-12-07": 63,
-      "2026-12-08": 73,
+      "2026-12-04": 58,
+      "2026-12-05": 72,
+      "2026-12-06": 72,
+      "2026-12-07": 62,
+      "2026-12-08": 72,
       "2026-12-09": 58
     },
     "rankUscita": 2,
-    "rankVoto": 10
+    "rankVoto": 11
   },
   {
-    "title": "Fuksas - Da tutta la vita",
-    "poster": "https://image.tmdb.org/t/p/w185/p9krNUBeEQMxzRd43qFAcjIx8V9.jpg",
+    "title": "A Maré",
+    "poster": "https://image.tmdb.org/t/p/w185/twrWZZ6QavJCbh1BQ241BFYVBUi.jpg",
     "rating": null,
     "ratings": {
       "letterboxd": null,
@@ -813,31 +783,31 @@
       "metacritic": null,
       "mubi": null
     },
-    "releaseDate": "2026-10-15",
+    "releaseDate": "2025-11-13",
     "showtimes": [
-      "19:30"
+      "19:00"
     ],
-    "showtimesDate": "2026-12-03",
+    "showtimesDate": "2026-12-10",
     "days": {
-      "2026-12-03": [
-        "19:30"
+      "2026-12-10": [
+        "19:00"
       ]
     },
     "shows": {
-      "2026-12-03": [
+      "2026-12-10": [
         {
-          "time": "19:30",
+          "time": "19:00",
           "tags": []
         }
       ]
     },
     "room": null,
     "vo": false,
-    "url": "https://www.liveticket.it/opera.aspx?Id=716929",
+    "url": "https://www.liveticket.it/opera.aspx?Id=717372",
     "smart": {
-      "2026-12-03": 41
+      "2026-12-10": 50
     },
     "rankUscita": 5,
-    "rankVoto": 11
+    "rankVoto": 12
   }
 ]
