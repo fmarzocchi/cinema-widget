@@ -50,15 +50,11 @@
     },
     "releaseDate": "2026-12-03",
     "showtimes": [
-      "18:00"
+      "13:15"
     ],
-    "showtimesDate": "2026-12-05",
+    "showtimesDate": "2026-12-06",
     "days": {
-      "2026-12-05": [
-        "18:00"
-      ],
       "2026-12-06": [
-        "01:00",
         "13:15"
       ],
       "2026-12-07": [
@@ -75,21 +71,7 @@
       ]
     },
     "shows": {
-      "2026-12-05": [
-        {
-          "time": "18:00",
-          "tags": [
-            "VO"
-          ]
-        }
-      ],
       "2026-12-06": [
-        {
-          "time": "01:00",
-          "tags": [
-            "VO"
-          ]
-        },
         {
           "time": "13:15",
           "tags": [
@@ -144,11 +126,10 @@
     "vo": true,
     "url": "https://www.liveticket.it/opera.aspx?Id=717343",
     "smart": {
-      "2026-12-05": 81,
-      "2026-12-06": 96,
-      "2026-12-07": 96,
+      "2026-12-06": 81,
+      "2026-12-07": 95,
       "2026-12-08": 81,
-      "2026-12-09": 96
+      "2026-12-09": 95
     },
     "rankUscita": 0,
     "rankVoto": 1
@@ -167,24 +148,13 @@
     "showtimes": [
       "09:00"
     ],
-    "showtimesDate": "2026-12-05",
+    "showtimesDate": "2026-12-07",
     "days": {
-      "2026-12-05": [
-        "09:00"
-      ],
       "2026-12-07": [
         "09:00"
       ]
     },
     "shows": {
-      "2026-12-05": [
-        {
-          "time": "09:00",
-          "tags": [
-            "VO"
-          ]
-        }
-      ],
       "2026-12-07": [
         {
           "time": "09:00",
@@ -198,50 +168,10 @@
     "vo": true,
     "url": "https://www.liveticket.it/opera.aspx?Id=718498",
     "smart": {
-      "2026-12-05": 55,
       "2026-12-07": 50
     },
     "rankUscita": 10,
     "rankVoto": 2
-  },
-  {
-    "title": "Testimone d'accusa",
-    "poster": "https://image.tmdb.org/t/p/w185/qPQfoDIZaDE6D74qgH448fxfrFP.jpg",
-    "rating": 8.3,
-    "ratings": {
-      "letterboxd": 8.8,
-      "imdb": 8.4,
-      "metacritic": 7.6,
-      "mubi": 8.3
-    },
-    "releaseDate": "1957-12-17",
-    "showtimes": [
-      "11:00"
-    ],
-    "showtimesDate": "2026-12-05",
-    "days": {
-      "2026-12-05": [
-        "11:00"
-      ]
-    },
-    "shows": {
-      "2026-12-05": [
-        {
-          "time": "11:00",
-          "tags": [
-            "VO"
-          ]
-        }
-      ]
-    },
-    "room": null,
-    "vo": true,
-    "url": "https://www.liveticket.it/opera.aspx?Id=712487",
-    "smart": {
-      "2026-12-05": 55
-    },
-    "rankUscita": 13,
-    "rankVoto": 3
   },
   {
     "title": "Fjord",
@@ -255,13 +185,10 @@
     },
     "releaseDate": "2026-11-19",
     "showtimes": [
-      "22:30"
+      "17:45"
     ],
-    "showtimesDate": "2026-12-05",
+    "showtimesDate": "2026-12-06",
     "days": {
-      "2026-12-05": [
-        "22:30"
-      ],
       "2026-12-06": [
         "17:45"
       ],
@@ -270,14 +197,6 @@
       ]
     },
     "shows": {
-      "2026-12-05": [
-        {
-          "time": "22:30",
-          "tags": [
-            "VO"
-          ]
-        }
-      ],
       "2026-12-06": [
         {
           "time": "17:45",
@@ -299,12 +218,11 @@
     "vo": true,
     "url": "https://www.liveticket.it/opera.aspx?Id=709220",
     "smart": {
-      "2026-12-05": 62,
-      "2026-12-06": 62,
-      "2026-12-07": 57
+      "2026-12-06": 61,
+      "2026-12-07": 56
     },
     "rankUscita": 3,
-    "rankVoto": 4
+    "rankVoto": 3
   },
   {
     "title": "Novecento - Atto II",
@@ -341,7 +259,7 @@
       "2026-12-08": 45
     },
     "rankUscita": 11,
-    "rankVoto": 5
+    "rankVoto": 4
   },
   {
     "title": "The Dreamers - I sognatori",
@@ -380,7 +298,7 @@
       "2026-12-07": 36
     },
     "rankUscita": 8,
-    "rankVoto": 6
+    "rankVoto": 5
   },
   {
     "title": "Se domani non torno",
@@ -423,11 +341,11 @@
     "vo": false,
     "url": "https://www.liveticket.it/opera.aspx?Id=715083",
     "smart": {
-      "2026-12-06": 51,
-      "2026-12-08": 51
+      "2026-12-06": 50,
+      "2026-12-08": 50
     },
     "rankUscita": 4,
-    "rankVoto": 7
+    "rankVoto": 6
   },
   {
     "title": "Il Ggg - Il Grande Gigante Gentile (the",
@@ -464,7 +382,7 @@
       "2026-12-06": 27
     },
     "rankUscita": 7,
-    "rankVoto": 8
+    "rankVoto": 7
   },
   {
     "title": "Da quando te ne sei andato",
@@ -501,7 +419,7 @@
       "2026-12-10": 38
     },
     "rankUscita": 9,
-    "rankVoto": 9
+    "rankVoto": 8
   },
   {
     "title": "Butterfly Jam",
@@ -515,13 +433,10 @@
     },
     "releaseDate": "2026-12-03",
     "showtimes": [
-      "16:00"
+      "20:30"
     ],
-    "showtimesDate": "2026-12-05",
+    "showtimesDate": "2026-12-06",
     "days": {
-      "2026-12-05": [
-        "16:00"
-      ],
       "2026-12-06": [
         "20:30"
       ],
@@ -537,14 +452,6 @@
       ]
     },
     "shows": {
-      "2026-12-05": [
-        {
-          "time": "16:00",
-          "tags": [
-            "VO"
-          ]
-        }
-      ],
       "2026-12-06": [
         {
           "time": "20:30",
@@ -588,14 +495,13 @@
     "vo": true,
     "url": "https://www.liveticket.it/opera.aspx?Id=717369",
     "smart": {
-      "2026-12-05": 46,
-      "2026-12-06": 46,
-      "2026-12-07": 41,
-      "2026-12-08": 46,
-      "2026-12-09": 60
+      "2026-12-06": 45,
+      "2026-12-07": 40,
+      "2026-12-08": 45,
+      "2026-12-09": 59
     },
     "rankUscita": 1,
-    "rankVoto": 10
+    "rankVoto": 9
   },
   {
     "title": "È andata così",
@@ -609,15 +515,11 @@
     },
     "releaseDate": "2026-11-26",
     "showtimes": [
-      "13:30",
-      "20:15"
+      "15:30",
+      "22:30"
     ],
-    "showtimesDate": "2026-12-05",
+    "showtimesDate": "2026-12-06",
     "days": {
-      "2026-12-05": [
-        "13:30",
-        "20:15"
-      ],
       "2026-12-06": [
         "15:30",
         "22:30"
@@ -635,16 +537,6 @@
       ]
     },
     "shows": {
-      "2026-12-05": [
-        {
-          "time": "13:30",
-          "tags": []
-        },
-        {
-          "time": "20:15",
-          "tags": []
-        }
-      ],
       "2026-12-06": [
         {
           "time": "15:30",
@@ -686,14 +578,13 @@
     "vo": false,
     "url": "https://www.liveticket.it/opera.aspx?Id=716595",
     "smart": {
-      "2026-12-05": 71,
       "2026-12-06": 71,
-      "2026-12-07": 62,
+      "2026-12-07": 61,
       "2026-12-08": 71,
-      "2026-12-09": 57
+      "2026-12-09": 56
     },
     "rankUscita": 2,
-    "rankVoto": 11
+    "rankVoto": 10
   },
   {
     "title": "Eraserhead Xiu Xiu",
@@ -730,7 +621,7 @@
       "2026-12-11": 54
     },
     "rankUscita": 5,
-    "rankVoto": 12
+    "rankVoto": 11
   },
   {
     "title": "A Maré",
@@ -767,6 +658,6 @@
       "2026-12-10": 50
     },
     "rankUscita": 6,
-    "rankVoto": 13
+    "rankVoto": 12
   }
 ]
