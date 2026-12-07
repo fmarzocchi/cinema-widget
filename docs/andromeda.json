@@ -39,10 +39,10 @@
   {
     "title": "Behemoth! - Una vita. Da ricomporre.",
     "poster": "https://image.tmdb.org/t/p/w185/kexE91G0PoN3EnAfnHFTasiHnqR.jpg",
-    "rating": 7.1,
+    "rating": 7.2,
     "ratings": {
       "letterboxd": 7.1,
-      "imdb": 7.1,
+      "imdb": 7.2,
       "metacritic": 7.2,
       "mubi": null
     },
@@ -113,7 +113,7 @@
     "vo": false,
     "url": "https://roma.andromeda.18tickets.it/film/86088",
     "smart": {
-      "2026-12-07": 46
+      "2026-12-07": 45
     },
     "rankUscita": 13,
     "rankVoto": 2
@@ -150,55 +150,18 @@
     "vo": false,
     "url": "https://roma.andromeda.18tickets.it/film/92557",
     "smart": {
-      "2026-12-07": 48
+      "2026-12-07": 47
     },
     "rankUscita": 11,
     "rankVoto": 3
   },
   {
-    "title": "Buddy",
-    "poster": "https://image.tmdb.org/t/p/w185/1BdZbNvl1SfrrX8J9X5tQzN6Ivu.jpg",
-    "rating": 6.5,
-    "ratings": {
-      "letterboxd": 6.1,
-      "imdb": 6.6,
-      "metacritic": 6.8,
-      "mubi": 6.6
-    },
-    "releaseDate": "2026-12-02",
-    "showtimes": [
-      "21:30"
-    ],
-    "showtimesDate": "2026-12-07",
-    "days": {
-      "2026-12-07": [
-        "21:30"
-      ]
-    },
-    "shows": {
-      "2026-12-07": [
-        {
-          "time": "21:30",
-          "tags": []
-        }
-      ]
-    },
-    "room": null,
-    "vo": false,
-    "url": "https://roma.andromeda.18tickets.it/film/95690",
-    "smart": {
-      "2026-12-07": 53
-    },
-    "rankUscita": 7,
-    "rankVoto": 4
-  },
-  {
     "title": "Novembre 1963 - L’assassinio di J.F. Kennedy",
     "poster": "https://image.tmdb.org/t/p/w185/2ijWA6uoodXUme0SdpVVU0xJoUz.jpg",
-    "rating": 6.4,
+    "rating": 6.5,
     "ratings": {
       "letterboxd": null,
-      "imdb": 6.4,
+      "imdb": 6.5,
       "metacritic": null,
       "mubi": null
     },
@@ -233,6 +196,43 @@
       "2026-12-07": 62
     },
     "rankUscita": 2,
+    "rankVoto": 4
+  },
+  {
+    "title": "Buddy",
+    "poster": "https://image.tmdb.org/t/p/w185/1BdZbNvl1SfrrX8J9X5tQzN6Ivu.jpg",
+    "rating": 6.5,
+    "ratings": {
+      "letterboxd": 6.1,
+      "imdb": 6.5,
+      "metacritic": 6.8,
+      "mubi": 6.6
+    },
+    "releaseDate": "2026-12-02",
+    "showtimes": [
+      "21:30"
+    ],
+    "showtimesDate": "2026-12-07",
+    "days": {
+      "2026-12-07": [
+        "21:30"
+      ]
+    },
+    "shows": {
+      "2026-12-07": [
+        {
+          "time": "21:30",
+          "tags": []
+        }
+      ]
+    },
+    "room": null,
+    "vo": false,
+    "url": "https://roma.andromeda.18tickets.it/film/95690",
+    "smart": {
+      "2026-12-07": 52
+    },
+    "rankUscita": 7,
     "rankVoto": 5
   },
   {
@@ -284,84 +284,78 @@
     },
     "releaseDate": "2026-11-26",
     "showtimes": [
-      "15:20",
       "17:30"
     ],
     "showtimesDate": "2026-12-07",
     "days": {
       "2026-12-07": [
-        "15:20",
         "17:30"
       ]
     },
     "shows": {
       "2026-12-07": [
         {
-          "time": "15:20",
-          "tags": []
-        },
-        {
           "time": "17:30",
           "tags": []
         }
       ]
     },
-    "room": "Sala 1",
+    "room": null,
     "vo": false,
     "url": "https://roma.andromeda.18tickets.it/film/95592",
     "smart": {
-      "2026-12-07": 53
+      "2026-12-07": 43
     },
     "rankUscita": 8,
     "rankVoto": 7
   },
   {
-    "title": "La notte delle fragole",
-    "poster": "https://image.tmdb.org/t/p/w185/zW9saC1YPpD4VPVCyDbhsGdzjxu.jpg",
+    "title": "Succederà questa notte",
+    "poster": "https://image.tmdb.org/t/p/w185/z4WYphWimZ6bjWnaHBRKXeggSp6.jpg",
     "rating": 5.9,
     "ratings": {
-      "letterboxd": null,
-      "imdb": 5.9,
+      "letterboxd": 6.2,
+      "imdb": 6.4,
       "metacritic": null,
-      "mubi": null
+      "mubi": 5
     },
-    "releaseDate": "2026-11-26",
+    "releaseDate": "2026-12-03",
     "showtimes": [
-      "15:30",
-      "17:30",
-      "19:30"
+      "16:30",
+      "18:45",
+      "21:20"
     ],
     "showtimesDate": "2026-12-07",
     "days": {
       "2026-12-07": [
-        "15:30",
-        "17:30",
-        "19:30"
+        "16:30",
+        "18:45",
+        "21:20"
       ]
     },
     "shows": {
       "2026-12-07": [
         {
-          "time": "15:30",
+          "time": "16:30",
           "tags": []
         },
         {
-          "time": "17:30",
+          "time": "18:45",
           "tags": []
         },
         {
-          "time": "19:30",
+          "time": "21:20",
           "tags": []
         }
       ]
     },
-    "room": "Sala 3",
+    "room": "Sala 6",
     "vo": false,
-    "url": "https://roma.andromeda.18tickets.it/film/93908",
+    "url": "https://roma.andromeda.18tickets.it/film/95624",
     "smart": {
-      "2026-12-07": 60
+      "2026-12-07": 65
     },
-    "rankUscita": 9,
+    "rankUscita": 3,
     "rankVoto": 8
   },
   {
@@ -439,58 +433,52 @@
     "vo": false,
     "url": "https://roma.andromeda.18tickets.it/film/96682",
     "smart": {
-      "2026-12-07": 45
+      "2026-12-07": 44
     },
-    "rankUscita": 3,
+    "rankUscita": 4,
     "rankVoto": 10
   },
   {
-    "title": "Succederà questa notte",
-    "poster": "https://image.tmdb.org/t/p/w185/z4WYphWimZ6bjWnaHBRKXeggSp6.jpg",
+    "title": "La notte delle fragole",
+    "poster": "https://image.tmdb.org/t/p/w185/zW9saC1YPpD4VPVCyDbhsGdzjxu.jpg",
     "rating": 5.8,
     "ratings": {
-      "letterboxd": 6.2,
-      "imdb": 6.3,
+      "letterboxd": null,
+      "imdb": 5.8,
       "metacritic": null,
-      "mubi": 5
+      "mubi": null
     },
-    "releaseDate": "2026-12-03",
+    "releaseDate": "2026-11-26",
     "showtimes": [
-      "16:30",
-      "18:45",
-      "21:20"
+      "17:30",
+      "19:30"
     ],
     "showtimesDate": "2026-12-07",
     "days": {
       "2026-12-07": [
-        "16:30",
-        "18:45",
-        "21:20"
+        "17:30",
+        "19:30"
       ]
     },
     "shows": {
       "2026-12-07": [
         {
-          "time": "16:30",
+          "time": "17:30",
           "tags": []
         },
         {
-          "time": "18:45",
-          "tags": []
-        },
-        {
-          "time": "21:20",
+          "time": "19:30",
           "tags": []
         }
       ]
     },
-    "room": "Sala 6",
+    "room": "Sala 3",
     "vo": false,
-    "url": "https://roma.andromeda.18tickets.it/film/95624",
+    "url": "https://roma.andromeda.18tickets.it/film/93908",
     "smart": {
-      "2026-12-07": 64
+      "2026-12-07": 49
     },
-    "rankUscita": 4,
+    "rankUscita": 9,
     "rankVoto": 11
   },
   {
@@ -525,7 +513,7 @@
     "vo": false,
     "url": "https://roma.andromeda.18tickets.it/film/96684",
     "smart": {
-      "2026-12-07": 43
+      "2026-12-07": 42
     },
     "rankUscita": 5,
     "rankVoto": 12
@@ -536,7 +524,7 @@
     "rating": 5.5,
     "ratings": {
       "letterboxd": 6.1,
-      "imdb": 6.3,
+      "imdb": 6.4,
       "metacritic": 4,
       "mubi": null
     },
@@ -599,7 +587,7 @@
     "vo": false,
     "url": "https://roma.andromeda.18tickets.it/film/97274",
     "smart": {
-      "2026-12-07": 57
+      "2026-12-07": 56
     },
     "rankUscita": 6,
     "rankVoto": 14
@@ -696,33 +684,27 @@
     },
     "releaseDate": null,
     "showtimes": [
-      "15:20",
       "17:10"
     ],
     "showtimesDate": "2026-12-07",
     "days": {
       "2026-12-07": [
-        "15:20",
         "17:10"
       ]
     },
     "shows": {
       "2026-12-07": [
         {
-          "time": "15:20",
-          "tags": []
-        },
-        {
           "time": "17:10",
           "tags": []
         }
       ]
     },
-    "room": "Sala 4",
+    "room": null,
     "vo": false,
     "url": "https://roma.andromeda.18tickets.it/film/97208",
     "smart": {
-      "2026-12-07": 55
+      "2026-12-07": 45
     },
     "rankUscita": 17,
     "rankVoto": 17
