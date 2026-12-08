@@ -47,7 +47,7 @@
       "2026-12-13": 70,
       "2026-12-14": 91
     },
-    "rankUscita": 9,
+    "rankUscita": 8,
     "rankVoto": 0
   },
   {
@@ -65,28 +65,14 @@
       "14:00",
       "19:50"
     ],
-    "showtimesDate": "2026-12-08",
+    "showtimesDate": "2026-12-09",
     "days": {
-      "2026-12-08": [
-        "14:00",
-        "19:50"
-      ],
       "2026-12-09": [
         "14:00",
         "19:50"
       ]
     },
     "shows": {
-      "2026-12-08": [
-        {
-          "time": "14:00",
-          "tags": []
-        },
-        {
-          "time": "19:50",
-          "tags": []
-        }
-      ],
       "2026-12-09": [
         {
           "time": "14:00",
@@ -102,7 +88,6 @@
     "vo": false,
     "url": "https://ucicinemas.it/film/club-kid/",
     "smart": {
-      "2026-12-08": 73,
       "2026-12-09": 79
     },
     "rankUscita": 3,
@@ -209,7 +194,7 @@
       "2026-12-13": 69,
       "2026-12-14": 69
     },
-    "rankUscita": 16,
+    "rankUscita": 13,
     "rankVoto": 2
   },
   {
@@ -224,30 +209,15 @@
     },
     "releaseDate": "2013-04-24",
     "showtimes": [
-      "10:30",
       "19:30"
     ],
-    "showtimesDate": "2026-12-08",
+    "showtimesDate": "2026-12-09",
     "days": {
-      "2026-12-08": [
-        "10:30",
-        "19:30"
-      ],
       "2026-12-09": [
         "19:30"
       ]
     },
     "shows": {
-      "2026-12-08": [
-        {
-          "time": "10:30",
-          "tags": []
-        },
-        {
-          "time": "19:30",
-          "tags": []
-        }
-      ],
       "2026-12-09": [
         {
           "time": "19:30",
@@ -255,14 +225,13 @@
         }
       ]
     },
-    "room": "Sala 7",
+    "room": "Sala 9",
     "vo": false,
     "url": "https://ucicinemas.it/film/kiki-consegne-a-domicilio/",
     "smart": {
-      "2026-12-08": 47,
       "2026-12-09": 46
     },
-    "rankUscita": 19,
+    "rankUscita": 16,
     "rankVoto": 3
   },
   {
@@ -277,25 +246,17 @@
     },
     "releaseDate": "2026-12-09",
     "showtimes": [
+      "16:10",
       "20:45"
     ],
-    "showtimesDate": "2026-12-08",
+    "showtimesDate": "2026-12-09",
     "days": {
-      "2026-12-08": [
-        "20:45"
-      ],
       "2026-12-09": [
         "16:10",
         "20:45"
       ]
     },
     "shows": {
-      "2026-12-08": [
-        {
-          "time": "20:45",
-          "tags": []
-        }
-      ],
       "2026-12-09": [
         {
           "time": "16:10",
@@ -307,11 +268,10 @@
         }
       ]
     },
-    "room": "Sala 6",
+    "room": "Sala 11",
     "vo": false,
     "url": "https://ucicinemas.it/film/i-swear/",
     "smart": {
-      "2026-12-08": 68,
       "2026-12-09": 78
     },
     "rankUscita": 1,
@@ -329,21 +289,13 @@
     },
     "releaseDate": "2001-06-15",
     "showtimes": [
-      "11:20",
       "15:00",
       "17:20",
       "19:40",
       "21:10"
     ],
-    "showtimesDate": "2026-12-08",
+    "showtimesDate": "2026-12-09",
     "days": {
-      "2026-12-08": [
-        "11:20",
-        "15:00",
-        "17:20",
-        "19:40",
-        "21:10"
-      ],
       "2026-12-09": [
         "15:00",
         "17:20",
@@ -368,28 +320,6 @@
       ]
     },
     "shows": {
-      "2026-12-08": [
-        {
-          "time": "11:20",
-          "tags": []
-        },
-        {
-          "time": "15:00",
-          "tags": []
-        },
-        {
-          "time": "17:20",
-          "tags": []
-        },
-        {
-          "time": "19:40",
-          "tags": []
-        },
-        {
-          "time": "21:10",
-          "tags": []
-        }
-      ],
       "2026-12-09": [
         {
           "time": "15:00",
@@ -469,14 +399,13 @@
     "vo": false,
     "url": "https://ucicinemas.it/film/shrek/",
     "smart": {
-      "2026-12-08": 55,
       "2026-12-09": 63,
       "2026-12-10": 49,
       "2026-12-11": 49,
       "2026-12-12": 49,
       "2026-12-13": 49
     },
-    "rankUscita": 20,
+    "rankUscita": 17,
     "rankVoto": 5
   },
   {
@@ -591,7 +520,7 @@
       "2026-12-10": 62,
       "2026-12-11": 62
     },
-    "rankUscita": 17,
+    "rankUscita": 14,
     "rankVoto": 6
   },
   {
@@ -606,34 +535,15 @@
     },
     "releaseDate": "2026-12-23",
     "showtimes": [
-      "11:10",
-      "18:00"
+      "18:10"
     ],
-    "showtimesDate": "2026-12-08",
+    "showtimesDate": "2026-12-09",
     "days": {
-      "2026-12-08": [
-        "11:10",
-        "18:00"
-      ],
       "2026-12-09": [
         "18:10"
       ]
     },
     "shows": {
-      "2026-12-08": [
-        {
-          "time": "11:10",
-          "tags": [
-            "IMAX"
-          ]
-        },
-        {
-          "time": "18:00",
-          "tags": [
-            "IMAX"
-          ]
-        }
-      ],
       "2026-12-09": [
         {
           "time": "18:10",
@@ -647,76 +557,28 @@
     "vo": false,
     "url": "https://ucicinemas.it/film/le-nuove-disavventure-di-cliff-booth/",
     "smart": {
-      "2026-12-08": 64,
       "2026-12-09": 63
     },
     "rankUscita": 0,
     "rankVoto": 7
   },
   {
-    "title": "Behemoth! - Una vita. Da ricomporre.",
-    "poster": "https://image.tmdb.org/t/p/w185/kexE91G0PoN3EnAfnHFTasiHnqR.jpg",
-    "rating": 7.2,
-    "ratings": {
-      "letterboxd": 7.1,
-      "imdb": 7.2,
-      "metacritic": 7.2,
-      "mubi": null
-    },
-    "releaseDate": "2026-12-03",
-    "showtimes": [
-      "13:20"
-    ],
-    "showtimesDate": "2026-12-08",
-    "days": {
-      "2026-12-08": [
-        "13:20"
-      ]
-    },
-    "shows": {
-      "2026-12-08": [
-        {
-          "time": "13:20",
-          "tags": []
-        }
-      ]
-    },
-    "room": "Sala 11",
-    "vo": false,
-    "url": "https://ucicinemas.it/film/behemoth-una-vita-da-ricomporre/",
-    "smart": {
-      "2026-12-08": 55
-    },
-    "rankUscita": 4,
-    "rankVoto": 8
-  },
-  {
     "title": "Hunger Games - L'alba sulla mietitura",
     "poster": "https://image.tmdb.org/t/p/w185/uR1lZA2ET3gf7uGVgbRwSeSkEsU.jpg",
-    "rating": 6.8,
+    "rating": 6.7,
     "ratings": {
-      "letterboxd": 7.9,
+      "letterboxd": 7.8,
       "imdb": 7.4,
       "metacritic": 5.5,
       "mubi": 6.2
     },
     "releaseDate": "2026-11-19",
     "showtimes": [
-      "10:15",
-      "14:40",
-      "16:20",
-      "21:00",
-      "21:40",
       "22:20"
     ],
     "showtimesDate": "2026-12-08",
     "days": {
       "2026-12-08": [
-        "10:15",
-        "14:40",
-        "16:20",
-        "21:00",
-        "21:40",
         "22:20"
       ],
       "2026-12-09": [
@@ -736,30 +598,6 @@
     },
     "shows": {
       "2026-12-08": [
-        {
-          "time": "10:15",
-          "tags": []
-        },
-        {
-          "time": "14:40",
-          "tags": [
-            "IMAX"
-          ]
-        },
-        {
-          "time": "16:20",
-          "tags": []
-        },
-        {
-          "time": "21:00",
-          "tags": [
-            "IMAX"
-          ]
-        },
-        {
-          "time": "21:40",
-          "tags": []
-        },
         {
           "time": "22:20",
           "tags": []
@@ -800,18 +638,18 @@
         }
       ]
     },
-    "room": "Sala IMAX",
+    "room": "Sala 13",
     "vo": false,
     "url": "https://ucicinemas.it/film/hunger-games-lalba-sulla-mietitura/",
     "smart": {
-      "2026-12-08": 62,
-      "2026-12-09": 59,
-      "2026-12-10": 44,
-      "2026-12-11": 44,
-      "2026-12-12": 44
+      "2026-12-08": 65,
+      "2026-12-09": 58,
+      "2026-12-10": 43,
+      "2026-12-11": 43,
+      "2026-12-12": 43
     },
-    "rankUscita": 13,
-    "rankVoto": 9
+    "rankUscita": 12,
+    "rankVoto": 8
   },
   {
     "title": "Il re dei re",
@@ -825,37 +663,17 @@
     },
     "releaseDate": "1961-10-11",
     "showtimes": [
-      "11:30",
       "14:30",
       "17:00"
     ],
-    "showtimesDate": "2026-12-08",
+    "showtimesDate": "2026-12-09",
     "days": {
-      "2026-12-08": [
-        "11:30",
-        "14:30",
-        "17:00"
-      ],
       "2026-12-09": [
         "14:30",
         "17:00"
       ]
     },
     "shows": {
-      "2026-12-08": [
-        {
-          "time": "11:30",
-          "tags": []
-        },
-        {
-          "time": "14:30",
-          "tags": []
-        },
-        {
-          "time": "17:00",
-          "tags": []
-        }
-      ],
       "2026-12-09": [
         {
           "time": "14:30",
@@ -871,11 +689,10 @@
     "vo": false,
     "url": "https://ucicinemas.it/film/il-re-dei-re/",
     "smart": {
-      "2026-12-08": 33,
       "2026-12-09": 35
     },
-    "rankUscita": 21,
-    "rankVoto": 10
+    "rankUscita": 18,
+    "rankVoto": 9
   },
   {
     "title": "Buddy",
@@ -889,13 +706,11 @@
     },
     "releaseDate": "2026-12-02",
     "showtimes": [
-      "20:00",
       "22:50"
     ],
     "showtimesDate": "2026-12-08",
     "days": {
       "2026-12-08": [
-        "20:00",
         "22:50"
       ],
       "2026-12-09": [
@@ -904,10 +719,6 @@
     },
     "shows": {
       "2026-12-08": [
-        {
-          "time": "20:00",
-          "tags": []
-        },
         {
           "time": "22:50",
           "tags": []
@@ -920,15 +731,15 @@
         }
       ]
     },
-    "room": "Sala 13",
+    "room": "Sala 3",
     "vo": false,
     "url": "https://ucicinemas.it/film/buddy/",
     "smart": {
-      "2026-12-08": 50,
+      "2026-12-08": 70,
       "2026-12-09": 49
     },
-    "rankUscita": 8,
-    "rankVoto": 11
+    "rankUscita": 7,
+    "rankVoto": 10
   },
   {
     "title": "Detective Conan: L'angelo ribelle dell'autostrada",
@@ -942,31 +753,21 @@
     },
     "releaseDate": "2026-12-07",
     "showtimes": [
-      "11:50"
+      "14:51",
+      "18:30"
     ],
-    "showtimesDate": "2026-12-08",
+    "showtimesDate": "2026-12-09",
     "days": {
-      "2026-12-08": [
-        "11:50"
-      ],
       "2026-12-09": [
-        "14:50",
+        "14:51",
         "18:30"
       ]
     },
     "shows": {
-      "2026-12-08": [
-        {
-          "time": "11:50",
-          "tags": []
-        }
-      ],
       "2026-12-09": [
         {
-          "time": "14:50",
-          "tags": [
-            "VO"
-          ]
+          "time": "14:51",
+          "tags": []
         },
         {
           "time": "18:30",
@@ -978,11 +779,10 @@
     "vo": false,
     "url": "https://ucicinemas.it/film/detective-conan-langelo-ribelle-dellautostrada/",
     "smart": {
-      "2026-12-08": 45,
       "2026-12-09": 55
     },
     "rankUscita": 2,
-    "rankVoto": 12
+    "rankVoto": 11
   },
   {
     "title": "Hexe - Il regno delle streghe",
@@ -996,25 +796,13 @@
     },
     "releaseDate": "2026-11-26",
     "showtimes": [
-      "10:35",
-      "13:50",
-      "15:40",
+      "14:00",
       "16:40",
       "17:30",
-      "18:30",
-      "18:40"
+      "18:10"
     ],
-    "showtimesDate": "2026-12-08",
+    "showtimesDate": "2026-12-09",
     "days": {
-      "2026-12-08": [
-        "10:35",
-        "13:50",
-        "15:40",
-        "16:40",
-        "17:30",
-        "18:30",
-        "18:40"
-      ],
       "2026-12-09": [
         "14:00",
         "16:40",
@@ -1039,36 +827,6 @@
       ]
     },
     "shows": {
-      "2026-12-08": [
-        {
-          "time": "10:35",
-          "tags": []
-        },
-        {
-          "time": "13:50",
-          "tags": []
-        },
-        {
-          "time": "15:40",
-          "tags": []
-        },
-        {
-          "time": "16:40",
-          "tags": []
-        },
-        {
-          "time": "17:30",
-          "tags": []
-        },
-        {
-          "time": "18:30",
-          "tags": []
-        },
-        {
-          "time": "18:40",
-          "tags": []
-        }
-      ],
       "2026-12-09": [
         {
           "time": "14:00",
@@ -1132,15 +890,14 @@
     "vo": false,
     "url": "https://ucicinemas.it/film/hexe-il-regno-delle-streghe/",
     "smart": {
-      "2026-12-08": 61,
       "2026-12-09": 61,
       "2026-12-10": 47,
       "2026-12-11": 47,
       "2026-12-12": 47,
       "2026-12-13": 47
     },
-    "rankUscita": 10,
-    "rankVoto": 13
+    "rankUscita": 9,
+    "rankVoto": 12
   },
   {
     "title": "Succederà questa notte",
@@ -1154,19 +911,13 @@
     },
     "releaseDate": "2026-12-03",
     "showtimes": [
-      "10:40",
       "16:30",
       "19:00",
-      "21:30"
+      "21:30",
+      "21:40"
     ],
-    "showtimesDate": "2026-12-08",
+    "showtimesDate": "2026-12-09",
     "days": {
-      "2026-12-08": [
-        "10:40",
-        "16:30",
-        "19:00",
-        "21:30"
-      ],
       "2026-12-09": [
         "16:30",
         "19:00",
@@ -1181,27 +932,12 @@
       ],
       "2026-12-12": [
         "19:10"
+      ],
+      "2026-12-13": [
+        "19:10"
       ]
     },
     "shows": {
-      "2026-12-08": [
-        {
-          "time": "10:40",
-          "tags": []
-        },
-        {
-          "time": "16:30",
-          "tags": []
-        },
-        {
-          "time": "19:00",
-          "tags": []
-        },
-        {
-          "time": "21:30",
-          "tags": []
-        }
-      ],
       "2026-12-09": [
         {
           "time": "16:30",
@@ -1237,42 +973,44 @@
           "time": "19:10",
           "tags": []
         }
+      ],
+      "2026-12-13": [
+        {
+          "time": "19:10",
+          "tags": []
+        }
       ]
     },
     "room": "Sala 1",
     "vo": false,
     "url": "https://ucicinemas.it/film/succedera-questa-notte/",
     "smart": {
-      "2026-12-08": 52,
       "2026-12-09": 64,
       "2026-12-10": 42,
       "2026-12-11": 42,
-      "2026-12-12": 42
+      "2026-12-12": 42,
+      "2026-12-13": 42
     },
-    "rankUscita": 5,
-    "rankVoto": 14
+    "rankUscita": 4,
+    "rankVoto": 13
   },
   {
     "title": "La notte delle fragole",
     "poster": "https://image.tmdb.org/t/p/w185/zW9saC1YPpD4VPVCyDbhsGdzjxu.jpg",
-    "rating": 5.8,
+    "rating": 5.9,
     "ratings": {
       "letterboxd": null,
-      "imdb": 5.8,
+      "imdb": 5.9,
       "metacritic": null,
       "mubi": null
     },
     "releaseDate": "2026-11-26",
     "showtimes": [
-      "13:30",
-      "16:00",
       "22:10"
     ],
     "showtimesDate": "2026-12-08",
     "days": {
       "2026-12-08": [
-        "13:30",
-        "16:00",
         "22:10"
       ],
       "2026-12-09": [
@@ -1283,14 +1021,6 @@
     "shows": {
       "2026-12-08": [
         {
-          "time": "13:30",
-          "tags": []
-        },
-        {
-          "time": "16:00",
-          "tags": []
-        },
-        {
           "time": "22:10",
           "tags": []
         }
@@ -1306,58 +1036,15 @@
         }
       ]
     },
-    "room": "Sala 2",
+    "room": "Sala 7",
     "vo": false,
     "url": "https://ucicinemas.it/film/la-notte-delle-fragole/",
     "smart": {
-      "2026-12-08": 41,
-      "2026-12-09": 43
+      "2026-12-08": 59,
+      "2026-12-09": 45
     },
-    "rankUscita": 11,
-    "rankVoto": 15
-  },
-  {
-    "title": "Il gatto col cappello",
-    "poster": "https://image.tmdb.org/t/p/w185/reGVZn7oCOXM5oaOTjV4MZhFwqT.jpg",
-    "rating": 5.7,
-    "ratings": {
-      "letterboxd": 6.1,
-      "imdb": 6.5,
-      "metacritic": 4.5,
-      "mubi": null
-    },
-    "releaseDate": "2026-11-05",
-    "showtimes": [
-      "10:10",
-      "13:40"
-    ],
-    "showtimesDate": "2026-12-08",
-    "days": {
-      "2026-12-08": [
-        "10:10",
-        "13:40"
-      ]
-    },
-    "shows": {
-      "2026-12-08": [
-        {
-          "time": "10:10",
-          "tags": []
-        },
-        {
-          "time": "13:40",
-          "tags": []
-        }
-      ]
-    },
-    "room": "Sala 12",
-    "vo": false,
-    "url": "https://ucicinemas.it/film/il-gatto-col-cappello/",
-    "smart": {
-      "2026-12-08": 26
-    },
-    "rankUscita": 15,
-    "rankVoto": 16
+    "rankUscita": 10,
+    "rankVoto": 14
   },
   {
     "title": "Un'altra notte violenta e silenziosa",
@@ -1400,11 +1087,11 @@
     "vo": false,
     "url": "https://ucicinemas.it/film/unaltra-notte-violenta-e-silenziosa/",
     "smart": {
-      "2026-12-08": 36,
+      "2026-12-08": 60,
       "2026-12-09": 39
     },
-    "rankUscita": 6,
-    "rankVoto": 17
+    "rankUscita": 5,
+    "rankVoto": 15
   },
   {
     "title": "Ti presento i Fotter",
@@ -1418,16 +1105,12 @@
     },
     "releaseDate": "2026-11-26",
     "showtimes": [
-      "14:10",
-      "16:50",
-      "20:10"
+      "22:40"
     ],
     "showtimesDate": "2026-12-08",
     "days": {
       "2026-12-08": [
-        "14:10",
-        "16:50",
-        "20:10"
+        "22:40"
       ],
       "2026-12-09": [
         "14:10",
@@ -1439,15 +1122,7 @@
     "shows": {
       "2026-12-08": [
         {
-          "time": "14:10",
-          "tags": []
-        },
-        {
-          "time": "16:50",
-          "tags": []
-        },
-        {
-          "time": "20:10",
+          "time": "22:40",
           "tags": []
         }
       ],
@@ -1470,52 +1145,15 @@
         }
       ]
     },
-    "room": "Sala 10",
+    "room": "Sala 12",
     "vo": false,
     "url": "https://ucicinemas.it/film/ti-presento-i-fotter/",
     "smart": {
-      "2026-12-08": 38,
+      "2026-12-08": 54,
       "2026-12-09": 54
     },
-    "rankUscita": 12,
-    "rankVoto": 18
-  },
-  {
-    "title": "Un weekend artificiale",
-    "poster": "https://image.tmdb.org/t/p/w185/x8fbJstLDEYYlJSCDj3v0MD9Lqd.jpg",
-    "rating": 5.5,
-    "ratings": {
-      "letterboxd": 5.5,
-      "imdb": 5.4,
-      "metacritic": null,
-      "mubi": null
-    },
-    "releaseDate": "2026-11-12",
-    "showtimes": [
-      "13:10"
-    ],
-    "showtimesDate": "2026-12-08",
-    "days": {
-      "2026-12-08": [
-        "13:10"
-      ]
-    },
-    "shows": {
-      "2026-12-08": [
-        {
-          "time": "13:10",
-          "tags": []
-        }
-      ]
-    },
-    "room": "Sala 7",
-    "vo": false,
-    "url": "https://ucicinemas.it/film/un-weekend-artificiale/",
-    "smart": {
-      "2026-12-08": 22
-    },
-    "rankUscita": 14,
-    "rankVoto": 19
+    "rankUscita": 11,
+    "rankVoto": 16
   },
   {
     "title": "Spider-Man: Brand New Brand New Day",
@@ -1529,23 +1167,13 @@
     },
     "releaseDate": "2026-12-03",
     "showtimes": [
-      "10:50",
-      "11:40",
       "14:20",
       "17:50",
       "19:10",
       "21:20"
     ],
-    "showtimesDate": "2026-12-08",
+    "showtimesDate": "2026-12-09",
     "days": {
-      "2026-12-08": [
-        "10:50",
-        "11:40",
-        "14:20",
-        "17:50",
-        "19:10",
-        "21:20"
-      ],
       "2026-12-09": [
         "14:20",
         "17:50",
@@ -1566,42 +1194,6 @@
       ]
     },
     "shows": {
-      "2026-12-08": [
-        {
-          "time": "10:50",
-          "tags": [
-            "XL"
-          ]
-        },
-        {
-          "time": "11:40",
-          "tags": [
-            "VO"
-          ]
-        },
-        {
-          "time": "14:20",
-          "tags": [
-            "XL"
-          ]
-        },
-        {
-          "time": "17:50",
-          "tags": [
-            "XL"
-          ]
-        },
-        {
-          "time": "19:10",
-          "tags": []
-        },
-        {
-          "time": "21:20",
-          "tags": [
-            "XL"
-          ]
-        }
-      ],
       "2026-12-09": [
         {
           "time": "14:20",
@@ -1663,15 +1255,14 @@
     "vo": false,
     "url": "https://ucicinemas.it/film/spider-man-brand-new-brand-new-day/",
     "smart": {
-      "2026-12-08": 70,
       "2026-12-09": 74,
       "2026-12-10": 53,
       "2026-12-11": 53,
       "2026-12-12": 53,
       "2026-12-13": 53
     },
-    "rankUscita": 7,
-    "rankVoto": 20
+    "rankUscita": 6,
+    "rankVoto": 17
   },
   {
     "title": "Novembre 1963 - L’assasinio di J.F. Kennedy",
@@ -1685,25 +1276,17 @@
     },
     "releaseDate": "2019-11-22",
     "showtimes": [
-      "15:20"
+      "15:20",
+      "20:30"
     ],
-    "showtimesDate": "2026-12-08",
+    "showtimesDate": "2026-12-09",
     "days": {
-      "2026-12-08": [
-        "15:20"
-      ],
       "2026-12-09": [
         "15:20",
         "20:30"
       ]
     },
     "shows": {
-      "2026-12-08": [
-        {
-          "time": "15:20",
-          "tags": []
-        }
-      ],
       "2026-12-09": [
         {
           "time": "15:20",
@@ -1719,56 +1302,10 @@
     "vo": false,
     "url": "https://ucicinemas.it/film/novembre-1963-lassasinio-di-jf-kennedy/",
     "smart": {
-      "2026-12-08": 26,
       "2026-12-09": 36
     },
-    "rankUscita": 18,
-    "rankVoto": 21
-  },
-  {
-    "title": "Il gruffalò e la strega Rossella",
-    "poster": "https://storage.googleapis.com/uci-infrastructure-bucket/Common/Movies/Posters/iZMXfpTXZV0lwiWAYiWM99derr7WkQUTmStnWQnB_resized_at_20261027190410.jpg",
-    "rating": null,
-    "ratings": {
-      "letterboxd": null,
-      "imdb": null,
-      "metacritic": null,
-      "mubi": null
-    },
-    "releaseDate": null,
-    "showtimes": [
-      "11:00",
-      "11:05"
-    ],
-    "showtimesDate": "2026-12-08",
-    "days": {
-      "2026-12-08": [
-        "11:00",
-        "11:05"
-      ]
-    },
-    "shows": {
-      "2026-12-08": [
-        {
-          "time": "11:00",
-          "tags": []
-        },
-        {
-          "time": "11:05",
-          "tags": [
-            "VO"
-          ]
-        }
-      ]
-    },
-    "room": "Sala 2",
-    "vo": false,
-    "url": "https://ucicinemas.it/film/il-gruffalo-e-la-stella-rossella/",
-    "smart": {
-      "2026-12-08": 44
-    },
-    "rankUscita": 22,
-    "rankVoto": 22
+    "rankUscita": 15,
+    "rankVoto": 18
   },
   {
     "title": "Puella Magi Madoka Magica - Il risveglio di Walpurgis",
@@ -1873,8 +1410,8 @@
       "2026-12-13": 50,
       "2026-12-14": 64
     },
-    "rankUscita": 23,
-    "rankVoto": 23
+    "rankUscita": 19,
+    "rankVoto": 19
   },
   {
     "title": "Rocky 4K - 50° Anniversario",
@@ -1891,12 +1428,8 @@
       "17:10",
       "21:50"
     ],
-    "showtimesDate": "2026-12-08",
+    "showtimesDate": "2026-12-09",
     "days": {
-      "2026-12-08": [
-        "17:10",
-        "21:50"
-      ],
       "2026-12-09": [
         "17:10",
         "21:50"
@@ -1918,16 +1451,6 @@
       ]
     },
     "shows": {
-      "2026-12-08": [
-        {
-          "time": "17:10",
-          "tags": []
-        },
-        {
-          "time": "21:50",
-          "tags": []
-        }
-      ],
       "2026-12-09": [
         {
           "time": "17:10",
@@ -1973,7 +1496,6 @@
     "vo": false,
     "url": "https://ucicinemas.it/film/rocky/",
     "smart": {
-      "2026-12-08": 44,
       "2026-12-09": 50,
       "2026-12-10": 43,
       "2026-12-11": 43,
@@ -1981,8 +1503,8 @@
       "2026-12-13": 43,
       "2026-12-14": 64
     },
-    "rankUscita": 24,
-    "rankVoto": 24
+    "rankUscita": 20,
+    "rankVoto": 20
   },
   {
     "title": "Scrooge: Gli spiriti del Natale",
@@ -1996,13 +1518,11 @@
     },
     "releaseDate": null,
     "showtimes": [
-      "10:20",
       "22:30"
     ],
     "showtimesDate": "2026-12-08",
     "days": {
       "2026-12-08": [
-        "10:20",
         "22:30"
       ],
       "2026-12-09": [
@@ -2015,16 +1535,15 @@
         "21:40"
       ],
       "2026-12-12": [
+        "21:40"
+      ],
+      "2026-12-13": [
         "21:40"
       ]
     },
     "shows": {
       "2026-12-08": [
         {
-          "time": "10:20",
-          "tags": []
-        },
-        {
           "time": "22:30",
           "tags": []
         }
@@ -2052,19 +1571,26 @@
           "time": "21:40",
           "tags": []
         }
+      ],
+      "2026-12-13": [
+        {
+          "time": "21:40",
+          "tags": []
+        }
       ]
     },
-    "room": "Sala 10",
+    "room": "Sala 14",
     "vo": false,
     "url": "https://ucicinemas.it/film/scrooge-gli-spiriti-del-natale/",
     "smart": {
-      "2026-12-08": 44,
+      "2026-12-08": 64,
       "2026-12-09": 43,
       "2026-12-10": 43,
       "2026-12-11": 43,
-      "2026-12-12": 43
+      "2026-12-12": 43,
+      "2026-12-13": 43
     },
-    "rankUscita": 25,
-    "rankVoto": 25
+    "rankUscita": 21,
+    "rankVoto": 21
   }
 ]
