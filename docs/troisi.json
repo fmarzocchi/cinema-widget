@@ -11,27 +11,17 @@
     },
     "releaseDate": "2026-12-03",
     "showtimes": [
-      "16:00"
+      "18:30",
+      "22:45"
     ],
-    "showtimesDate": "2026-12-08",
+    "showtimesDate": "2026-12-09",
     "days": {
-      "2026-12-08": [
-        "16:00"
-      ],
       "2026-12-09": [
         "18:30",
         "22:45"
       ]
     },
     "shows": {
-      "2026-12-08": [
-        {
-          "time": "16:00",
-          "tags": [
-            "VO"
-          ]
-        }
-      ],
       "2026-12-09": [
         {
           "time": "18:30",
@@ -51,8 +41,7 @@
     "vo": true,
     "url": "https://www.liveticket.it/opera.aspx?Id=717343",
     "smart": {
-      "2026-12-08": 79,
-      "2026-12-09": 93
+      "2026-12-09": 92
     },
     "rankUscita": 1,
     "rankVoto": 0
@@ -91,45 +80,8 @@
     "smart": {
       "2026-12-13": 68
     },
-    "rankUscita": 7,
+    "rankUscita": 6,
     "rankVoto": 1
-  },
-  {
-    "title": "Novecento - Atto II",
-    "poster": "https://cinematroisi.liveticket.it/wp-content/uploads/sites/48/900_it-180x257.jpg",
-    "rating": 7.5,
-    "ratings": {
-      "letterboxd": 7.7,
-      "imdb": 7.6,
-      "metacritic": 7,
-      "mubi": 7.8
-    },
-    "releaseDate": "1976-08-28",
-    "showtimes": [
-      "18:30"
-    ],
-    "showtimesDate": "2026-12-08",
-    "days": {
-      "2026-12-08": [
-        "18:30"
-      ]
-    },
-    "shows": {
-      "2026-12-08": [
-        {
-          "time": "18:30",
-          "tags": []
-        }
-      ]
-    },
-    "room": null,
-    "vo": false,
-    "url": "https://www.liveticket.it/opera.aspx?Id=705645",
-    "smart": {
-      "2026-12-08": 45
-    },
-    "rankUscita": 9,
-    "rankVoto": 2
   },
   {
     "title": "Il grande Giaffa",
@@ -166,44 +118,7 @@
       "2026-12-14": 87
     },
     "rankUscita": 0,
-    "rankVoto": 3
-  },
-  {
-    "title": "Se domani non torno",
-    "poster": "https://image.tmdb.org/t/p/w185/yfnAxbirYCIm1qP9ZT9LjYIj6DQ.jpg",
-    "rating": 7.1,
-    "ratings": {
-      "letterboxd": 7,
-      "imdb": 7.1,
-      "metacritic": null,
-      "mubi": null
-    },
-    "releaseDate": "2026-11-05",
-    "showtimes": [
-      "09:00"
-    ],
-    "showtimesDate": "2026-12-08",
-    "days": {
-      "2026-12-08": [
-        "09:00"
-      ]
-    },
-    "shows": {
-      "2026-12-08": [
-        {
-          "time": "09:00",
-          "tags": []
-        }
-      ]
-    },
-    "room": null,
-    "vo": false,
-    "url": "https://www.liveticket.it/opera.aspx?Id=715083",
-    "smart": {
-      "2026-12-08": 50
-    },
-    "rankUscita": 4,
-    "rankVoto": 4
+    "rankVoto": 2
   },
   {
     "title": "Da quando te ne sei andato",
@@ -239,8 +154,8 @@
     "smart": {
       "2026-12-10": 38
     },
-    "rankUscita": 8,
-    "rankVoto": 5
+    "rankUscita": 7,
+    "rankVoto": 3
   },
   {
     "title": "Butterfly Jam",
@@ -254,27 +169,17 @@
     },
     "releaseDate": "2026-12-03",
     "showtimes": [
-      "13:30"
+      "16:30",
+      "20:45"
     ],
-    "showtimesDate": "2026-12-08",
+    "showtimesDate": "2026-12-09",
     "days": {
-      "2026-12-08": [
-        "13:30"
-      ],
       "2026-12-09": [
         "16:30",
         "20:45"
       ]
     },
     "shows": {
-      "2026-12-08": [
-        {
-          "time": "13:30",
-          "tags": [
-            "VO"
-          ]
-        }
-      ],
       "2026-12-09": [
         {
           "time": "16:30",
@@ -294,11 +199,10 @@
     "vo": true,
     "url": "https://www.liveticket.it/opera.aspx?Id=717369",
     "smart": {
-      "2026-12-08": 43,
-      "2026-12-09": 58
+      "2026-12-09": 57
     },
     "rankUscita": 2,
-    "rankVoto": 6
+    "rankVoto": 4
   },
   {
     "title": "È andata così",
@@ -312,30 +216,15 @@
     },
     "releaseDate": "2026-11-26",
     "showtimes": [
-      "11:00",
-      "21:15"
+      "14:00"
     ],
-    "showtimesDate": "2026-12-08",
+    "showtimesDate": "2026-12-09",
     "days": {
-      "2026-12-08": [
-        "11:00",
-        "21:15"
-      ],
       "2026-12-09": [
         "14:00"
       ]
     },
     "shows": {
-      "2026-12-08": [
-        {
-          "time": "11:00",
-          "tags": []
-        },
-        {
-          "time": "21:15",
-          "tags": []
-        }
-      ],
       "2026-12-09": [
         {
           "time": "14:00",
@@ -347,11 +236,10 @@
     "vo": false,
     "url": "https://www.liveticket.it/opera.aspx?Id=716595",
     "smart": {
-      "2026-12-08": 69,
-      "2026-12-09": 55
+      "2026-12-09": 54
     },
     "rankUscita": 3,
-    "rankVoto": 7
+    "rankVoto": 5
   },
   {
     "title": "Eraserhead Xiu Xiu",
@@ -385,10 +273,10 @@
     "vo": false,
     "url": "https://www.liveticket.it/opera.aspx?Id=698229",
     "smart": {
-      "2026-12-11": 54
+      "2026-12-11": 53
     },
-    "rankUscita": 5,
-    "rankVoto": 8
+    "rankUscita": 4,
+    "rankVoto": 6
   },
   {
     "title": "A Maré",
@@ -424,7 +312,7 @@
     "smart": {
       "2026-12-10": 50
     },
-    "rankUscita": 6,
-    "rankVoto": 9
+    "rankUscita": 5,
+    "rankVoto": 7
   }
 ]
