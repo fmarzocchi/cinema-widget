@@ -11,26 +11,65 @@
     },
     "releaseDate": "2026-12-03",
     "showtimes": [
-      "18:30",
-      "22:45"
+      "16:30"
     ],
-    "showtimesDate": "2026-12-09",
+    "showtimesDate": "2026-12-10",
     "days": {
-      "2026-12-09": [
-        "18:30",
-        "22:45"
+      "2026-12-10": [
+        "16:30"
+      ],
+      "2026-12-11": [
+        "22:30"
+      ],
+      "2026-12-14": [
+        "14:00",
+        "21:30"
+      ],
+      "2026-12-15": [
+        "11:00",
+        "17:00"
       ]
     },
     "shows": {
-      "2026-12-09": [
+      "2026-12-10": [
         {
-          "time": "18:30",
+          "time": "16:30",
+          "tags": [
+            "VO"
+          ]
+        }
+      ],
+      "2026-12-11": [
+        {
+          "time": "22:30",
+          "tags": [
+            "VO"
+          ]
+        }
+      ],
+      "2026-12-14": [
+        {
+          "time": "14:00",
           "tags": [
             "VO"
           ]
         },
         {
-          "time": "22:45",
+          "time": "21:30",
+          "tags": [
+            "VO"
+          ]
+        }
+      ],
+      "2026-12-15": [
+        {
+          "time": "11:00",
+          "tags": [
+            "VO"
+          ]
+        },
+        {
+          "time": "17:00",
           "tags": [
             "VO"
           ]
@@ -41,10 +80,52 @@
     "vo": true,
     "url": "https://www.liveticket.it/opera.aspx?Id=717343",
     "smart": {
-      "2026-12-09": 92
+      "2026-12-10": 92,
+      "2026-12-11": 92,
+      "2026-12-14": 92,
+      "2026-12-15": 92
     },
-    "rankUscita": 1,
+    "rankUscita": 2,
     "rankVoto": 0
+  },
+  {
+    "title": "Trainspotting",
+    "poster": "https://image.tmdb.org/t/p/w185/rW8igIeFq2reJPgUYK5gukdSVVB.jpg",
+    "rating": 8.3,
+    "ratings": {
+      "letterboxd": 8.5,
+      "imdb": 8.1,
+      "metacritic": 8.3,
+      "mubi": 8.1
+    },
+    "releaseDate": "1996-10-03",
+    "showtimes": [
+      "09:00"
+    ],
+    "showtimesDate": "2026-12-14",
+    "days": {
+      "2026-12-14": [
+        "09:00"
+      ]
+    },
+    "shows": {
+      "2026-12-14": [
+        {
+          "time": "09:00",
+          "tags": [
+            "VO"
+          ]
+        }
+      ]
+    },
+    "room": null,
+    "vo": true,
+    "url": "https://www.liveticket.it/opera.aspx?Id=718498",
+    "smart": {
+      "2026-12-14": 55
+    },
+    "rankUscita": 13,
+    "rankVoto": 1
   },
   {
     "title": "American Movie",
@@ -80,8 +161,59 @@
     "smart": {
       "2026-12-13": 68
     },
-    "rankUscita": 6,
-    "rankVoto": 1
+    "rankUscita": 11,
+    "rankVoto": 2
+  },
+  {
+    "title": "Fjord",
+    "poster": "https://image.tmdb.org/t/p/w185/e6qR7qbqxe66vh2ONZ8d5pCphA6.jpg",
+    "rating": 7.5,
+    "ratings": {
+      "letterboxd": 7.4,
+      "imdb": 7.5,
+      "metacritic": 7.8,
+      "mubi": 7.1
+    },
+    "releaseDate": "2026-11-19",
+    "showtimes": [
+      "20:00"
+    ],
+    "showtimesDate": "2026-12-12",
+    "days": {
+      "2026-12-12": [
+        "20:00"
+      ],
+      "2026-12-14": [
+        "11:00"
+      ]
+    },
+    "shows": {
+      "2026-12-12": [
+        {
+          "time": "20:00",
+          "tags": [
+            "VO"
+          ]
+        }
+      ],
+      "2026-12-14": [
+        {
+          "time": "11:00",
+          "tags": [
+            "VO"
+          ]
+        }
+      ]
+    },
+    "room": null,
+    "vo": true,
+    "url": "https://www.liveticket.it/opera.aspx?Id=709220",
+    "smart": {
+      "2026-12-12": 73,
+      "2026-12-14": 59
+    },
+    "rankUscita": 5,
+    "rankVoto": 3
   },
   {
     "title": "Il grande Giaffa",
@@ -115,10 +247,149 @@
     "vo": false,
     "url": "https://www.liveticket.it/opera.aspx?Id=717082",
     "smart": {
-      "2026-12-14": 87
+      "2026-12-14": 72
     },
-    "rankUscita": 0,
-    "rankVoto": 2
+    "rankUscita": 1,
+    "rankVoto": 4
+  },
+  {
+    "title": "The Dreamers - I sognatori",
+    "poster": "https://image.tmdb.org/t/p/w185/pinNViE433kLUrJppjFAOzgWxdl.jpg",
+    "rating": 7.2,
+    "ratings": {
+      "letterboxd": 7.1,
+      "imdb": 7.1,
+      "metacritic": 6.3,
+      "mubi": 8.1
+    },
+    "releaseDate": "2003-10-10",
+    "showtimes": [
+      "23:58"
+    ],
+    "showtimesDate": "2026-12-14",
+    "days": {
+      "2026-12-14": [
+        "23:58"
+      ]
+    },
+    "shows": {
+      "2026-12-14": [
+        {
+          "time": "23:58",
+          "tags": [
+            "VO"
+          ]
+        }
+      ]
+    },
+    "room": null,
+    "vo": true,
+    "url": "https://www.liveticket.it/opera.aspx?Id=638825",
+    "smart": {
+      "2026-12-14": 41
+    },
+    "rankUscita": 10,
+    "rankVoto": 5
+  },
+  {
+    "title": "Una storia",
+    "poster": "https://image.tmdb.org/t/p/w185/kZzFOWsc3LbCGRLdsFofbMM7dly.jpg",
+    "rating": 6.5,
+    "ratings": {
+      "letterboxd": 6.5,
+      "imdb": 6.4,
+      "metacritic": null,
+      "mubi": null
+    },
+    "releaseDate": "2026-09-24",
+    "showtimes": [
+      "19:00"
+    ],
+    "showtimesDate": "2026-12-16",
+    "days": {
+      "2026-12-16": [
+        "19:00"
+      ]
+    },
+    "shows": {
+      "2026-12-16": [
+        {
+          "time": "19:00",
+          "tags": []
+        }
+      ]
+    },
+    "room": null,
+    "vo": false,
+    "url": "https://www.liveticket.it/opera.aspx?Id=719554",
+    "smart": {
+      "2026-12-16": 35
+    },
+    "rankUscita": 7,
+    "rankVoto": 6
+  },
+  {
+    "title": "Exit 8",
+    "poster": "https://image.tmdb.org/t/p/w185/7IkfaPA5v3PmACvfebQkpubHOy1.jpg",
+    "rating": 6.5,
+    "ratings": {
+      "letterboxd": 6.3,
+      "imdb": 6.5,
+      "metacritic": 7.1,
+      "mubi": 6.2
+    },
+    "releaseDate": "2026-04-23",
+    "showtimes": [
+      "00:30"
+    ],
+    "showtimesDate": "2026-12-11",
+    "days": {
+      "2026-12-11": [
+        "00:30"
+      ],
+      "2026-12-12": [
+        "00:30"
+      ],
+      "2026-12-14": [
+        "00:30"
+      ]
+    },
+    "shows": {
+      "2026-12-11": [
+        {
+          "time": "00:30",
+          "tags": [
+            "VO"
+          ]
+        }
+      ],
+      "2026-12-12": [
+        {
+          "time": "00:30",
+          "tags": [
+            "VO"
+          ]
+        }
+      ],
+      "2026-12-14": [
+        {
+          "time": "00:30",
+          "tags": [
+            "VO"
+          ]
+        }
+      ]
+    },
+    "room": null,
+    "vo": true,
+    "url": "https://www.liveticket.it/opera.aspx?Id=720743",
+    "smart": {
+      "2026-12-11": 47,
+      "2026-12-12": 47,
+      "2026-12-14": 33
+    },
+    "rankUscita": 8,
+    "rankVoto": 7
   },
   {
     "title": "Da quando te ne sei andato",
@@ -154,8 +425,8 @@
     "smart": {
       "2026-12-10": 38
     },
-    "rankUscita": 7,
-    "rankVoto": 3
+    "rankUscita": 12,
+    "rankVoto": 8
   },
   {
     "title": "Butterfly Jam",
@@ -169,26 +440,40 @@
     },
     "releaseDate": "2026-12-03",
     "showtimes": [
-      "16:30",
-      "20:45"
+      "14:00"
     ],
-    "showtimesDate": "2026-12-09",
+    "showtimesDate": "2026-12-10",
     "days": {
-      "2026-12-09": [
-        "16:30",
-        "20:45"
+      "2026-12-10": [
+        "14:00"
+      ],
+      "2026-12-14": [
+        "17:00"
+      ],
+      "2026-12-15": [
+        "15:00"
       ]
     },
     "shows": {
-      "2026-12-09": [
+      "2026-12-10": [
         {
-          "time": "16:30",
+          "time": "14:00",
           "tags": [
             "VO"
           ]
-        },
+        }
+      ],
+      "2026-12-14": [
         {
-          "time": "20:45",
+          "time": "17:00",
+          "tags": [
+            "VO"
+          ]
+        }
+      ],
+      "2026-12-15": [
+        {
+          "time": "15:00",
           "tags": [
             "VO"
           ]
@@ -199,10 +484,59 @@
     "vo": true,
     "url": "https://www.liveticket.it/opera.aspx?Id=717369",
     "smart": {
-      "2026-12-09": 57
+      "2026-12-10": 56,
+      "2026-12-14": 42,
+      "2026-12-15": 42
     },
-    "rankUscita": 2,
-    "rankVoto": 4
+    "rankUscita": 3,
+    "rankVoto": 9
+  },
+  {
+    "title": "Dune - Parte tre",
+    "poster": "https://image.tmdb.org/t/p/w185/7TuK5ltI7fdjHz5XsbkbnzFcU7Z.jpg",
+    "rating": null,
+    "ratings": {
+      "letterboxd": null,
+      "imdb": null,
+      "metacritic": null,
+      "mubi": null
+    },
+    "releaseDate": "2026-12-16",
+    "showtimes": [
+      "11:00",
+      "21:30"
+    ],
+    "showtimesDate": "2026-12-16",
+    "days": {
+      "2026-12-16": [
+        "11:00",
+        "21:30"
+      ]
+    },
+    "shows": {
+      "2026-12-16": [
+        {
+          "time": "11:00",
+          "tags": [
+            "VO"
+          ]
+        },
+        {
+          "time": "21:30",
+          "tags": [
+            "VO"
+          ]
+        }
+      ]
+    },
+    "room": null,
+    "vo": true,
+    "url": "https://www.liveticket.it/opera.aspx?Id=713252",
+    "smart": {
+      "2026-12-16": 79
+    },
+    "rankUscita": 0,
+    "rankVoto": 10
   },
   {
     "title": "È andata così",
@@ -216,18 +550,27 @@
     },
     "releaseDate": "2026-11-26",
     "showtimes": [
-      "14:00"
+      "11:00"
     ],
-    "showtimesDate": "2026-12-09",
+    "showtimesDate": "2026-12-10",
     "days": {
-      "2026-12-09": [
-        "14:00"
+      "2026-12-10": [
+        "11:00"
+      ],
+      "2026-12-15": [
+        "13:00"
       ]
     },
     "shows": {
-      "2026-12-09": [
+      "2026-12-10": [
         {
-          "time": "14:00",
+          "time": "11:00",
+          "tags": []
+        }
+      ],
+      "2026-12-15": [
+        {
+          "time": "13:00",
           "tags": []
         }
       ]
@@ -236,10 +579,11 @@
     "vo": false,
     "url": "https://www.liveticket.it/opera.aspx?Id=716595",
     "smart": {
-      "2026-12-09": 54
+      "2026-12-10": 68,
+      "2026-12-15": 54
     },
-    "rankUscita": 3,
-    "rankVoto": 5
+    "rankUscita": 4,
+    "rankVoto": 11
   },
   {
     "title": "Eraserhead Xiu Xiu",
@@ -275,8 +619,8 @@
     "smart": {
       "2026-12-11": 53
     },
-    "rankUscita": 4,
-    "rankVoto": 6
+    "rankUscita": 6,
+    "rankVoto": 12
   },
   {
     "title": "A Maré",
@@ -312,7 +656,7 @@
     "smart": {
       "2026-12-10": 50
     },
-    "rankUscita": 5,
-    "rankVoto": 7
+    "rankUscita": 9,
+    "rankVoto": 13
   }
 ]
