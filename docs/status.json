@@ -1,14 +1,14 @@
 {
-  "updatedAt": "2026-12-11T11:25:54.076Z",
-  "today": "2026-12-11",
+  "updatedAt": "2026-12-12T08:03:34.360Z",
+  "today": "2026-12-12",
   "ratingScale": 10,
   "ratingSources": {
-    "film": 51,
-    "letterboxd": 31,
-    "imdb": 32,
-    "metacritic": 23,
+    "film": 49,
+    "letterboxd": 33,
+    "imdb": 33,
+    "metacritic": 24,
     "mubi": 22,
-    "media": 33
+    "media": 34
   },
   "widgetUrl": "https://fmarzocchi.github.io/cinema-widget/cinema.json",
   "feeds": [
@@ -32,7 +32,7 @@
       "key": "andromeda",
       "label": "ANDROMEDA",
       "cinema": "Multisala Andromeda",
-      "count": 20,
+      "count": 19,
       "state": "ok",
       "url": "https://fmarzocchi.github.io/cinema-widget/andromeda.json"
     }
