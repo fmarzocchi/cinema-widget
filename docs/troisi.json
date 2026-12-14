@@ -35,7 +35,7 @@
     "smart": {
       "2026-12-19": 52
     },
-    "rankUscita": 12,
+    "rankUscita": 14,
     "rankVoto": 0
   },
   {
@@ -109,8 +109,8 @@
     "vo": true,
     "url": "https://www.liveticket.it/opera.aspx?Id=717343",
     "smart": {
-      "2026-12-14": 90,
-      "2026-12-15": 90,
+      "2026-12-14": 89,
+      "2026-12-15": 89,
       "2026-12-17": 70
     },
     "rankUscita": 2,
@@ -164,8 +164,45 @@
       "2026-12-14": 55,
       "2026-12-15": 55
     },
-    "rankUscita": 10,
+    "rankUscita": 12,
     "rankVoto": 2
+  },
+  {
+    "title": "Ghost World",
+    "poster": "https://image.tmdb.org/t/p/w185/zvFoIfDPsFNr0j38MwpfWAIhpqC.jpg",
+    "rating": 7.8,
+    "ratings": {
+      "letterboxd": 7.2,
+      "imdb": 7.3,
+      "metacritic": 9.1,
+      "mubi": 7.7
+    },
+    "releaseDate": "2002-11-08",
+    "showtimes": [
+      "21:30"
+    ],
+    "showtimesDate": "2026-12-20",
+    "days": {
+      "2026-12-20": [
+        "21:30"
+      ]
+    },
+    "shows": {
+      "2026-12-20": [
+        {
+          "time": "21:30",
+          "tags": []
+        }
+      ]
+    },
+    "room": null,
+    "vo": false,
+    "url": "https://www.liveticket.it/opera.aspx?Id=719874",
+    "smart": {
+      "2026-12-20": 44
+    },
+    "rankUscita": 11,
+    "rankVoto": 3
   },
   {
     "title": "Fjord",
@@ -201,10 +238,10 @@
     "vo": true,
     "url": "https://www.liveticket.it/opera.aspx?Id=709220",
     "smart": {
-      "2026-12-14": 58
+      "2026-12-14": 57
     },
     "rankUscita": 6,
-    "rankVoto": 3
+    "rankVoto": 4
   },
   {
     "title": "Festa in casa Muppet",
@@ -240,8 +277,8 @@
     "smart": {
       "2026-12-18": 44
     },
-    "rankUscita": 11,
-    "rankVoto": 4
+    "rankUscita": 13,
+    "rankVoto": 5
   },
   {
     "title": "Dune - Parte tre",
@@ -277,6 +314,11 @@
         "13:30",
         "16:30",
         "21:30"
+      ],
+      "2026-12-20": [
+        "13:00",
+        "15:45",
+        "18:45"
       ]
     },
     "shows": {
@@ -347,6 +389,26 @@
             "VO"
           ]
         }
+      ],
+      "2026-12-20": [
+        {
+          "time": "13:00",
+          "tags": [
+            "VO"
+          ]
+        },
+        {
+          "time": "15:45",
+          "tags": [
+            "VO"
+          ]
+        },
+        {
+          "time": "18:45",
+          "tags": [
+            "VO"
+          ]
+        }
       ]
     },
     "room": null,
@@ -356,10 +418,11 @@
       "2026-12-16": 85,
       "2026-12-17": 85,
       "2026-12-18": 85,
-      "2026-12-19": 85
+      "2026-12-19": 85,
+      "2026-12-20": 85
     },
     "rankUscita": 0,
-    "rankVoto": 5
+    "rankVoto": 6
   },
   {
     "title": "Il grande Giaffa",
@@ -393,10 +456,10 @@
     "vo": false,
     "url": "https://www.liveticket.it/opera.aspx?Id=717082",
     "smart": {
-      "2026-12-14": 67
+      "2026-12-14": 66
     },
     "rankUscita": 1,
-    "rankVoto": 6
+    "rankVoto": 7
   },
   {
     "title": "The Dreamers - I sognatori",
@@ -434,8 +497,45 @@
     "smart": {
       "2026-12-14": 41
     },
+    "rankUscita": 10,
+    "rankVoto": 8
+  },
+  {
+    "title": "Versi perversi",
+    "poster": "https://image.tmdb.org/t/p/w185/zwIYjmpxzezAzLyuhRExSU1sjFa.jpg",
+    "rating": 7.1,
+    "ratings": {
+      "letterboxd": null,
+      "imdb": 7.2,
+      "metacritic": null,
+      "mubi": 7
+    },
+    "releaseDate": "2017-10-11",
+    "showtimes": [
+      "11:00"
+    ],
+    "showtimesDate": "2026-12-20",
+    "days": {
+      "2026-12-20": [
+        "11:00"
+      ]
+    },
+    "shows": {
+      "2026-12-20": [
+        {
+          "time": "11:00",
+          "tags": []
+        }
+      ]
+    },
+    "room": null,
+    "vo": false,
+    "url": "https://www.liveticket.it/opera.aspx?Id=710908",
+    "smart": {
+      "2026-12-20": 35
+    },
     "rankUscita": 9,
-    "rankVoto": 7
+    "rankVoto": 9
   },
   {
     "title": "È andata così",
@@ -472,7 +572,7 @@
       "2026-12-15": 50
     },
     "rankUscita": 5,
-    "rankVoto": 8
+    "rankVoto": 10
   },
   {
     "title": "Una storia",
@@ -509,7 +609,7 @@
       "2026-12-16": 35
     },
     "rankUscita": 7,
-    "rankVoto": 9
+    "rankVoto": 11
   },
   {
     "title": "Exit 8",
@@ -525,27 +625,19 @@
     "showtimes": [
       "00:30"
     ],
-    "showtimesDate": "2026-12-14",
+    "showtimesDate": "2026-12-18",
     "days": {
-      "2026-12-14": [
-        "00:30"
-      ],
       "2026-12-18": [
         "00:30"
       ],
       "2026-12-19": [
+        "00:30"
+      ],
+      "2026-12-20": [
         "00:30"
       ]
     },
     "shows": {
-      "2026-12-14": [
-        {
-          "time": "00:30",
-          "tags": [
-            "VO"
-          ]
-        }
-      ],
       "2026-12-18": [
         {
           "time": "00:30",
@@ -555,6 +647,14 @@
         }
       ],
       "2026-12-19": [
+        {
+          "time": "00:30",
+          "tags": [
+            "VO"
+          ]
+        }
+      ],
+      "2026-12-20": [
         {
           "time": "00:30",
           "tags": [
@@ -567,12 +667,12 @@
     "vo": true,
     "url": "https://www.liveticket.it/opera.aspx?Id=720743",
     "smart": {
-      "2026-12-14": 33,
       "2026-12-18": 33,
-      "2026-12-19": 28
+      "2026-12-19": 28,
+      "2026-12-20": 28
     },
     "rankUscita": 8,
-    "rankVoto": 10
+    "rankVoto": 12
   },
   {
     "title": "Butterfly Jam",
@@ -619,11 +719,11 @@
     "vo": true,
     "url": "https://www.liveticket.it/opera.aspx?Id=717369",
     "smart": {
-      "2026-12-14": 41,
-      "2026-12-15": 41
+      "2026-12-14": 40,
+      "2026-12-15": 40
     },
     "rankUscita": 3,
-    "rankVoto": 11
+    "rankVoto": 13
   },
   {
     "title": "Fuksas - Da tutta la vita",
@@ -660,44 +760,7 @@
       "2026-12-17": 51
     },
     "rankUscita": 4,
-    "rankVoto": 12
-  },
-  {
-    "title": "American Movie (Ried.)",
-    "poster": "https://cinematroisi.liveticket.it/wp-content/uploads/sites/48/00316046-180x257.jpg",
-    "rating": null,
-    "ratings": {
-      "letterboxd": null,
-      "imdb": null,
-      "metacritic": null,
-      "mubi": null
-    },
-    "releaseDate": null,
-    "showtimes": [
-      "21:45"
-    ],
-    "showtimesDate": "2026-12-13",
-    "days": {
-      "2026-12-13": [
-        "21:45"
-      ]
-    },
-    "shows": {
-      "2026-12-13": [
-        {
-          "time": "21:45",
-          "tags": []
-        }
-      ]
-    },
-    "room": null,
-    "vo": false,
-    "url": "https://www.liveticket.it/opera.aspx?Id=719872",
-    "smart": {
-      "2026-12-13": 64
-    },
-    "rankUscita": 13,
-    "rankVoto": 13
+    "rankVoto": 14
   },
   {
     "title": "Lincontro",
@@ -733,7 +796,7 @@
     "smart": {
       "2026-12-16": 50
     },
-    "rankUscita": 14,
-    "rankVoto": 14
+    "rankUscita": 15,
+    "rankVoto": 15
   }
 ]

@@ -13,14 +13,14 @@
     "showtimes": [
       "20:45"
     ],
-    "showtimesDate": "2026-12-13",
+    "showtimesDate": "2026-12-14",
     "days": {
-      "2026-12-13": [
+      "2026-12-14": [
         "20:45"
       ]
     },
     "shows": {
-      "2026-12-13": [
+      "2026-12-14": [
         {
           "time": "20:45",
           "tags": []
@@ -31,7 +31,7 @@
     "vo": false,
     "url": "https://roma.andromeda.18tickets.it/film/99056",
     "smart": {
-      "2026-12-13": 69
+      "2026-12-14": 50
     },
     "rankUscita": 15,
     "rankVoto": 0
@@ -105,7 +105,7 @@
     "vo": false,
     "url": "https://roma.andromeda.18tickets.it/film/86088",
     "smart": {
-      "2026-12-14": 48
+      "2026-12-14": 43
     },
     "rankUscita": 14,
     "rankVoto": 2
@@ -142,7 +142,7 @@
     "vo": false,
     "url": "https://roma.andromeda.18tickets.it/film/96683",
     "smart": {
-      "2026-12-14": 59
+      "2026-12-14": 54
     },
     "rankUscita": 3,
     "rankVoto": 3
@@ -179,7 +179,7 @@
     "vo": false,
     "url": "https://roma.andromeda.18tickets.it/film/92557",
     "smart": {
-      "2026-12-14": 48
+      "2026-12-14": 43
     },
     "rankUscita": 12,
     "rankVoto": 4
@@ -198,14 +198,14 @@
     "showtimes": [
       "21:30"
     ],
-    "showtimesDate": "2026-12-13",
+    "showtimesDate": "2026-12-14",
     "days": {
-      "2026-12-13": [
+      "2026-12-14": [
         "21:30"
       ]
     },
     "shows": {
-      "2026-12-13": [
+      "2026-12-14": [
         {
           "time": "21:30",
           "tags": []
@@ -216,7 +216,7 @@
     "vo": false,
     "url": "https://roma.andromeda.18tickets.it/film/95690",
     "smart": {
-      "2026-12-13": 67
+      "2026-12-14": 47
     },
     "rankUscita": 8,
     "rankVoto": 5
@@ -259,7 +259,7 @@
     "vo": false,
     "url": "https://roma.andromeda.18tickets.it/film/93908",
     "smart": {
-      "2026-12-14": 60
+      "2026-12-14": 50
     },
     "rankUscita": 9,
     "rankVoto": 6
@@ -278,14 +278,14 @@
     "showtimes": [
       "21:15"
     ],
-    "showtimesDate": "2026-12-13",
+    "showtimesDate": "2026-12-14",
     "days": {
-      "2026-12-13": [
+      "2026-12-14": [
         "21:15"
       ]
     },
     "shows": {
-      "2026-12-13": [
+      "2026-12-14": [
         {
           "time": "21:15",
           "tags": []
@@ -296,7 +296,7 @@
     "vo": false,
     "url": "https://roma.andromeda.18tickets.it/film/96680",
     "smart": {
-      "2026-12-13": 65
+      "2026-12-14": 46
     },
     "rankUscita": 2,
     "rankVoto": 7
@@ -313,27 +313,39 @@
     },
     "releaseDate": "2026-12-03",
     "showtimes": [
+      "16:30",
+      "18:45",
       "21:20"
     ],
-    "showtimesDate": "2026-12-13",
+    "showtimesDate": "2026-12-14",
     "days": {
-      "2026-12-13": [
+      "2026-12-14": [
+        "16:30",
+        "18:45",
         "21:20"
       ]
     },
     "shows": {
-      "2026-12-13": [
+      "2026-12-14": [
+        {
+          "time": "16:30",
+          "tags": []
+        },
+        {
+          "time": "18:45",
+          "tags": []
+        },
         {
           "time": "21:20",
           "tags": []
         }
       ]
     },
-    "room": null,
+    "room": "Sala 6",
     "vo": false,
     "url": "https://roma.andromeda.18tickets.it/film/95624",
     "smart": {
-      "2026-12-13": 61
+      "2026-12-14": 61
     },
     "rankUscita": 4,
     "rankVoto": 8
@@ -370,7 +382,7 @@
     "vo": false,
     "url": "https://roma.andromeda.18tickets.it/film/95592",
     "smart": {
-      "2026-12-14": 43
+      "2026-12-14": 38
     },
     "rankUscita": 10,
     "rankVoto": 9
@@ -387,27 +399,33 @@
     },
     "releaseDate": "2026-11-12",
     "showtimes": [
+      "19:10",
       "21:30"
     ],
-    "showtimesDate": "2026-12-13",
+    "showtimesDate": "2026-12-14",
     "days": {
-      "2026-12-13": [
+      "2026-12-14": [
+        "19:10",
         "21:30"
       ]
     },
     "shows": {
-      "2026-12-13": [
+      "2026-12-14": [
+        {
+          "time": "19:10",
+          "tags": []
+        },
         {
           "time": "21:30",
           "tags": []
         }
       ]
     },
-    "room": null,
+    "room": "Sala 1",
     "vo": false,
     "url": "https://roma.andromeda.18tickets.it/film/88595",
     "smart": {
-      "2026-12-13": 51
+      "2026-12-14": 41
     },
     "rankUscita": 13,
     "rankVoto": 10
@@ -444,7 +462,7 @@
     "vo": false,
     "url": "https://roma.andromeda.18tickets.it/film/96682",
     "smart": {
-      "2026-12-14": 45
+      "2026-12-14": 39
     },
     "rankUscita": 5,
     "rankVoto": 11
@@ -481,7 +499,7 @@
     "vo": false,
     "url": "https://roma.andromeda.18tickets.it/film/96684",
     "smart": {
-      "2026-12-14": 41
+      "2026-12-14": 36
     },
     "rankUscita": 6,
     "rankVoto": 12
@@ -518,7 +536,7 @@
     "vo": false,
     "url": "https://roma.andromeda.18tickets.it/film/93844",
     "smart": {
-      "2026-12-14": 37
+      "2026-12-14": 31
     },
     "rankUscita": 11,
     "rankVoto": 13
@@ -529,33 +547,39 @@
     "rating": 5.2,
     "ratings": {
       "letterboxd": 5.7,
-      "imdb": 6.2,
+      "imdb": 6.1,
       "metacritic": 3.8,
       "mubi": null
     },
     "releaseDate": "2026-12-03",
     "showtimes": [
+      "19:00",
       "21:15"
     ],
-    "showtimesDate": "2026-12-13",
+    "showtimesDate": "2026-12-14",
     "days": {
-      "2026-12-13": [
+      "2026-12-14": [
+        "19:00",
         "21:15"
       ]
     },
     "shows": {
-      "2026-12-13": [
+      "2026-12-14": [
+        {
+          "time": "19:00",
+          "tags": []
+        },
         {
           "time": "21:15",
           "tags": []
         }
       ]
     },
-    "room": null,
+    "room": "Sala 7",
     "vo": false,
     "url": "https://roma.andromeda.18tickets.it/film/95723",
     "smart": {
-      "2026-12-13": 52
+      "2026-12-14": 41
     },
     "rankUscita": 7,
     "rankVoto": 14
@@ -647,25 +671,22 @@
     },
     "releaseDate": null,
     "showtimes": [
+      "18:45",
       "21:00"
     ],
-    "showtimesDate": "2026-12-13",
+    "showtimesDate": "2026-12-14",
     "days": {
-      "2026-12-13": [
-        "21:00"
-      ],
       "2026-12-14": [
+        "18:45",
         "21:00"
       ]
     },
     "shows": {
-      "2026-12-13": [
-        {
-          "time": "21:00",
-          "tags": []
-        }
-      ],
       "2026-12-14": [
+        {
+          "time": "18:45",
+          "tags": []
+        },
         {
           "time": "21:00",
           "tags": [
@@ -678,8 +699,7 @@
     "vo": false,
     "url": "https://roma.andromeda.18tickets.it/film/96687",
     "smart": {
-      "2026-12-13": 64,
-      "2026-12-14": 50
+      "2026-12-14": 55
     },
     "rankUscita": 16,
     "rankVoto": 16
@@ -716,7 +736,7 @@
     "vo": false,
     "url": "https://roma.andromeda.18tickets.it/film/97208",
     "smart": {
-      "2026-12-14": 50
+      "2026-12-14": 45
     },
     "rankUscita": 17,
     "rankVoto": 17
@@ -735,14 +755,14 @@
     "showtimes": [
       "21:00"
     ],
-    "showtimesDate": "2026-12-13",
+    "showtimesDate": "2026-12-14",
     "days": {
-      "2026-12-13": [
+      "2026-12-14": [
         "21:00"
       ]
     },
     "shows": {
-      "2026-12-13": [
+      "2026-12-14": [
         {
           "time": "21:00",
           "tags": []
@@ -753,7 +773,7 @@
     "vo": false,
     "url": "https://roma.andromeda.18tickets.it/film/97274",
     "smart": {
-      "2026-12-13": 64
+      "2026-12-14": 45
     },
     "rankUscita": 18,
     "rankVoto": 18

@@ -1,14 +1,14 @@
 {
-  "updatedAt": "2026-12-13T18:51:38.811Z",
-  "today": "2026-12-13",
+  "updatedAt": "2026-12-14T09:53:06.435Z",
+  "today": "2026-12-14",
   "ratingScale": 10,
   "ratingSources": {
-    "film": 49,
-    "letterboxd": 34,
-    "imdb": 34,
-    "metacritic": 25,
-    "mubi": 23,
-    "media": 35
+    "film": 50,
+    "letterboxd": 35,
+    "imdb": 36,
+    "metacritic": 26,
+    "mubi": 25,
+    "media": 37
   },
   "widgetUrl": "https://fmarzocchi.github.io/cinema-widget/cinema.json",
   "feeds": [
@@ -16,7 +16,7 @@
       "key": "porta",
       "label": "PORTA",
       "cinema": "UCI Cinemas Porta di Roma",
-      "count": 27,
+      "count": 26,
       "state": "ok",
       "url": "https://fmarzocchi.github.io/cinema-widget/porta.json"
     },
@@ -24,7 +24,7 @@
       "key": "troisi",
       "label": "TROISI",
       "cinema": "Cinema Troisi",
-      "count": 15,
+      "count": 16,
       "state": "ok",
       "url": "https://fmarzocchi.github.io/cinema-widget/troisi.json"
     },
