@@ -35,7 +35,7 @@
     "smart": {
       "2026-12-19": 52
     },
-    "rankUscita": 11,
+    "rankUscita": 12,
     "rankVoto": 0
   },
   {
@@ -123,7 +123,7 @@
     "smart": {
       "2026-12-20": 44
     },
-    "rankUscita": 8,
+    "rankUscita": 9,
     "rankVoto": 2
   },
   {
@@ -160,7 +160,7 @@
     "smart": {
       "2026-12-22": 55
     },
-    "rankUscita": 3,
+    "rankUscita": 4,
     "rankVoto": 3
   },
   {
@@ -197,7 +197,7 @@
     "smart": {
       "2026-12-18": 44
     },
-    "rankUscita": 9,
+    "rankUscita": 10,
     "rankVoto": 4
   },
   {
@@ -425,7 +425,7 @@
     "smart": {
       "2026-12-21": 36
     },
-    "rankUscita": 7,
+    "rankUscita": 8,
     "rankVoto": 6
   },
   {
@@ -462,7 +462,7 @@
     "smart": {
       "2026-12-20": 35
     },
-    "rankUscita": 6,
+    "rankUscita": 7,
     "rankVoto": 7
   },
   {
@@ -499,8 +499,45 @@
     "smart": {
       "2026-12-22": 35
     },
-    "rankUscita": 10,
+    "rankUscita": 11,
     "rankVoto": 8
+  },
+  {
+    "title": "È andata così",
+    "poster": "https://image.tmdb.org/t/p/w185/IpSuXa9O1yWq38g0bzhEmlXUX6.jpg",
+    "rating": 6.6,
+    "ratings": {
+      "letterboxd": 6.5,
+      "imdb": 6.7,
+      "metacritic": null,
+      "mubi": null
+    },
+    "releaseDate": "2026-11-26",
+    "showtimes": [
+      "14:00"
+    ],
+    "showtimesDate": "2026-12-16",
+    "days": {
+      "2026-12-16": [
+        "14:00"
+      ]
+    },
+    "shows": {
+      "2026-12-16": [
+        {
+          "time": "14:00",
+          "tags": []
+        }
+      ]
+    },
+    "room": null,
+    "vo": false,
+    "url": "https://www.liveticket.it/opera.aspx?Id=716595",
+    "smart": {
+      "2026-12-16": 49
+    },
+    "rankUscita": 3,
+    "rankVoto": 9
   },
   {
     "title": "Una storia",
@@ -536,8 +573,8 @@
     "smart": {
       "2026-12-16": 34
     },
-    "rankUscita": 4,
-    "rankVoto": 9
+    "rankUscita": 5,
+    "rankVoto": 10
   },
   {
     "title": "Exit 8",
@@ -611,8 +648,8 @@
       "2026-12-20": 28,
       "2026-12-21": 28
     },
-    "rankUscita": 5,
-    "rankVoto": 10
+    "rankUscita": 6,
+    "rankVoto": 11
   },
   {
     "title": "Fuksas - Da tutta la vita",
@@ -659,7 +696,7 @@
       "2026-12-21": 50
     },
     "rankUscita": 2,
-    "rankVoto": 11
+    "rankVoto": 12
   },
   {
     "title": "Lincontro",
@@ -695,7 +732,7 @@
     "smart": {
       "2026-12-16": 50
     },
-    "rankUscita": 12,
-    "rankVoto": 12
+    "rankUscita": 13,
+    "rankVoto": 13
   }
 ]
