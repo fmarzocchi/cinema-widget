@@ -164,49 +164,12 @@
     "rankVoto": 3
   },
   {
-    "title": "Festa in casa Muppet",
-    "poster": "https://image.tmdb.org/t/p/w185/mccMwy0YsG1Vwwby1xPzkyEfQi2.jpg",
-    "rating": 7.4,
-    "ratings": {
-      "letterboxd": 8.1,
-      "imdb": 7.8,
-      "metacritic": 6.4,
-      "mubi": 7.4
-    },
-    "releaseDate": "1992-12-20",
-    "showtimes": [
-      "16:15"
-    ],
-    "showtimesDate": "2026-12-18",
-    "days": {
-      "2026-12-18": [
-        "16:15"
-      ]
-    },
-    "shows": {
-      "2026-12-18": [
-        {
-          "time": "16:15",
-          "tags": []
-        }
-      ]
-    },
-    "room": null,
-    "vo": false,
-    "url": "https://www.liveticket.it/opera.aspx?Id=720900",
-    "smart": {
-      "2026-12-18": 44
-    },
-    "rankUscita": 9,
-    "rankVoto": 4
-  },
-  {
     "title": "Dune - Parte tre",
     "poster": "https://image.tmdb.org/t/p/w185/7TuK5ltI7fdjHz5XsbkbnzFcU7Z.jpg",
-    "rating": 7.3,
+    "rating": 7.5,
     "ratings": {
       "letterboxd": 8,
-      "imdb": null,
+      "imdb": 8,
       "metacritic": 6.5,
       "mubi": null
     },
@@ -386,15 +349,52 @@
     "vo": true,
     "url": "https://www.liveticket.it/opera.aspx?Id=713252",
     "smart": {
-      "2026-12-17": 84,
-      "2026-12-18": 84,
-      "2026-12-19": 84,
-      "2026-12-20": 84,
-      "2026-12-21": 84,
-      "2026-12-22": 84,
-      "2026-12-23": 84
+      "2026-12-17": 87,
+      "2026-12-18": 87,
+      "2026-12-19": 87,
+      "2026-12-20": 87,
+      "2026-12-21": 87,
+      "2026-12-22": 87,
+      "2026-12-23": 87
     },
     "rankUscita": 0,
+    "rankVoto": 4
+  },
+  {
+    "title": "Festa in casa Muppet",
+    "poster": "https://image.tmdb.org/t/p/w185/mccMwy0YsG1Vwwby1xPzkyEfQi2.jpg",
+    "rating": 7.4,
+    "ratings": {
+      "letterboxd": 8.1,
+      "imdb": 7.8,
+      "metacritic": 6.4,
+      "mubi": 7.4
+    },
+    "releaseDate": "1992-12-20",
+    "showtimes": [
+      "16:15"
+    ],
+    "showtimesDate": "2026-12-18",
+    "days": {
+      "2026-12-18": [
+        "16:15"
+      ]
+    },
+    "shows": {
+      "2026-12-18": [
+        {
+          "time": "16:15",
+          "tags": []
+        }
+      ]
+    },
+    "room": null,
+    "vo": false,
+    "url": "https://www.liveticket.it/opera.aspx?Id=720900",
+    "smart": {
+      "2026-12-18": 44
+    },
+    "rankUscita": 9,
     "rankVoto": 5
   },
   {

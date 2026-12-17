@@ -2,10 +2,10 @@
   {
     "title": "Dune - Parte tre",
     "poster": "https://image.tmdb.org/t/p/w185/7TuK5ltI7fdjHz5XsbkbnzFcU7Z.jpg",
-    "rating": 7.3,
+    "rating": 7.5,
     "ratings": {
       "letterboxd": 8,
-      "imdb": null,
+      "imdb": 8,
       "metacritic": 6.5,
       "mubi": null
     },
@@ -43,7 +43,7 @@
     "vo": false,
     "url": "https://roma.andromeda.18tickets.it/film/76088",
     "smart": {
-      "2026-12-17": 65
+      "2026-12-17": 68
     },
     "rankUscita": 1,
     "rankVoto": 0
