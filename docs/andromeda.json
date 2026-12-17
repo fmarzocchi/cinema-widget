@@ -11,27 +11,39 @@
     },
     "releaseDate": "2026-12-16",
     "showtimes": [
+      "17:00",
+      "18:30",
       "21:15"
     ],
-    "showtimesDate": "2026-12-16",
+    "showtimesDate": "2026-12-17",
     "days": {
-      "2026-12-16": [
+      "2026-12-17": [
+        "17:00",
+        "18:30",
         "21:15"
       ]
     },
     "shows": {
-      "2026-12-16": [
+      "2026-12-17": [
+        {
+          "time": "17:00",
+          "tags": []
+        },
+        {
+          "time": "18:30",
+          "tags": []
+        },
         {
           "time": "21:15",
           "tags": []
         }
       ]
     },
-    "room": null,
+    "room": "Sala 7",
     "vo": false,
     "url": "https://roma.andromeda.18tickets.it/film/76088",
     "smart": {
-      "2026-12-16": 66
+      "2026-12-17": 65
     },
     "rankUscita": 1,
     "rankVoto": 0
@@ -85,27 +97,39 @@
     },
     "releaseDate": "2026-12-03",
     "showtimes": [
-      "21:20"
+      "16:30",
+      "18:45",
+      "21:15"
     ],
-    "showtimesDate": "2026-12-16",
+    "showtimesDate": "2026-12-17",
     "days": {
-      "2026-12-16": [
-        "21:20"
+      "2026-12-17": [
+        "16:30",
+        "18:45",
+        "21:15"
       ]
     },
     "shows": {
-      "2026-12-16": [
+      "2026-12-17": [
         {
-          "time": "21:20",
+          "time": "16:30",
+          "tags": []
+        },
+        {
+          "time": "18:45",
+          "tags": []
+        },
+        {
+          "time": "21:15",
           "tags": []
         }
       ]
     },
-    "room": null,
+    "room": "Sala 8",
     "vo": false,
     "url": "https://roma.andromeda.18tickets.it/film/95624",
     "smart": {
-      "2026-12-16": 40
+      "2026-12-17": 40
     },
     "rankUscita": 3,
     "rankVoto": 2
@@ -142,7 +166,7 @@
     "vo": false,
     "url": "https://roma.andromeda.18tickets.it/film/95592",
     "smart": {
-      "2026-12-17": 37
+      "2026-12-17": 30
     },
     "rankUscita": 6,
     "rankVoto": 3
@@ -161,14 +185,14 @@
     "showtimes": [
       "21:30"
     ],
-    "showtimesDate": "2026-12-16",
+    "showtimesDate": "2026-12-17",
     "days": {
-      "2026-12-16": [
+      "2026-12-17": [
         "21:30"
       ]
     },
     "shows": {
-      "2026-12-16": [
+      "2026-12-17": [
         {
           "time": "21:30",
           "tags": []
@@ -179,7 +203,7 @@
     "vo": false,
     "url": "https://roma.andromeda.18tickets.it/film/88595",
     "smart": {
-      "2026-12-16": 31
+      "2026-12-17": 24
     },
     "rankUscita": 7,
     "rankVoto": 4
@@ -216,10 +240,99 @@
     "vo": false,
     "url": "https://roma.andromeda.18tickets.it/film/96682",
     "smart": {
-      "2026-12-17": 38
+      "2026-12-17": 31
     },
     "rankUscita": 4,
     "rankVoto": 5
+  },
+  {
+    "title": "Avengers: Doomsday",
+    "poster": "https://image.tmdb.org/t/p/w185/6uOkzW0gF1ANWz2flhwXfTUQuLY.jpg",
+    "rating": 4.3,
+    "ratings": {
+      "letterboxd": null,
+      "imdb": null,
+      "metacritic": 4,
+      "mubi": 4.6
+    },
+    "releaseDate": "2026-12-16",
+    "showtimes": [
+      "16:00",
+      "17:30",
+      "18:00",
+      "18:15",
+      "19:00",
+      "21:00",
+      "21:10",
+      "21:20",
+      "22:00"
+    ],
+    "showtimesDate": "2026-12-17",
+    "days": {
+      "2026-12-17": [
+        "16:00",
+        "17:30",
+        "18:00",
+        "18:15",
+        "19:00",
+        "21:00",
+        "21:10",
+        "21:20",
+        "22:00"
+      ]
+    },
+    "shows": {
+      "2026-12-17": [
+        {
+          "time": "16:00",
+          "tags": []
+        },
+        {
+          "time": "17:30",
+          "tags": []
+        },
+        {
+          "time": "18:00",
+          "tags": [
+            "VO"
+          ]
+        },
+        {
+          "time": "18:15",
+          "tags": []
+        },
+        {
+          "time": "19:00",
+          "tags": []
+        },
+        {
+          "time": "21:00",
+          "tags": []
+        },
+        {
+          "time": "21:10",
+          "tags": [
+            "VO"
+          ]
+        },
+        {
+          "time": "21:20",
+          "tags": []
+        },
+        {
+          "time": "22:00",
+          "tags": []
+        }
+      ]
+    },
+    "room": "Sala 5",
+    "vo": false,
+    "url": "https://roma.andromeda.18tickets.it/film/81401",
+    "smart": {
+      "2026-12-17": 56
+    },
+    "rankUscita": 2,
+    "rankVoto": 6
   },
   {
     "title": "Nella gioia e nel dolore",
@@ -265,77 +378,9 @@
     "vo": false,
     "url": "https://roma.andromeda.18tickets.it/film/98759",
     "smart": {
-      "2026-12-17": 79
+      "2026-12-17": 60
     },
     "rankUscita": 0,
-    "rankVoto": 6
-  },
-  {
-    "title": "Avengers: Doomsday",
-    "poster": "https://image.tmdb.org/t/p/w185/6uOkzW0gF1ANWz2flhwXfTUQuLY.jpg",
-    "rating": null,
-    "ratings": {
-      "letterboxd": null,
-      "imdb": null,
-      "metacritic": null,
-      "mubi": null
-    },
-    "releaseDate": "2026-12-16",
-    "showtimes": [
-      "21:00",
-      "21:20",
-      "21:40"
-    ],
-    "showtimesDate": "2026-12-16",
-    "days": {
-      "2026-12-16": [
-        "21:00",
-        "21:20",
-        "21:40"
-      ],
-      "2026-12-17": [
-        "18:00",
-        "21:10"
-      ]
-    },
-    "shows": {
-      "2026-12-16": [
-        {
-          "time": "21:00",
-          "tags": []
-        },
-        {
-          "time": "21:20",
-          "tags": []
-        },
-        {
-          "time": "21:40",
-          "tags": []
-        }
-      ],
-      "2026-12-17": [
-        {
-          "time": "18:00",
-          "tags": [
-            "VO"
-          ]
-        },
-        {
-          "time": "21:10",
-          "tags": [
-            "VO"
-          ]
-        }
-      ]
-    },
-    "room": "Sala 4",
-    "vo": false,
-    "url": "https://roma.andromeda.18tickets.it/film/81401",
-    "smart": {
-      "2026-12-16": 79,
-      "2026-12-17": 69
-    },
-    "rankUscita": 2,
     "rankVoto": 7
   }
 ]

@@ -35,7 +35,7 @@
     "smart": {
       "2026-12-19": 52
     },
-    "rankUscita": 12,
+    "rankUscita": 11,
     "rankVoto": 0
   },
   {
@@ -83,7 +83,7 @@
     "vo": true,
     "url": "https://www.liveticket.it/opera.aspx?Id=717343",
     "smart": {
-      "2026-12-17": 69,
+      "2026-12-17": 68,
       "2026-12-22": 73
     },
     "rankUscita": 1,
@@ -123,7 +123,7 @@
     "smart": {
       "2026-12-20": 44
     },
-    "rankUscita": 9,
+    "rankUscita": 8,
     "rankVoto": 2
   },
   {
@@ -197,7 +197,7 @@
     "smart": {
       "2026-12-18": 44
     },
-    "rankUscita": 10,
+    "rankUscita": 9,
     "rankVoto": 4
   },
   {
@@ -213,14 +213,11 @@
     "releaseDate": "2026-12-16",
     "showtimes": [
       "11:00",
+      "16:00",
       "21:30"
     ],
-    "showtimesDate": "2026-12-16",
+    "showtimesDate": "2026-12-17",
     "days": {
-      "2026-12-16": [
-        "11:00",
-        "21:30"
-      ],
       "2026-12-17": [
         "11:00",
         "16:00",
@@ -248,23 +245,14 @@
       "2026-12-22": [
         "11:00",
         "21:30"
+      ],
+      "2026-12-23": [
+        "13:00",
+        "18:30",
+        "21:30"
       ]
     },
     "shows": {
-      "2026-12-16": [
-        {
-          "time": "11:00",
-          "tags": [
-            "VO"
-          ]
-        },
-        {
-          "time": "21:30",
-          "tags": [
-            "VO"
-          ]
-        }
-      ],
       "2026-12-17": [
         {
           "time": "11:00",
@@ -372,19 +360,39 @@
             "VO"
           ]
         }
+      ],
+      "2026-12-23": [
+        {
+          "time": "13:00",
+          "tags": [
+            "VO"
+          ]
+        },
+        {
+          "time": "18:30",
+          "tags": [
+            "VO"
+          ]
+        },
+        {
+          "time": "21:30",
+          "tags": [
+            "VO"
+          ]
+        }
       ]
     },
     "room": null,
     "vo": true,
     "url": "https://www.liveticket.it/opera.aspx?Id=713252",
     "smart": {
-      "2026-12-16": 85,
-      "2026-12-17": 85,
-      "2026-12-18": 85,
-      "2026-12-19": 85,
-      "2026-12-20": 85,
-      "2026-12-21": 85,
-      "2026-12-22": 85
+      "2026-12-17": 84,
+      "2026-12-18": 84,
+      "2026-12-19": 84,
+      "2026-12-20": 84,
+      "2026-12-21": 84,
+      "2026-12-22": 84,
+      "2026-12-23": 84
     },
     "rankUscita": 0,
     "rankVoto": 5
@@ -425,7 +433,7 @@
     "smart": {
       "2026-12-21": 36
     },
-    "rankUscita": 8,
+    "rankUscita": 7,
     "rankVoto": 6
   },
   {
@@ -462,7 +470,7 @@
     "smart": {
       "2026-12-20": 35
     },
-    "rankUscita": 7,
+    "rankUscita": 6,
     "rankVoto": 7
   },
   {
@@ -499,82 +507,8 @@
     "smart": {
       "2026-12-22": 35
     },
-    "rankUscita": 11,
+    "rankUscita": 10,
     "rankVoto": 8
-  },
-  {
-    "title": "È andata così",
-    "poster": "https://image.tmdb.org/t/p/w185/IpSuXa9O1yWq38g0bzhEmlXUX6.jpg",
-    "rating": 6.6,
-    "ratings": {
-      "letterboxd": 6.5,
-      "imdb": 6.7,
-      "metacritic": null,
-      "mubi": null
-    },
-    "releaseDate": "2026-11-26",
-    "showtimes": [
-      "14:00"
-    ],
-    "showtimesDate": "2026-12-16",
-    "days": {
-      "2026-12-16": [
-        "14:00"
-      ]
-    },
-    "shows": {
-      "2026-12-16": [
-        {
-          "time": "14:00",
-          "tags": []
-        }
-      ]
-    },
-    "room": null,
-    "vo": false,
-    "url": "https://www.liveticket.it/opera.aspx?Id=716595",
-    "smart": {
-      "2026-12-16": 49
-    },
-    "rankUscita": 3,
-    "rankVoto": 9
-  },
-  {
-    "title": "Una storia",
-    "poster": "https://image.tmdb.org/t/p/w185/kZzFOWsc3LbCGRLdsFofbMM7dly.jpg",
-    "rating": 6.5,
-    "ratings": {
-      "letterboxd": 6.5,
-      "imdb": 6.4,
-      "metacritic": null,
-      "mubi": null
-    },
-    "releaseDate": "2026-09-24",
-    "showtimes": [
-      "19:00"
-    ],
-    "showtimesDate": "2026-12-16",
-    "days": {
-      "2026-12-16": [
-        "19:00"
-      ]
-    },
-    "shows": {
-      "2026-12-16": [
-        {
-          "time": "19:00",
-          "tags": []
-        }
-      ]
-    },
-    "room": null,
-    "vo": false,
-    "url": "https://www.liveticket.it/opera.aspx?Id=719554",
-    "smart": {
-      "2026-12-16": 34
-    },
-    "rankUscita": 5,
-    "rankVoto": 10
   },
   {
     "title": "Exit 8",
@@ -648,8 +582,47 @@
       "2026-12-20": 28,
       "2026-12-21": 28
     },
-    "rankUscita": 6,
-    "rankVoto": 11
+    "rankUscita": 5,
+    "rankVoto": 9
+  },
+  {
+    "title": "Butterfly Jam",
+    "poster": "https://image.tmdb.org/t/p/w185/51ZAUOiqz5HCMT1vkhiBocrrWLg.jpg",
+    "rating": 5.5,
+    "ratings": {
+      "letterboxd": 5.7,
+      "imdb": 5.3,
+      "metacritic": null,
+      "mubi": 5.6
+    },
+    "releaseDate": "2026-12-03",
+    "showtimes": [
+      "11:00"
+    ],
+    "showtimesDate": "2026-12-23",
+    "days": {
+      "2026-12-23": [
+        "11:00"
+      ]
+    },
+    "shows": {
+      "2026-12-23": [
+        {
+          "time": "11:00",
+          "tags": [
+            "VO"
+          ]
+        }
+      ]
+    },
+    "room": null,
+    "vo": true,
+    "url": "https://www.liveticket.it/opera.aspx?Id=717369",
+    "smart": {
+      "2026-12-23": 34
+    },
+    "rankUscita": 2,
+    "rankVoto": 10
   },
   {
     "title": "Fuksas - Da tutta la vita",
@@ -672,6 +645,9 @@
       ],
       "2026-12-21": [
         "18:00"
+      ],
+      "2026-12-23": [
+        "16:00"
       ]
     },
     "shows": {
@@ -686,53 +662,23 @@
           "time": "18:00",
           "tags": []
         }
-      ]
-    },
-    "room": null,
-    "vo": false,
-    "url": "https://www.liveticket.it/opera.aspx?Id=716929",
-    "smart": {
-      "2026-12-17": 50,
-      "2026-12-21": 50
-    },
-    "rankUscita": 2,
-    "rankVoto": 12
-  },
-  {
-    "title": "Lincontro",
-    "poster": "https://cinematroisi.liveticket.it/wp-content/uploads/sites/48/1788439it_it-180x257.jpg",
-    "rating": null,
-    "ratings": {
-      "letterboxd": null,
-      "imdb": null,
-      "metacritic": null,
-      "mubi": null
-    },
-    "releaseDate": null,
-    "showtimes": [
-      "16:30"
-    ],
-    "showtimesDate": "2026-12-16",
-    "days": {
-      "2026-12-16": [
-        "16:30"
-      ]
-    },
-    "shows": {
-      "2026-12-16": [
+      ],
+      "2026-12-23": [
         {
-          "time": "16:30",
+          "time": "16:00",
           "tags": []
         }
       ]
     },
     "room": null,
     "vo": false,
-    "url": "https://www.liveticket.it/opera.aspx?Id=720884",
+    "url": "https://www.liveticket.it/opera.aspx?Id=716929",
     "smart": {
-      "2026-12-16": 50
+      "2026-12-17": 49,
+      "2026-12-21": 49,
+      "2026-12-23": 49
     },
-    "rankUscita": 13,
-    "rankVoto": 13
+    "rankUscita": 3,
+    "rankVoto": 11
   }
 ]
