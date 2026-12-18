@@ -154,12 +154,12 @@
   {
     "title": "Dune - Parte tre",
     "poster": "https://image.tmdb.org/t/p/w185/7TuK5ltI7fdjHz5XsbkbnzFcU7Z.jpg",
-    "rating": 7.5,
+    "rating": 7.4,
     "ratings": {
       "letterboxd": 8,
       "imdb": 7.9,
-      "metacritic": 6.5,
-      "mubi": null
+      "metacritic": 6.7,
+      "mubi": 7.1
     },
     "releaseDate": "2026-12-16",
     "showtimes": [
@@ -311,12 +311,12 @@
     "vo": true,
     "url": "https://www.liveticket.it/opera.aspx?Id=713252",
     "smart": {
-      "2026-12-18": 86,
-      "2026-12-19": 86,
-      "2026-12-20": 86,
-      "2026-12-21": 86,
-      "2026-12-22": 86,
-      "2026-12-23": 86
+      "2026-12-18": 85,
+      "2026-12-19": 85,
+      "2026-12-20": 85,
+      "2026-12-21": 85,
+      "2026-12-22": 85,
+      "2026-12-23": 85
     },
     "rankUscita": 0,
     "rankVoto": 4
@@ -546,15 +546,26 @@
     },
     "releaseDate": "2026-12-03",
     "showtimes": [
-      "11:00"
+      "19:30"
     ],
-    "showtimesDate": "2026-12-23",
+    "showtimesDate": "2026-12-19",
     "days": {
+      "2026-12-19": [
+        "19:30"
+      ],
       "2026-12-23": [
         "11:00"
       ]
     },
     "shows": {
+      "2026-12-19": [
+        {
+          "time": "19:30",
+          "tags": [
+            "VO"
+          ]
+        }
+      ],
       "2026-12-23": [
         {
           "time": "11:00",
@@ -568,6 +579,7 @@
     "vo": true,
     "url": "https://www.liveticket.it/opera.aspx?Id=717369",
     "smart": {
+      "2026-12-19": 33,
       "2026-12-23": 33
     },
     "rankUscita": 2,

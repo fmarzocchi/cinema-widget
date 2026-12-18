@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-18T10:20:16.847Z",
+  "updatedAt": "2026-12-18T20:19:47.181Z",
   "today": "2026-12-18",
   "ratingScale": 10,
   "ratingSources": {
@@ -7,7 +7,7 @@
     "letterboxd": 16,
     "imdb": 20,
     "metacritic": 13,
-    "mubi": 17,
+    "mubi": 18,
     "media": 20
   },
   "widgetUrl": "https://fmarzocchi.github.io/cinema-widget/cinema.json",
