@@ -1,14 +1,14 @@
 {
-  "updatedAt": "2026-12-17T20:17:37.544Z",
-  "today": "2026-12-17",
+  "updatedAt": "2026-12-18T01:13:45.946Z",
+  "today": "2026-12-18",
   "ratingScale": 10,
   "ratingSources": {
-    "film": 24,
-    "letterboxd": 16,
-    "imdb": 19,
-    "metacritic": 13,
-    "mubi": 17,
-    "media": 20
+    "film": 14,
+    "letterboxd": 9,
+    "imdb": 11,
+    "metacritic": 8,
+    "mubi": 8,
+    "media": 11
   },
   "widgetUrl": "https://fmarzocchi.github.io/cinema-widget/cinema.json",
   "feeds": [
@@ -16,7 +16,7 @@
       "key": "porta",
       "label": "PORTA",
       "cinema": "UCI Cinemas Porta di Roma",
-      "count": 11,
+      "count": 12,
       "state": "ok",
       "url": "https://fmarzocchi.github.io/cinema-widget/porta.json"
     },
@@ -25,7 +25,7 @@
       "label": "TROISI",
       "cinema": "Cinema Troisi",
       "count": 12,
-      "state": "ok",
+      "state": "stale",
       "url": "https://fmarzocchi.github.io/cinema-widget/troisi.json"
     },
     {
@@ -38,6 +38,8 @@
     }
   ],
   "warnings": [
-    "Letterboxd: 3 richieste fallite (HTTP 403), sospesa per questo giro"
+    "Letterboxd: 3 richieste fallite (HTTP 403), sospesa per questo giro",
+    "Troisi: fetch failed",
+    "TROISI: nessun dato nuovo, resta pubblicato il precedente (12 film)"
   ]
 }
