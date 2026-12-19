@@ -1,13 +1,13 @@
 {
-  "updatedAt": "2026-12-18T20:19:47.181Z",
-  "today": "2026-12-18",
+  "updatedAt": "2026-12-19T01:01:03.251Z",
+  "today": "2026-12-19",
   "ratingScale": 10,
   "ratingSources": {
-    "film": 24,
-    "letterboxd": 16,
+    "film": 25,
+    "letterboxd": 15,
     "imdb": 20,
-    "metacritic": 13,
-    "mubi": 18,
+    "metacritic": 12,
+    "mubi": 17,
     "media": 20
   },
   "widgetUrl": "https://fmarzocchi.github.io/cinema-widget/cinema.json",
@@ -16,7 +16,7 @@
       "key": "porta",
       "label": "PORTA",
       "cinema": "UCI Cinemas Porta di Roma",
-      "count": 12,
+      "count": 14,
       "state": "ok",
       "url": "https://fmarzocchi.github.io/cinema-widget/porta.json"
     },
@@ -24,7 +24,7 @@
       "key": "troisi",
       "label": "TROISI",
       "cinema": "Cinema Troisi",
-      "count": 12,
+      "count": 11,
       "state": "ok",
       "url": "https://fmarzocchi.github.io/cinema-widget/troisi.json"
     },
@@ -32,7 +32,7 @@
       "key": "andromeda",
       "label": "ANDROMEDA",
       "cinema": "Multisala Andromeda",
-      "count": 8,
+      "count": 9,
       "state": "ok",
       "url": "https://fmarzocchi.github.io/cinema-widget/andromeda.json"
     }

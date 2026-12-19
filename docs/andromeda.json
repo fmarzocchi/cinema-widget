@@ -11,30 +11,91 @@
     },
     "releaseDate": "2026-12-16",
     "showtimes": [
+      "17:00",
+      "18:30",
       "21:15"
     ],
-    "showtimesDate": "2026-12-18",
+    "showtimesDate": "2026-12-19",
     "days": {
-      "2026-12-18": [
+      "2026-12-19": [
+        "17:00",
+        "18:30",
         "21:15"
       ]
     },
     "shows": {
-      "2026-12-18": [
+      "2026-12-19": [
+        {
+          "time": "17:00",
+          "tags": []
+        },
+        {
+          "time": "18:30",
+          "tags": []
+        },
         {
           "time": "21:15",
           "tags": []
         }
       ]
     },
-    "room": null,
+    "room": "Sala 7",
     "vo": false,
     "url": "https://roma.andromeda.18tickets.it/film/76088",
     "smart": {
-      "2026-12-18": 70
+      "2026-12-19": 63
+    },
+    "rankUscita": 2,
+    "rankVoto": 0
+  },
+  {
+    "title": "Nella gioia e nel dolore",
+    "poster": "https://image.tmdb.org/t/p/w185/3JMWodmlFZj0SFzQ1z03pHFlh3A.jpg",
+    "rating": 6.9,
+    "ratings": {
+      "letterboxd": null,
+      "imdb": 6.9,
+      "metacritic": null,
+      "mubi": null
+    },
+    "releaseDate": "2026-12-17",
+    "showtimes": [
+      "16:00",
+      "18:40",
+      "21:20"
+    ],
+    "showtimesDate": "2026-12-19",
+    "days": {
+      "2026-12-19": [
+        "16:00",
+        "18:40",
+        "21:20"
+      ]
+    },
+    "shows": {
+      "2026-12-19": [
+        {
+          "time": "16:00",
+          "tags": []
+        },
+        {
+          "time": "18:40",
+          "tags": []
+        },
+        {
+          "time": "21:20",
+          "tags": []
+        }
+      ]
+    },
+    "room": "Sala 6",
+    "vo": false,
+    "url": "https://roma.andromeda.18tickets.it/film/98759",
+    "smart": {
+      "2026-12-19": 58
     },
     "rankUscita": 1,
-    "rankVoto": 0
+    "rankVoto": 1
   },
   {
     "title": "La notte delle fragole",
@@ -68,10 +129,10 @@
     "vo": false,
     "url": "https://roma.andromeda.18tickets.it/film/93908",
     "smart": {
-      "2026-12-19": 34
+      "2026-12-19": 31
     },
-    "rankUscita": 5,
-    "rankVoto": 1
+    "rankUscita": 6,
+    "rankVoto": 2
   },
   {
     "title": "Succederà questa notte",
@@ -85,30 +146,42 @@
     },
     "releaseDate": "2026-12-03",
     "showtimes": [
+      "16:30",
+      "18:45",
       "21:15"
     ],
-    "showtimesDate": "2026-12-18",
+    "showtimesDate": "2026-12-19",
     "days": {
-      "2026-12-18": [
+      "2026-12-19": [
+        "16:30",
+        "18:45",
         "21:15"
       ]
     },
     "shows": {
-      "2026-12-18": [
+      "2026-12-19": [
+        {
+          "time": "16:30",
+          "tags": []
+        },
+        {
+          "time": "18:45",
+          "tags": []
+        },
         {
           "time": "21:15",
           "tags": []
         }
       ]
     },
-    "room": null,
+    "room": "Sala 8",
     "vo": false,
     "url": "https://roma.andromeda.18tickets.it/film/95624",
     "smart": {
-      "2026-12-18": 44
+      "2026-12-19": 37
     },
-    "rankUscita": 3,
-    "rankVoto": 2
+    "rankUscita": 4,
+    "rankVoto": 3
   },
   {
     "title": "Hexe - Il regno delle streghe",
@@ -142,10 +215,10 @@
     "vo": false,
     "url": "https://roma.andromeda.18tickets.it/film/95592",
     "smart": {
-      "2026-12-19": 32
+      "2026-12-19": 28
     },
-    "rankUscita": 6,
-    "rankVoto": 3
+    "rankUscita": 7,
+    "rankVoto": 4
   },
   {
     "title": "Scrooge e gli spiriti del Natale",
@@ -161,14 +234,14 @@
     "showtimes": [
       "21:30"
     ],
-    "showtimesDate": "2026-12-18",
+    "showtimesDate": "2026-12-19",
     "days": {
-      "2026-12-18": [
+      "2026-12-19": [
         "21:30"
       ]
     },
     "shows": {
-      "2026-12-18": [
+      "2026-12-19": [
         {
           "time": "21:30",
           "tags": []
@@ -179,10 +252,10 @@
     "vo": false,
     "url": "https://roma.andromeda.18tickets.it/film/88595",
     "smart": {
-      "2026-12-18": 35
+      "2026-12-19": 23
     },
-    "rankUscita": 7,
-    "rankVoto": 4
+    "rankUscita": 8,
+    "rankVoto": 5
   },
   {
     "title": "Il re dei re - La più grande storia mai raccontata",
@@ -216,10 +289,10 @@
     "vo": false,
     "url": "https://roma.andromeda.18tickets.it/film/96682",
     "smart": {
-      "2026-12-19": 33
+      "2026-12-19": 29
     },
-    "rankUscita": 4,
-    "rankVoto": 5
+    "rankUscita": 5,
+    "rankVoto": 6
   },
   {
     "title": "Avengers: Doomsday",
@@ -233,37 +306,46 @@
     },
     "releaseDate": "2026-12-16",
     "showtimes": [
+      "14:00",
+      "15:00",
+      "16:00",
+      "17:30",
+      "18:00",
+      "18:15",
+      "19:00",
+      "21:00",
+      "21:10",
       "21:20",
       "22:00"
     ],
-    "showtimesDate": "2026-12-18",
+    "showtimesDate": "2026-12-19",
     "days": {
-      "2026-12-18": [
-        "21:20",
-        "22:00"
-      ],
       "2026-12-19": [
         "14:00",
+        "15:00",
+        "16:00",
         "17:30",
         "18:00",
+        "18:15",
+        "19:00",
         "21:00",
-        "21:10"
+        "21:10",
+        "21:20",
+        "22:00"
       ]
     },
     "shows": {
-      "2026-12-18": [
-        {
-          "time": "21:20",
-          "tags": []
-        },
-        {
-          "time": "22:00",
-          "tags": []
-        }
-      ],
       "2026-12-19": [
         {
           "time": "14:00",
+          "tags": []
+        },
+        {
+          "time": "15:00",
+          "tags": []
+        },
+        {
+          "time": "16:00",
           "tags": []
         },
         {
@@ -277,6 +359,14 @@
           ]
         },
         {
+          "time": "18:15",
+          "tags": []
+        },
+        {
+          "time": "19:00",
+          "tags": []
+        },
+        {
           "time": "21:00",
           "tags": []
         },
@@ -285,6 +375,14 @@
           "tags": [
             "VO"
           ]
+        },
+        {
+          "time": "21:20",
+          "tags": []
+        },
+        {
+          "time": "22:00",
+          "tags": []
         }
       ]
     },
@@ -292,15 +390,14 @@
     "vo": false,
     "url": "https://roma.andromeda.18tickets.it/film/81401",
     "smart": {
-      "2026-12-18": 58,
-      "2026-12-19": 58
+      "2026-12-19": 57
     },
-    "rankUscita": 2,
-    "rankVoto": 6
+    "rankUscita": 3,
+    "rankVoto": 7
   },
   {
-    "title": "Nella gioia e nel dolore",
-    "poster": "https://image.tmdb.org/t/p/w185/3JMWodmlFZj0SFzQ1z03pHFlh3A.jpg",
+    "title": "Bentornati al Sud",
+    "poster": "https://image.tmdb.org/t/p/w185/9SLszcveyXSQZoaoX0XLhd0306R.jpg",
     "rating": null,
     "ratings": {
       "letterboxd": null,
@@ -308,31 +405,43 @@
       "metacritic": null,
       "mubi": null
     },
-    "releaseDate": "2026-12-17",
+    "releaseDate": "2026-12-25",
     "showtimes": [
+      "16:30",
+      "18:45",
       "21:20"
     ],
-    "showtimesDate": "2026-12-18",
+    "showtimesDate": "2026-12-25",
     "days": {
-      "2026-12-18": [
+      "2026-12-25": [
+        "16:30",
+        "18:45",
         "21:20"
       ]
     },
     "shows": {
-      "2026-12-18": [
+      "2026-12-25": [
+        {
+          "time": "16:30",
+          "tags": []
+        },
+        {
+          "time": "18:45",
+          "tags": []
+        },
         {
           "time": "21:20",
           "tags": []
         }
       ]
     },
-    "room": null,
+    "room": "Sala 1",
     "vo": false,
-    "url": "https://roma.andromeda.18tickets.it/film/98759",
+    "url": "https://roma.andromeda.18tickets.it/film/99023",
     "smart": {
-      "2026-12-18": 63
+      "2026-12-25": 79
     },
     "rankUscita": 0,
-    "rankVoto": 7
+    "rankVoto": 8
   }
 ]

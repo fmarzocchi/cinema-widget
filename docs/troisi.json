@@ -35,7 +35,7 @@
     "smart": {
       "2026-12-19": 52
     },
-    "rankUscita": 11,
+    "rankUscita": 10,
     "rankVoto": 0
   },
   {
@@ -163,15 +163,12 @@
     },
     "releaseDate": "2026-12-16",
     "showtimes": [
-      "13:00",
-      "18:00"
+      "13:30",
+      "16:30",
+      "21:30"
     ],
-    "showtimesDate": "2026-12-18",
+    "showtimesDate": "2026-12-19",
     "days": {
-      "2026-12-18": [
-        "13:00",
-        "18:00"
-      ],
       "2026-12-19": [
         "13:30",
         "16:30",
@@ -198,20 +195,6 @@
       ]
     },
     "shows": {
-      "2026-12-18": [
-        {
-          "time": "13:00",
-          "tags": [
-            "VO"
-          ]
-        },
-        {
-          "time": "18:00",
-          "tags": [
-            "VO"
-          ]
-        }
-      ],
       "2026-12-19": [
         {
           "time": "13:30",
@@ -311,52 +294,14 @@
     "vo": true,
     "url": "https://www.liveticket.it/opera.aspx?Id=713252",
     "smart": {
-      "2026-12-18": 85,
-      "2026-12-19": 85,
-      "2026-12-20": 85,
-      "2026-12-21": 85,
-      "2026-12-22": 85,
-      "2026-12-23": 85
+      "2026-12-19": 84,
+      "2026-12-20": 84,
+      "2026-12-21": 84,
+      "2026-12-22": 84,
+      "2026-12-23": 84
     },
     "rankUscita": 0,
     "rankVoto": 4
-  },
-  {
-    "title": "Festa in casa Muppet",
-    "poster": "https://image.tmdb.org/t/p/w185/mccMwy0YsG1Vwwby1xPzkyEfQi2.jpg",
-    "rating": 7.4,
-    "ratings": {
-      "letterboxd": 8.1,
-      "imdb": 7.8,
-      "metacritic": 6.4,
-      "mubi": 7.4
-    },
-    "releaseDate": "1992-12-20",
-    "showtimes": [
-      "16:15"
-    ],
-    "showtimesDate": "2026-12-18",
-    "days": {
-      "2026-12-18": [
-        "16:15"
-      ]
-    },
-    "shows": {
-      "2026-12-18": [
-        {
-          "time": "16:15",
-          "tags": []
-        }
-      ]
-    },
-    "room": null,
-    "vo": false,
-    "url": "https://www.liveticket.it/opera.aspx?Id=720900",
-    "smart": {
-      "2026-12-18": 44
-    },
-    "rankUscita": 9,
-    "rankVoto": 5
   },
   {
     "title": "The Dreamers - I sognatori",
@@ -395,7 +340,7 @@
       "2026-12-21": 36
     },
     "rankUscita": 7,
-    "rankVoto": 6
+    "rankVoto": 5
   },
   {
     "title": "Versi perversi",
@@ -432,7 +377,7 @@
       "2026-12-20": 35
     },
     "rankUscita": 6,
-    "rankVoto": 7
+    "rankVoto": 6
   },
   {
     "title": "La Luna",
@@ -468,8 +413,8 @@
     "smart": {
       "2026-12-22": 35
     },
-    "rankUscita": 10,
-    "rankVoto": 8
+    "rankUscita": 9,
+    "rankVoto": 7
   },
   {
     "title": "Exit 8",
@@ -485,11 +430,8 @@
     "showtimes": [
       "00:30"
     ],
-    "showtimesDate": "2026-12-19",
+    "showtimesDate": "2026-12-20",
     "days": {
-      "2026-12-19": [
-        "00:30"
-      ],
       "2026-12-20": [
         "00:30"
       ],
@@ -498,14 +440,6 @@
       ]
     },
     "shows": {
-      "2026-12-19": [
-        {
-          "time": "00:30",
-          "tags": [
-            "VO"
-          ]
-        }
-      ],
       "2026-12-20": [
         {
           "time": "00:30",
@@ -527,12 +461,11 @@
     "vo": true,
     "url": "https://www.liveticket.it/opera.aspx?Id=720743",
     "smart": {
-      "2026-12-19": 28,
       "2026-12-20": 28,
       "2026-12-21": 28
     },
     "rankUscita": 5,
-    "rankVoto": 9
+    "rankVoto": 8
   },
   {
     "title": "Butterfly Jam",
@@ -579,11 +512,11 @@
     "vo": true,
     "url": "https://www.liveticket.it/opera.aspx?Id=717369",
     "smart": {
-      "2026-12-19": 33,
-      "2026-12-23": 33
+      "2026-12-19": 32,
+      "2026-12-23": 32
     },
     "rankUscita": 2,
-    "rankVoto": 10
+    "rankVoto": 9
   },
   {
     "title": "Fuksas - Da tutta la vita",
@@ -630,6 +563,6 @@
       "2026-12-23": 48
     },
     "rankUscita": 3,
-    "rankVoto": 11
+    "rankVoto": 10
   }
 ]
