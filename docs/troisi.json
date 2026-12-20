@@ -1,26 +1,26 @@
 [
   {
-    "title": "L'appartamento",
-    "poster": "https://image.tmdb.org/t/p/w185/oxFTmLxfz06ctGoHgyksa2cFV57.jpg",
-    "rating": 8.9,
+    "title": "A qualcuno piace caldo",
+    "poster": "https://image.tmdb.org/t/p/w185/7zJgYmByjb9R3Gmi1HaK7OUhrCu.jpg",
+    "rating": 8.8,
     "ratings": {
-      "letterboxd": 8.9,
-      "imdb": 8.3,
-      "metacritic": 9.4,
-      "mubi": 9
+      "letterboxd": null,
+      "imdb": 8.2,
+      "metacritic": 9.8,
+      "mubi": 8.5
     },
-    "releaseDate": "1960-10-06",
+    "releaseDate": "1959-09-16",
     "showtimes": [
       "11:00"
     ],
-    "showtimesDate": "2026-12-19",
+    "showtimesDate": "2026-12-26",
     "days": {
-      "2026-12-19": [
+      "2026-12-26": [
         "11:00"
       ]
     },
     "shows": {
-      "2026-12-19": [
+      "2026-12-26": [
         {
           "time": "11:00",
           "tags": [
@@ -31,9 +31,9 @@
     },
     "room": null,
     "vo": true,
-    "url": "https://www.liveticket.it/opera.aspx?Id=712489",
+    "url": "https://www.liveticket.it/opera.aspx?Id=712492",
     "smart": {
-      "2026-12-19": 52
+      "2026-12-26": 71
     },
     "rankUscita": 10,
     "rankVoto": 0
@@ -72,7 +72,7 @@
     "vo": true,
     "url": "https://www.liveticket.it/opera.aspx?Id=717343",
     "smart": {
-      "2026-12-22": 72
+      "2026-12-22": 71
     },
     "rankUscita": 1,
     "rankVoto": 1
@@ -146,7 +146,7 @@
     "vo": false,
     "url": "https://www.liveticket.it/opera.aspx?Id=720910",
     "smart": {
-      "2026-12-22": 56
+      "2026-12-22": 55
     },
     "rankUscita": 4,
     "rankVoto": 3
@@ -163,17 +163,12 @@
     },
     "releaseDate": "2026-12-16",
     "showtimes": [
-      "13:30",
-      "16:30",
-      "21:30"
+      "13:00",
+      "15:45",
+      "18:45"
     ],
-    "showtimesDate": "2026-12-19",
+    "showtimesDate": "2026-12-20",
     "days": {
-      "2026-12-19": [
-        "13:30",
-        "16:30",
-        "21:30"
-      ],
       "2026-12-20": [
         "13:00",
         "15:45",
@@ -195,26 +190,6 @@
       ]
     },
     "shows": {
-      "2026-12-19": [
-        {
-          "time": "13:30",
-          "tags": [
-            "VO"
-          ]
-        },
-        {
-          "time": "16:30",
-          "tags": [
-            "VO"
-          ]
-        },
-        {
-          "time": "21:30",
-          "tags": [
-            "VO"
-          ]
-        }
-      ],
       "2026-12-20": [
         {
           "time": "13:00",
@@ -294,11 +269,10 @@
     "vo": true,
     "url": "https://www.liveticket.it/opera.aspx?Id=713252",
     "smart": {
-      "2026-12-19": 84,
-      "2026-12-20": 84,
-      "2026-12-21": 84,
-      "2026-12-22": 84,
-      "2026-12-23": 84
+      "2026-12-20": 83,
+      "2026-12-21": 83,
+      "2026-12-22": 83,
+      "2026-12-23": 83
     },
     "rankUscita": 0,
     "rankVoto": 4
@@ -430,24 +404,13 @@
     "showtimes": [
       "00:30"
     ],
-    "showtimesDate": "2026-12-20",
+    "showtimesDate": "2026-12-21",
     "days": {
-      "2026-12-20": [
-        "00:30"
-      ],
       "2026-12-21": [
         "00:30"
       ]
     },
     "shows": {
-      "2026-12-20": [
-        {
-          "time": "00:30",
-          "tags": [
-            "VO"
-          ]
-        }
-      ],
       "2026-12-21": [
         {
           "time": "00:30",
@@ -461,7 +424,6 @@
     "vo": true,
     "url": "https://www.liveticket.it/opera.aspx?Id=720743",
     "smart": {
-      "2026-12-20": 28,
       "2026-12-21": 28
     },
     "rankUscita": 5,
@@ -479,26 +441,15 @@
     },
     "releaseDate": "2026-12-03",
     "showtimes": [
-      "19:30"
+      "11:00"
     ],
-    "showtimesDate": "2026-12-19",
+    "showtimesDate": "2026-12-23",
     "days": {
-      "2026-12-19": [
-        "19:30"
-      ],
       "2026-12-23": [
         "11:00"
       ]
     },
     "shows": {
-      "2026-12-19": [
-        {
-          "time": "19:30",
-          "tags": [
-            "VO"
-          ]
-        }
-      ],
       "2026-12-23": [
         {
           "time": "11:00",
@@ -512,7 +463,6 @@
     "vo": true,
     "url": "https://www.liveticket.it/opera.aspx?Id=717369",
     "smart": {
-      "2026-12-19": 32,
       "2026-12-23": 32
     },
     "rankUscita": 2,
@@ -559,8 +509,8 @@
     "vo": false,
     "url": "https://www.liveticket.it/opera.aspx?Id=716929",
     "smart": {
-      "2026-12-21": 48,
-      "2026-12-23": 48
+      "2026-12-21": 47,
+      "2026-12-23": 47
     },
     "rankUscita": 3,
     "rankVoto": 10
