@@ -12,8 +12,6 @@
     "releaseDate": "2026-12-16",
     "showtimes": [
       "00:20",
-      "09:20",
-      "10:20",
       "11:20",
       "13:10",
       "14:00",
@@ -30,8 +28,6 @@
     "days": {
       "2026-12-20": [
         "00:20",
-        "09:20",
-        "10:20",
         "11:20",
         "13:10",
         "14:00",
@@ -124,16 +120,6 @@
       "2026-12-20": [
         {
           "time": "00:20",
-          "tags": [
-            "IMAX"
-          ]
-        },
-        {
-          "time": "09:20",
-          "tags": []
-        },
-        {
-          "time": "10:20",
           "tags": [
             "IMAX"
           ]
@@ -532,7 +518,7 @@
     "vo": false,
     "url": "https://ucicinemas.it/film/dune-parte-tre/",
     "smart": {
-      "2026-12-20": 67,
+      "2026-12-20": 66,
       "2026-12-21": 67,
       "2026-12-22": 67,
       "2026-12-23": 67,
@@ -699,12 +685,79 @@
     "rankVoto": 2
   },
   {
-    "title": "Nella gioia e nel dolore",
-    "poster": "https://image.tmdb.org/t/p/w185/3JMWodmlFZj0SFzQ1z03pHFlh3A.jpg",
+    "title": "Exit 8",
+    "poster": "https://image.tmdb.org/t/p/w185/7IkfaPA5v3PmACvfebQkpubHOy1.jpg",
     "rating": 6.5,
     "ratings": {
-      "letterboxd": null,
+      "letterboxd": 6.3,
       "imdb": 6.5,
+      "metacritic": 7.1,
+      "mubi": 6.2
+    },
+    "releaseDate": "2026-04-23",
+    "showtimes": [
+      "00:45"
+    ],
+    "showtimesDate": "2026-12-20",
+    "days": {
+      "2026-12-20": [
+        "00:45"
+      ],
+      "2026-12-21": [
+        "00:45"
+      ],
+      "2026-12-22": [
+        "00:45"
+      ],
+      "2026-12-23": [
+        "00:45"
+      ]
+    },
+    "shows": {
+      "2026-12-20": [
+        {
+          "time": "00:45",
+          "tags": []
+        }
+      ],
+      "2026-12-21": [
+        {
+          "time": "00:45",
+          "tags": []
+        }
+      ],
+      "2026-12-22": [
+        {
+          "time": "00:45",
+          "tags": []
+        }
+      ],
+      "2026-12-23": [
+        {
+          "time": "00:45",
+          "tags": []
+        }
+      ]
+    },
+    "room": "Sala 6",
+    "vo": false,
+    "url": "https://ucicinemas.it/film/exit-8/",
+    "smart": {
+      "2026-12-20": 19,
+      "2026-12-21": 19,
+      "2026-12-22": 19,
+      "2026-12-23": 19
+    },
+    "rankUscita": 11,
+    "rankVoto": 3
+  },
+  {
+    "title": "Nella gioia e nel dolore",
+    "poster": "https://image.tmdb.org/t/p/w185/3JMWodmlFZj0SFzQ1z03pHFlh3A.jpg",
+    "rating": 6.3,
+    "ratings": {
+      "letterboxd": null,
+      "imdb": 6.3,
       "metacritic": null,
       "mubi": null
     },
@@ -820,79 +873,12 @@
     "vo": false,
     "url": "https://ucicinemas.it/film/nella-gioia-e-nel-dolore/",
     "smart": {
-      "2026-12-20": 48,
-      "2026-12-21": 48,
-      "2026-12-22": 48,
-      "2026-12-23": 48
+      "2026-12-20": 46,
+      "2026-12-21": 45,
+      "2026-12-22": 45,
+      "2026-12-23": 45
     },
     "rankUscita": 3,
-    "rankVoto": 3
-  },
-  {
-    "title": "Exit 8",
-    "poster": "https://image.tmdb.org/t/p/w185/7IkfaPA5v3PmACvfebQkpubHOy1.jpg",
-    "rating": 6.5,
-    "ratings": {
-      "letterboxd": 6.3,
-      "imdb": 6.5,
-      "metacritic": 7.1,
-      "mubi": 6.2
-    },
-    "releaseDate": "2026-04-23",
-    "showtimes": [
-      "00:45"
-    ],
-    "showtimesDate": "2026-12-20",
-    "days": {
-      "2026-12-20": [
-        "00:45"
-      ],
-      "2026-12-21": [
-        "00:45"
-      ],
-      "2026-12-22": [
-        "00:45"
-      ],
-      "2026-12-23": [
-        "00:45"
-      ]
-    },
-    "shows": {
-      "2026-12-20": [
-        {
-          "time": "00:45",
-          "tags": []
-        }
-      ],
-      "2026-12-21": [
-        {
-          "time": "00:45",
-          "tags": []
-        }
-      ],
-      "2026-12-22": [
-        {
-          "time": "00:45",
-          "tags": []
-        }
-      ],
-      "2026-12-23": [
-        {
-          "time": "00:45",
-          "tags": []
-        }
-      ]
-    },
-    "room": "Sala 6",
-    "vo": false,
-    "url": "https://ucicinemas.it/film/exit-8/",
-    "smart": {
-      "2026-12-20": 19,
-      "2026-12-21": 19,
-      "2026-12-22": 19,
-      "2026-12-23": 19
-    },
-    "rankUscita": 11,
     "rankVoto": 4
   },
   {
@@ -1057,7 +1043,7 @@
     "vo": false,
     "url": "https://ucicinemas.it/film/la-notte-delle-fragole/",
     "smart": {
-      "2026-12-20": 28,
+      "2026-12-20": 29,
       "2026-12-21": 29,
       "2026-12-22": 29,
       "2026-12-23": 29
@@ -1254,9 +1240,6 @@
     "releaseDate": "2026-12-16",
     "showtimes": [
       "00:10",
-      "09:00",
-      "09:20",
-      "09:40",
       "10:40",
       "11:00",
       "11:40",
@@ -1291,9 +1274,6 @@
     "days": {
       "2026-12-20": [
         "00:10",
-        "09:00",
-        "09:20",
-        "09:40",
         "10:40",
         "11:00",
         "11:40",
@@ -1467,22 +1447,6 @@
       "2026-12-20": [
         {
           "time": "00:10",
-          "tags": []
-        },
-        {
-          "time": "09:00",
-          "tags": [
-            "XL"
-          ]
-        },
-        {
-          "time": "09:20",
-          "tags": [
-            "VO"
-          ]
-        },
-        {
-          "time": "09:40",
           "tags": []
         },
         {

@@ -51,10 +51,10 @@
   {
     "title": "Nella gioia e nel dolore",
     "poster": "https://image.tmdb.org/t/p/w185/3JMWodmlFZj0SFzQ1z03pHFlh3A.jpg",
-    "rating": 6.5,
+    "rating": 6.3,
     "ratings": {
       "letterboxd": null,
-      "imdb": 6.5,
+      "imdb": 6.3,
       "metacritic": null,
       "mubi": null
     },
@@ -92,7 +92,7 @@
     "vo": false,
     "url": "https://roma.andromeda.18tickets.it/film/98759",
     "smart": {
-      "2026-12-20": 52
+      "2026-12-20": 50
     },
     "rankUscita": 1,
     "rankVoto": 1
