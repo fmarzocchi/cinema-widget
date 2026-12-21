@@ -51,10 +51,10 @@
   {
     "title": "Nella gioia e nel dolore",
     "poster": "https://image.tmdb.org/t/p/w185/3JMWodmlFZj0SFzQ1z03pHFlh3A.jpg",
-    "rating": 6.3,
+    "rating": 6.6,
     "ratings": {
       "letterboxd": null,
-      "imdb": 6.3,
+      "imdb": 6.6,
       "metacritic": null,
       "mubi": null
     },
@@ -92,7 +92,7 @@
     "vo": false,
     "url": "https://roma.andromeda.18tickets.it/film/98759",
     "smart": {
-      "2026-12-21": 50
+      "2026-12-21": 54
     },
     "rankUscita": 1,
     "rankVoto": 1
@@ -260,10 +260,10 @@
   {
     "title": "Avengers: Doomsday",
     "poster": "https://image.tmdb.org/t/p/w185/6uOkzW0gF1ANWz2flhwXfTUQuLY.jpg",
-    "rating": 5.2,
+    "rating": 5.1,
     "ratings": {
       "letterboxd": null,
-      "imdb": 6.9,
+      "imdb": 6.8,
       "metacritic": 4,
       "mubi": 4.6
     },
@@ -341,7 +341,7 @@
     "vo": false,
     "url": "https://roma.andromeda.18tickets.it/film/81401",
     "smart": {
-      "2026-12-21": 55
+      "2026-12-21": 54
     },
     "rankUscita": 3,
     "rankVoto": 6
