@@ -35,7 +35,7 @@
     "smart": {
       "2026-12-26": 71
     },
-    "rankUscita": 10,
+    "rankUscita": 9,
     "rankVoto": 0
   },
   {
@@ -72,46 +72,46 @@
     "vo": true,
     "url": "https://www.liveticket.it/opera.aspx?Id=717343",
     "smart": {
-      "2026-12-22": 71
+      "2026-12-22": 70
     },
     "rankUscita": 1,
     "rankVoto": 1
   },
   {
-    "title": "Ghost World",
-    "poster": "https://image.tmdb.org/t/p/w185/zvFoIfDPsFNr0j38MwpfWAIhpqC.jpg",
-    "rating": 7.8,
+    "title": "Fantastic Mr. Fox",
+    "poster": "https://image.tmdb.org/t/p/w185/zHKjpcKEnKa0wOknrt8B1hkur7y.jpg",
+    "rating": 8.3,
     "ratings": {
-      "letterboxd": 7.2,
-      "imdb": 7.3,
-      "metacritic": 9.1,
-      "mubi": 7.7
+      "letterboxd": null,
+      "imdb": 7.9,
+      "metacritic": 8.3,
+      "mubi": 8.8
     },
-    "releaseDate": "2002-11-08",
+    "releaseDate": "2010-04-02",
     "showtimes": [
-      "21:30"
+      "11:00"
     ],
-    "showtimesDate": "2026-12-20",
+    "showtimesDate": "2026-12-27",
     "days": {
-      "2026-12-20": [
-        "21:30"
+      "2026-12-27": [
+        "11:00"
       ]
     },
     "shows": {
-      "2026-12-20": [
+      "2026-12-27": [
         {
-          "time": "21:30",
+          "time": "11:00",
           "tags": []
         }
       ]
     },
     "room": null,
     "vo": false,
-    "url": "https://www.liveticket.it/opera.aspx?Id=719874",
+    "url": "https://www.liveticket.it/opera.aspx?Id=413825",
     "smart": {
-      "2026-12-20": 44
+      "2026-12-27": 69
     },
-    "rankUscita": 8,
+    "rankUscita": 5,
     "rankVoto": 2
   },
   {
@@ -163,17 +163,12 @@
     },
     "releaseDate": "2026-12-16",
     "showtimes": [
-      "13:00",
-      "15:45",
-      "18:45"
+      "11:00",
+      "14:30",
+      "21:00"
     ],
-    "showtimesDate": "2026-12-20",
+    "showtimesDate": "2026-12-21",
     "days": {
-      "2026-12-20": [
-        "13:00",
-        "15:45",
-        "18:45"
-      ],
       "2026-12-21": [
         "11:00",
         "14:30",
@@ -190,26 +185,6 @@
       ]
     },
     "shows": {
-      "2026-12-20": [
-        {
-          "time": "13:00",
-          "tags": [
-            "VO"
-          ]
-        },
-        {
-          "time": "15:45",
-          "tags": [
-            "VO"
-          ]
-        },
-        {
-          "time": "18:45",
-          "tags": [
-            "VO"
-          ]
-        }
-      ],
       "2026-12-21": [
         {
           "time": "11:00",
@@ -269,13 +244,49 @@
     "vo": true,
     "url": "https://www.liveticket.it/opera.aspx?Id=713252",
     "smart": {
-      "2026-12-20": 83,
-      "2026-12-21": 83,
-      "2026-12-22": 83,
-      "2026-12-23": 83
+      "2026-12-21": 82,
+      "2026-12-22": 82,
+      "2026-12-23": 82
     },
     "rankUscita": 0,
     "rankVoto": 4
+  },
+  {
+    "title": "Juno",
+    "poster": "https://image.tmdb.org/t/p/w185/jUIwT4kcjZgg9wTnfW3d07eLpSK.jpg",
+    "rating": 7.4,
+    "ratings": {
+      "letterboxd": null,
+      "imdb": 7.4,
+      "metacritic": 8.1,
+      "mubi": 6.8
+    },
+    "releaseDate": "2008-04-04",
+    "showtimes": [
+      "21:30"
+    ],
+    "showtimesDate": "2026-12-27",
+    "days": {
+      "2026-12-27": [
+        "21:30"
+      ]
+    },
+    "shows": {
+      "2026-12-27": [
+        {
+          "time": "21:30",
+          "tags": []
+        }
+      ]
+    },
+    "room": null,
+    "vo": false,
+    "url": "https://www.liveticket.it/opera.aspx?Id=719876",
+    "smart": {
+      "2026-12-27": 58
+    },
+    "rankUscita": 6,
+    "rankVoto": 5
   },
   {
     "title": "The Dreamers - I sognatori",
@@ -314,43 +325,6 @@
       "2026-12-21": 36
     },
     "rankUscita": 7,
-    "rankVoto": 5
-  },
-  {
-    "title": "Versi perversi",
-    "poster": "https://image.tmdb.org/t/p/w185/zwIYjmpxzezAzLyuhRExSU1sjFa.jpg",
-    "rating": 7.1,
-    "ratings": {
-      "letterboxd": null,
-      "imdb": 7.2,
-      "metacritic": null,
-      "mubi": 7
-    },
-    "releaseDate": "2017-10-11",
-    "showtimes": [
-      "11:00"
-    ],
-    "showtimesDate": "2026-12-20",
-    "days": {
-      "2026-12-20": [
-        "11:00"
-      ]
-    },
-    "shows": {
-      "2026-12-20": [
-        {
-          "time": "11:00",
-          "tags": []
-        }
-      ]
-    },
-    "room": null,
-    "vo": false,
-    "url": "https://www.liveticket.it/opera.aspx?Id=710908",
-    "smart": {
-      "2026-12-20": 35
-    },
-    "rankUscita": 6,
     "rankVoto": 6
   },
   {
@@ -387,47 +361,8 @@
     "smart": {
       "2026-12-22": 35
     },
-    "rankUscita": 9,
+    "rankUscita": 8,
     "rankVoto": 7
-  },
-  {
-    "title": "Exit 8",
-    "poster": "https://image.tmdb.org/t/p/w185/7IkfaPA5v3PmACvfebQkpubHOy1.jpg",
-    "rating": 6.5,
-    "ratings": {
-      "letterboxd": 6.3,
-      "imdb": 6.5,
-      "metacritic": 7.1,
-      "mubi": 6.2
-    },
-    "releaseDate": "2026-04-23",
-    "showtimes": [
-      "00:30"
-    ],
-    "showtimesDate": "2026-12-21",
-    "days": {
-      "2026-12-21": [
-        "00:30"
-      ]
-    },
-    "shows": {
-      "2026-12-21": [
-        {
-          "time": "00:30",
-          "tags": [
-            "VO"
-          ]
-        }
-      ]
-    },
-    "room": null,
-    "vo": true,
-    "url": "https://www.liveticket.it/opera.aspx?Id=720743",
-    "smart": {
-      "2026-12-21": 28
-    },
-    "rankUscita": 5,
-    "rankVoto": 8
   },
   {
     "title": "Butterfly Jam",
@@ -463,10 +398,10 @@
     "vo": true,
     "url": "https://www.liveticket.it/opera.aspx?Id=717369",
     "smart": {
-      "2026-12-23": 32
+      "2026-12-23": 31
     },
     "rankUscita": 2,
-    "rankVoto": 9
+    "rankVoto": 8
   },
   {
     "title": "Fuksas - Da tutta la vita",
@@ -513,6 +448,6 @@
       "2026-12-23": 47
     },
     "rankUscita": 3,
-    "rankVoto": 10
+    "rankVoto": 9
   }
 ]
