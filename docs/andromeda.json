@@ -5,7 +5,7 @@
     "rating": 7.4,
     "ratings": {
       "letterboxd": 8,
-      "imdb": 7.9,
+      "imdb": 7.8,
       "metacritic": 6.7,
       "mubi": 7.1
     },
@@ -43,7 +43,7 @@
     "vo": false,
     "url": "https://roma.andromeda.18tickets.it/film/76088",
     "smart": {
-      "2026-12-22": 63
+      "2026-12-22": 62
     },
     "rankUscita": 3,
     "rankVoto": 0
@@ -51,10 +51,10 @@
   {
     "title": "Nella gioia e nel dolore",
     "poster": "https://image.tmdb.org/t/p/w185/3JMWodmlFZj0SFzQ1z03pHFlh3A.jpg",
-    "rating": 6.6,
+    "rating": 6.5,
     "ratings": {
       "letterboxd": null,
-      "imdb": 6.6,
+      "imdb": 6.5,
       "metacritic": null,
       "mubi": null
     },
@@ -92,7 +92,7 @@
     "vo": false,
     "url": "https://roma.andromeda.18tickets.it/film/98759",
     "smart": {
-      "2026-12-22": 54
+      "2026-12-22": 52
     },
     "rankUscita": 2,
     "rankVoto": 1
@@ -178,7 +178,7 @@
     "vo": false,
     "url": "https://roma.andromeda.18tickets.it/film/95624",
     "smart": {
-      "2026-12-22": 38
+      "2026-12-22": 37
     },
     "rankUscita": 5,
     "rankVoto": 3
@@ -289,7 +289,7 @@
     "vo": false,
     "url": "https://roma.andromeda.18tickets.it/film/96682",
     "smart": {
-      "2026-12-22": 29
+      "2026-12-22": 28
     },
     "rankUscita": 6,
     "rankVoto": 6
@@ -427,7 +427,7 @@
     "vo": false,
     "url": "https://roma.andromeda.18tickets.it/film/81401",
     "smart": {
-      "2026-12-22": 54
+      "2026-12-22": 53
     },
     "rankUscita": 4,
     "rankVoto": 8

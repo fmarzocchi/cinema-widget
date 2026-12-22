@@ -35,7 +35,7 @@
     "smart": {
       "2026-12-26": 71
     },
-    "rankUscita": 9,
+    "rankUscita": 8,
     "rankVoto": 0
   },
   {
@@ -157,23 +157,17 @@
     "rating": 7.4,
     "ratings": {
       "letterboxd": 8,
-      "imdb": 7.9,
+      "imdb": 7.8,
       "metacritic": 6.7,
       "mubi": 7.1
     },
     "releaseDate": "2026-12-16",
     "showtimes": [
       "11:00",
-      "14:30",
-      "21:00"
+      "21:30"
     ],
-    "showtimesDate": "2026-12-21",
+    "showtimesDate": "2026-12-22",
     "days": {
-      "2026-12-21": [
-        "11:00",
-        "14:30",
-        "21:00"
-      ],
       "2026-12-22": [
         "11:00",
         "21:30"
@@ -185,26 +179,6 @@
       ]
     },
     "shows": {
-      "2026-12-21": [
-        {
-          "time": "11:00",
-          "tags": [
-            "VO"
-          ]
-        },
-        {
-          "time": "14:30",
-          "tags": [
-            "VO"
-          ]
-        },
-        {
-          "time": "21:00",
-          "tags": [
-            "VO"
-          ]
-        }
-      ],
       "2026-12-22": [
         {
           "time": "11:00",
@@ -244,9 +218,8 @@
     "vo": true,
     "url": "https://www.liveticket.it/opera.aspx?Id=713252",
     "smart": {
-      "2026-12-21": 82,
-      "2026-12-22": 82,
-      "2026-12-23": 82
+      "2026-12-22": 81,
+      "2026-12-23": 81
     },
     "rankUscita": 0,
     "rankVoto": 4
@@ -289,45 +262,6 @@
     "rankVoto": 5
   },
   {
-    "title": "The Dreamers - I sognatori",
-    "poster": "https://image.tmdb.org/t/p/w185/pinNViE433kLUrJppjFAOzgWxdl.jpg",
-    "rating": 7.2,
-    "ratings": {
-      "letterboxd": 7.1,
-      "imdb": 7.1,
-      "metacritic": 6.3,
-      "mubi": 8.1
-    },
-    "releaseDate": "2003-10-10",
-    "showtimes": [
-      "23:58"
-    ],
-    "showtimesDate": "2026-12-21",
-    "days": {
-      "2026-12-21": [
-        "23:58"
-      ]
-    },
-    "shows": {
-      "2026-12-21": [
-        {
-          "time": "23:58",
-          "tags": [
-            "VO"
-          ]
-        }
-      ]
-    },
-    "room": null,
-    "vo": true,
-    "url": "https://www.liveticket.it/opera.aspx?Id=638825",
-    "smart": {
-      "2026-12-21": 36
-    },
-    "rankUscita": 7,
-    "rankVoto": 6
-  },
-  {
     "title": "La Luna",
     "poster": "https://image.tmdb.org/t/p/w185/zuAHvUHi81nNUORRVCflB4SNgxd.jpg",
     "rating": 6.7,
@@ -361,8 +295,8 @@
     "smart": {
       "2026-12-22": 35
     },
-    "rankUscita": 8,
-    "rankVoto": 7
+    "rankUscita": 7,
+    "rankVoto": 6
   },
   {
     "title": "Butterfly Jam",
@@ -401,7 +335,7 @@
       "2026-12-23": 31
     },
     "rankUscita": 2,
-    "rankVoto": 8
+    "rankVoto": 7
   },
   {
     "title": "Fuksas - Da tutta la vita",
@@ -415,24 +349,15 @@
     },
     "releaseDate": "2026-12-03",
     "showtimes": [
-      "18:00"
+      "16:00"
     ],
-    "showtimesDate": "2026-12-21",
+    "showtimesDate": "2026-12-23",
     "days": {
-      "2026-12-21": [
-        "18:00"
-      ],
       "2026-12-23": [
         "16:00"
       ]
     },
     "shows": {
-      "2026-12-21": [
-        {
-          "time": "18:00",
-          "tags": []
-        }
-      ],
       "2026-12-23": [
         {
           "time": "16:00",
@@ -444,10 +369,9 @@
     "vo": false,
     "url": "https://www.liveticket.it/opera.aspx?Id=716929",
     "smart": {
-      "2026-12-21": 47,
-      "2026-12-23": 47
+      "2026-12-23": 46
     },
     "rankUscita": 3,
-    "rankVoto": 9
+    "rankVoto": 8
   }
 ]
