@@ -33,9 +33,9 @@
     "vo": true,
     "url": "https://www.liveticket.it/opera.aspx?Id=712492",
     "smart": {
-      "2026-12-26": 71
+      "2026-12-26": 52
     },
-    "rankUscita": 8,
+    "rankUscita": 10,
     "rankVoto": 0
   },
   {
@@ -109,9 +109,9 @@
     "vo": false,
     "url": "https://www.liveticket.it/opera.aspx?Id=413825",
     "smart": {
-      "2026-12-27": 69
+      "2026-12-27": 55
     },
-    "rankUscita": 5,
+    "rankUscita": 7,
     "rankVoto": 2
   },
   {
@@ -132,6 +132,12 @@
     "days": {
       "2026-12-22": [
         "14:00"
+      ],
+      "2026-12-24": [
+        "16:30"
+      ],
+      "2026-12-27": [
+        "16:30"
       ]
     },
     "shows": {
@@ -140,13 +146,27 @@
           "time": "14:00",
           "tags": []
         }
+      ],
+      "2026-12-24": [
+        {
+          "time": "16:30",
+          "tags": []
+        }
+      ],
+      "2026-12-27": [
+        {
+          "time": "16:30",
+          "tags": []
+        }
       ]
     },
     "room": null,
     "vo": false,
     "url": "https://www.liveticket.it/opera.aspx?Id=720910",
     "smart": {
-      "2026-12-22": 55
+      "2026-12-22": 55,
+      "2026-12-24": 55,
+      "2026-12-27": 55
     },
     "rankUscita": 4,
     "rankVoto": 3
@@ -176,6 +196,29 @@
         "13:00",
         "18:30",
         "21:30"
+      ],
+      "2026-12-24": [
+        "11:00",
+        "13:45"
+      ],
+      "2026-12-25": [
+        "17:00",
+        "19:45",
+        "22:30"
+      ],
+      "2026-12-26": [
+        "13:30",
+        "18:30",
+        "21:30"
+      ],
+      "2026-12-27": [
+        "13:30",
+        "18:30"
+      ],
+      "2026-12-28": [
+        "16:30",
+        "19:15",
+        "22:00"
       ]
     },
     "shows": {
@@ -212,6 +255,94 @@
             "VO"
           ]
         }
+      ],
+      "2026-12-24": [
+        {
+          "time": "11:00",
+          "tags": [
+            "VO"
+          ]
+        },
+        {
+          "time": "13:45",
+          "tags": [
+            "VO"
+          ]
+        }
+      ],
+      "2026-12-25": [
+        {
+          "time": "17:00",
+          "tags": [
+            "VO"
+          ]
+        },
+        {
+          "time": "19:45",
+          "tags": [
+            "VO"
+          ]
+        },
+        {
+          "time": "22:30",
+          "tags": [
+            "VO"
+          ]
+        }
+      ],
+      "2026-12-26": [
+        {
+          "time": "13:30",
+          "tags": [
+            "VO"
+          ]
+        },
+        {
+          "time": "18:30",
+          "tags": [
+            "VO"
+          ]
+        },
+        {
+          "time": "21:30",
+          "tags": [
+            "VO"
+          ]
+        }
+      ],
+      "2026-12-27": [
+        {
+          "time": "13:30",
+          "tags": [
+            "VO"
+          ]
+        },
+        {
+          "time": "18:30",
+          "tags": [
+            "VO"
+          ]
+        }
+      ],
+      "2026-12-28": [
+        {
+          "time": "16:30",
+          "tags": [
+            "VO"
+          ]
+        },
+        {
+          "time": "19:15",
+          "tags": [
+            "VO"
+          ]
+        },
+        {
+          "time": "22:00",
+          "tags": [
+            "VO"
+          ]
+        }
       ]
     },
     "room": null,
@@ -219,7 +350,12 @@
     "url": "https://www.liveticket.it/opera.aspx?Id=713252",
     "smart": {
       "2026-12-22": 81,
-      "2026-12-23": 81
+      "2026-12-23": 81,
+      "2026-12-24": 81,
+      "2026-12-25": 81,
+      "2026-12-26": 81,
+      "2026-12-27": 81,
+      "2026-12-28": 81
     },
     "rankUscita": 0,
     "rankVoto": 4
@@ -256,10 +392,118 @@
     "vo": false,
     "url": "https://www.liveticket.it/opera.aspx?Id=719876",
     "smart": {
-      "2026-12-27": 58
+      "2026-12-27": 44
+    },
+    "rankUscita": 8,
+    "rankVoto": 5
+  },
+  {
+    "title": "Minnie e Moskowitz",
+    "poster": "https://image.tmdb.org/t/p/w185/pufOqUEeEzbUma3WfnLS0AHiMl5.jpg",
+    "rating": 7.3,
+    "ratings": {
+      "letterboxd": null,
+      "imdb": 7.2,
+      "metacritic": 6.7,
+      "mubi": 7.9
+    },
+    "releaseDate": "2026-09-03",
+    "showtimes": [
+      "16:15"
+    ],
+    "showtimesDate": "2026-12-26",
+    "days": {
+      "2026-12-26": [
+        "16:15"
+      ],
+      "2026-12-28": [
+        "11:00"
+      ]
+    },
+    "shows": {
+      "2026-12-26": [
+        {
+          "time": "16:15",
+          "tags": [
+            "VO"
+          ]
+        }
+      ],
+      "2026-12-28": [
+        {
+          "time": "11:00",
+          "tags": [
+            "VO"
+          ]
+        }
+      ]
+    },
+    "room": null,
+    "vo": true,
+    "url": "https://www.liveticket.it/opera.aspx?Id=724761",
+    "smart": {
+      "2026-12-26": 38,
+      "2026-12-28": 38
     },
     "rankUscita": 6,
-    "rankVoto": 5
+    "rankVoto": 6
+  },
+  {
+    "title": "Se domani non torno",
+    "poster": "https://image.tmdb.org/t/p/w185/yfnAxbirYCIm1qP9ZT9LjYIj6DQ.jpg",
+    "rating": 7.1,
+    "ratings": {
+      "letterboxd": 7,
+      "imdb": 7.1,
+      "metacritic": null,
+      "mubi": null
+    },
+    "releaseDate": "2026-11-05",
+    "showtimes": [
+      "09:00"
+    ],
+    "showtimesDate": "2026-12-26",
+    "days": {
+      "2026-12-26": [
+        "09:00"
+      ],
+      "2026-12-27": [
+        "09:00"
+      ],
+      "2026-12-28": [
+        "09:00"
+      ]
+    },
+    "shows": {
+      "2026-12-26": [
+        {
+          "time": "09:00",
+          "tags": []
+        }
+      ],
+      "2026-12-27": [
+        {
+          "time": "09:00",
+          "tags": []
+        }
+      ],
+      "2026-12-28": [
+        {
+          "time": "09:00",
+          "tags": []
+        }
+      ]
+    },
+    "room": null,
+    "vo": false,
+    "url": "https://www.liveticket.it/opera.aspx?Id=715083",
+    "smart": {
+      "2026-12-26": 41,
+      "2026-12-27": 46,
+      "2026-12-28": 41
+    },
+    "rankUscita": 5,
+    "rankVoto": 7
   },
   {
     "title": "La Luna",
@@ -295,8 +539,8 @@
     "smart": {
       "2026-12-22": 35
     },
-    "rankUscita": 7,
-    "rankVoto": 6
+    "rankUscita": 9,
+    "rankVoto": 8
   },
   {
     "title": "Butterfly Jam",
@@ -335,7 +579,7 @@
       "2026-12-23": 31
     },
     "rankUscita": 2,
-    "rankVoto": 7
+    "rankVoto": 9
   },
   {
     "title": "Fuksas - Da tutta la vita",
@@ -372,6 +616,64 @@
       "2026-12-23": 46
     },
     "rankUscita": 3,
-    "rankVoto": 8
+    "rankVoto": 10
+  },
+  {
+    "title": "L'impero dei sensi",
+    "poster": "https://cinematroisi.liveticket.it/wp-content/uploads/sites/48/5879it_it-180x257.jpg",
+    "rating": null,
+    "ratings": {
+      "letterboxd": null,
+      "imdb": null,
+      "metacritic": null,
+      "mubi": null
+    },
+    "releaseDate": null,
+    "showtimes": [
+      "00:30"
+    ],
+    "showtimesDate": "2026-12-27",
+    "days": {
+      "2026-12-27": [
+        "00:30"
+      ],
+      "2026-12-28": [
+        "00:30",
+        "14:30"
+      ]
+    },
+    "shows": {
+      "2026-12-27": [
+        {
+          "time": "00:30",
+          "tags": [
+            "VO"
+          ]
+        }
+      ],
+      "2026-12-28": [
+        {
+          "time": "00:30",
+          "tags": [
+            "VO"
+          ]
+        },
+        {
+          "time": "14:30",
+          "tags": [
+            "VO"
+          ]
+        }
+      ]
+    },
+    "room": null,
+    "vo": true,
+    "url": "https://www.liveticket.it/opera.aspx?Id=724754",
+    "smart": {
+      "2026-12-27": 50,
+      "2026-12-28": 55
+    },
+    "rankUscita": 11,
+    "rankVoto": 11
   }
 ]
