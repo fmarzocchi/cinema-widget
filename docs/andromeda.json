@@ -11,39 +11,27 @@
     },
     "releaseDate": "2026-12-16",
     "showtimes": [
-      "17:30",
-      "18:30",
-      "21:15"
+      "17:00"
     ],
-    "showtimesDate": "2026-12-23",
+    "showtimesDate": "2026-12-24",
     "days": {
-      "2026-12-23": [
-        "17:30",
-        "18:30",
-        "21:15"
+      "2026-12-24": [
+        "17:00"
       ]
     },
     "shows": {
-      "2026-12-23": [
+      "2026-12-24": [
         {
-          "time": "17:30",
-          "tags": []
-        },
-        {
-          "time": "18:30",
-          "tags": []
-        },
-        {
-          "time": "21:15",
+          "time": "17:00",
           "tags": []
         }
       ]
     },
-    "room": "Sala 7",
+    "room": null,
     "vo": false,
     "url": "https://roma.andromeda.18tickets.it/film/76088",
     "smart": {
-      "2026-12-23": 62
+      "2026-12-24": 62
     },
     "rankUscita": 3,
     "rankVoto": 0
@@ -61,78 +49,35 @@
     "releaseDate": "2026-12-17",
     "showtimes": [
       "16:00",
-      "18:40",
-      "21:20"
+      "17:15"
     ],
-    "showtimesDate": "2026-12-23",
+    "showtimesDate": "2026-12-24",
     "days": {
-      "2026-12-23": [
+      "2026-12-24": [
         "16:00",
-        "18:40",
-        "21:20"
+        "17:15"
       ]
     },
     "shows": {
-      "2026-12-23": [
+      "2026-12-24": [
         {
           "time": "16:00",
           "tags": []
         },
         {
-          "time": "18:40",
-          "tags": []
-        },
-        {
-          "time": "21:20",
+          "time": "17:15",
           "tags": []
         }
       ]
     },
-    "room": "Sala 6",
+    "room": "Sala 7",
     "vo": false,
     "url": "https://roma.andromeda.18tickets.it/film/98759",
     "smart": {
-      "2026-12-23": 53
+      "2026-12-24": 62
     },
     "rankUscita": 2,
     "rankVoto": 1
-  },
-  {
-    "title": "La notte delle fragole",
-    "poster": "https://image.tmdb.org/t/p/w185/zW9saC1YPpD4VPVCyDbhsGdzjxu.jpg",
-    "rating": 6.2,
-    "ratings": {
-      "letterboxd": 6.2,
-      "imdb": 6.2,
-      "metacritic": null,
-      "mubi": null
-    },
-    "releaseDate": "2026-11-26",
-    "showtimes": [
-      "15:30"
-    ],
-    "showtimesDate": "2026-12-23",
-    "days": {
-      "2026-12-23": [
-        "15:30"
-      ]
-    },
-    "shows": {
-      "2026-12-23": [
-        {
-          "time": "15:30",
-          "tags": []
-        }
-      ]
-    },
-    "room": null,
-    "vo": false,
-    "url": "https://roma.andromeda.18tickets.it/film/93908",
-    "smart": {
-      "2026-12-23": 30
-    },
-    "rankUscita": 7,
-    "rankVoto": 2
   },
   {
     "title": "Succederà questa notte",
@@ -146,42 +91,30 @@
     },
     "releaseDate": "2026-12-03",
     "showtimes": [
-      "16:30",
-      "18:45",
-      "21:15"
+      "16:30"
     ],
-    "showtimesDate": "2026-12-23",
+    "showtimesDate": "2026-12-24",
     "days": {
-      "2026-12-23": [
-        "16:30",
-        "18:45",
-        "21:15"
+      "2026-12-24": [
+        "16:30"
       ]
     },
     "shows": {
-      "2026-12-23": [
+      "2026-12-24": [
         {
           "time": "16:30",
-          "tags": []
-        },
-        {
-          "time": "18:45",
-          "tags": []
-        },
-        {
-          "time": "21:15",
           "tags": []
         }
       ]
     },
-    "room": "Sala 8",
+    "room": null,
     "vo": false,
     "url": "https://roma.andromeda.18tickets.it/film/95624",
     "smart": {
-      "2026-12-23": 37
+      "2026-12-24": 37
     },
     "rankUscita": 5,
-    "rankVoto": 3
+    "rankVoto": 2
   },
   {
     "title": "Hexe - Il regno delle streghe",
@@ -195,67 +128,36 @@
     },
     "releaseDate": "2026-11-26",
     "showtimes": [
-      "16:00"
+      "16:00",
+      "18:00"
     ],
-    "showtimesDate": "2026-12-23",
+    "showtimesDate": "2026-12-24",
     "days": {
-      "2026-12-23": [
-        "16:00"
+      "2026-12-24": [
+        "16:00",
+        "18:00"
       ]
     },
     "shows": {
-      "2026-12-23": [
+      "2026-12-24": [
         {
           "time": "16:00",
           "tags": []
-        }
-      ]
-    },
-    "room": null,
-    "vo": false,
-    "url": "https://roma.andromeda.18tickets.it/film/95592",
-    "smart": {
-      "2026-12-23": 27
-    },
-    "rankUscita": 8,
-    "rankVoto": 4
-  },
-  {
-    "title": "Scrooge e gli spiriti del Natale",
-    "poster": "https://image.tmdb.org/t/p/w185/nlf6gq2mGlbMmk1fKtp12xOVEvI.jpg",
-    "rating": 6,
-    "ratings": {
-      "letterboxd": 6.4,
-      "imdb": 7.2,
-      "metacritic": 4.6,
-      "mubi": 5.8
-    },
-    "releaseDate": "2026-11-12",
-    "showtimes": [
-      "21:30"
-    ],
-    "showtimesDate": "2026-12-23",
-    "days": {
-      "2026-12-23": [
-        "21:30"
-      ]
-    },
-    "shows": {
-      "2026-12-23": [
+        },
         {
-          "time": "21:30",
+          "time": "18:00",
           "tags": []
         }
       ]
     },
-    "room": null,
+    "room": "Sala 4",
     "vo": false,
-    "url": "https://roma.andromeda.18tickets.it/film/88595",
+    "url": "https://roma.andromeda.18tickets.it/film/95592",
     "smart": {
-      "2026-12-23": 23
+      "2026-12-24": 43
     },
-    "rankUscita": 9,
-    "rankVoto": 5
+    "rankUscita": 7,
+    "rankVoto": 3
   },
   {
     "title": "Il re dei re - La più grande storia mai raccontata",
@@ -269,18 +171,18 @@
     },
     "releaseDate": "2026-12-03",
     "showtimes": [
-      "16:30"
+      "15:30"
     ],
-    "showtimesDate": "2026-12-23",
+    "showtimesDate": "2026-12-24",
     "days": {
-      "2026-12-23": [
-        "16:30"
+      "2026-12-24": [
+        "15:30"
       ]
     },
     "shows": {
-      "2026-12-23": [
+      "2026-12-24": [
         {
-          "time": "16:30",
+          "time": "15:30",
           "tags": []
         }
       ]
@@ -289,10 +191,10 @@
     "vo": false,
     "url": "https://roma.andromeda.18tickets.it/film/96682",
     "smart": {
-      "2026-12-23": 28
+      "2026-12-24": 34
     },
     "rankUscita": 6,
-    "rankVoto": 6
+    "rankVoto": 4
   },
   {
     "title": "Jumanji: Open Word",
@@ -340,8 +242,8 @@
     "smart": {
       "2026-12-25": 24
     },
-    "rankUscita": 10,
-    "rankVoto": 7
+    "rankUscita": 8,
+    "rankVoto": 5
   },
   {
     "title": "Avengers: Doomsday",
@@ -356,70 +258,41 @@
     "releaseDate": "2026-12-16",
     "showtimes": [
       "15:30",
-      "16:30",
-      "17:30",
-      "18:00",
-      "18:15",
-      "19:30",
-      "21:00",
-      "21:10",
-      "21:20"
+      "16:20",
+      "17:00"
     ],
-    "showtimesDate": "2026-12-23",
+    "showtimesDate": "2026-12-24",
     "days": {
-      "2026-12-23": [
+      "2026-12-24": [
         "15:30",
-        "16:30",
-        "17:30",
-        "18:00",
-        "18:15",
-        "19:30",
-        "21:00",
-        "21:10",
-        "21:20"
+        "16:20",
+        "17:00"
+      ],
+      "2026-12-25": [
+        "21:15"
       ]
     },
     "shows": {
-      "2026-12-23": [
+      "2026-12-24": [
         {
           "time": "15:30",
           "tags": []
         },
         {
-          "time": "16:30",
+          "time": "16:20",
           "tags": []
         },
         {
-          "time": "17:30",
+          "time": "17:00",
           "tags": []
-        },
+        }
+      ],
+      "2026-12-25": [
         {
-          "time": "18:00",
+          "time": "21:15",
           "tags": [
             "VO"
           ]
-        },
-        {
-          "time": "18:15",
-          "tags": []
-        },
-        {
-          "time": "19:30",
-          "tags": []
-        },
-        {
-          "time": "21:00",
-          "tags": []
-        },
-        {
-          "time": "21:10",
-          "tags": [
-            "VO"
-          ]
-        },
-        {
-          "time": "21:20",
-          "tags": []
         }
       ]
     },
@@ -427,10 +300,11 @@
     "vo": false,
     "url": "https://roma.andromeda.18tickets.it/film/81401",
     "smart": {
-      "2026-12-23": 52
+      "2026-12-24": 52,
+      "2026-12-25": 29
     },
     "rankUscita": 4,
-    "rankVoto": 8
+    "rankVoto": 6
   },
   {
     "title": "Bentornati al Sud",
@@ -460,6 +334,9 @@
         "19:20",
         "20:45",
         "21:20"
+      ],
+      "2026-12-28": [
+        "20:45"
       ]
     },
     "shows": {
@@ -488,16 +365,23 @@
           "time": "21:20",
           "tags": []
         }
+      ],
+      "2026-12-28": [
+        {
+          "time": "20:45",
+          "tags": []
+        }
       ]
     },
     "room": "Sala 1",
     "vo": false,
     "url": "https://roma.andromeda.18tickets.it/film/99023",
     "smart": {
-      "2026-12-25": 79
+      "2026-12-25": 79,
+      "2026-12-28": 79
     },
     "rankUscita": 0,
-    "rankVoto": 9
+    "rankVoto": 7
   },
   {
     "title": "Salute!",
@@ -558,6 +442,6 @@
       "2026-12-25": 74
     },
     "rankUscita": 1,
-    "rankVoto": 10
+    "rankVoto": 8
   }
 ]

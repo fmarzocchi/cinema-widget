@@ -35,7 +35,7 @@
     "smart": {
       "2026-12-26": 52
     },
-    "rankUscita": 9,
+    "rankUscita": 10,
     "rankVoto": 0
   },
   {
@@ -72,7 +72,7 @@
     "smart": {
       "2026-12-27": 55
     },
-    "rankUscita": 6,
+    "rankUscita": 7,
     "rankVoto": 1
   },
   {
@@ -96,6 +96,9 @@
       ],
       "2026-12-27": [
         "16:30"
+      ],
+      "2026-12-29": [
+        "11:00"
       ]
     },
     "shows": {
@@ -110,6 +113,14 @@
           "time": "16:30",
           "tags": []
         }
+      ],
+      "2026-12-29": [
+        {
+          "time": "11:00",
+          "tags": [
+            "VO"
+          ]
+        }
       ]
     },
     "room": null,
@@ -117,7 +128,8 @@
     "url": "https://www.liveticket.it/opera.aspx?Id=720910",
     "smart": {
       "2026-12-24": 55,
-      "2026-12-27": 55
+      "2026-12-27": 55,
+      "2026-12-29": 55
     },
     "rankUscita": 3,
     "rankVoto": 2
@@ -346,7 +358,7 @@
     "smart": {
       "2026-12-27": 44
     },
-    "rankUscita": 7,
+    "rankUscita": 8,
     "rankVoto": 4
   },
   {
@@ -515,7 +527,7 @@
     "smart": {
       "2026-12-29": 34
     },
-    "rankUscita": 8,
+    "rankUscita": 9,
     "rankVoto": 7
   },
   {
@@ -595,6 +607,45 @@
     "rankVoto": 9
   },
   {
+    "title": "The Dreamers",
+    "poster": "https://cinematroisi.liveticket.it/wp-content/uploads/sites/48/16769_it-180x257.jpg",
+    "rating": null,
+    "ratings": {
+      "letterboxd": null,
+      "imdb": null,
+      "metacritic": null,
+      "mubi": null
+    },
+    "releaseDate": "2026-04-19",
+    "showtimes": [
+      "00:45"
+    ],
+    "showtimesDate": "2026-12-29",
+    "days": {
+      "2026-12-29": [
+        "00:45"
+      ]
+    },
+    "shows": {
+      "2026-12-29": [
+        {
+          "time": "00:45",
+          "tags": [
+            "VO"
+          ]
+        }
+      ]
+    },
+    "room": null,
+    "vo": true,
+    "url": "https://www.liveticket.it/opera.aspx?Id=725357",
+    "smart": {
+      "2026-12-29": 36
+    },
+    "rankUscita": 6,
+    "rankVoto": 10
+  },
+  {
     "title": "L'impero dei sensi",
     "poster": "https://cinematroisi.liveticket.it/wp-content/uploads/sites/48/5879it_it-180x257.jpg",
     "rating": null,
@@ -649,7 +700,7 @@
       "2026-12-27": 50,
       "2026-12-28": 55
     },
-    "rankUscita": 10,
-    "rankVoto": 10
+    "rankUscita": 11,
+    "rankVoto": 11
   }
 ]
