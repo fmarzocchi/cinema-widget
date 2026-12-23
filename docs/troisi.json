@@ -35,47 +35,8 @@
     "smart": {
       "2026-12-26": 52
     },
-    "rankUscita": 10,
+    "rankUscita": 9,
     "rankVoto": 0
-  },
-  {
-    "title": "Club Kid",
-    "poster": "https://image.tmdb.org/t/p/w185/bf6WZ3fxnI7wqr3cjHooEAzUrdE.jpg",
-    "rating": 8.3,
-    "ratings": {
-      "letterboxd": 8.8,
-      "imdb": 8.1,
-      "metacritic": 8.1,
-      "mubi": 8
-    },
-    "releaseDate": "2026-12-03",
-    "showtimes": [
-      "16:00"
-    ],
-    "showtimesDate": "2026-12-22",
-    "days": {
-      "2026-12-22": [
-        "16:00"
-      ]
-    },
-    "shows": {
-      "2026-12-22": [
-        {
-          "time": "16:00",
-          "tags": [
-            "VO"
-          ]
-        }
-      ]
-    },
-    "room": null,
-    "vo": true,
-    "url": "https://www.liveticket.it/opera.aspx?Id=717343",
-    "smart": {
-      "2026-12-22": 70
-    },
-    "rankUscita": 1,
-    "rankVoto": 1
   },
   {
     "title": "Fantastic Mr. Fox",
@@ -111,8 +72,8 @@
     "smart": {
       "2026-12-27": 55
     },
-    "rankUscita": 7,
-    "rankVoto": 2
+    "rankUscita": 6,
+    "rankVoto": 1
   },
   {
     "title": "Il canto della foresta",
@@ -126,13 +87,10 @@
     },
     "releaseDate": "2026-11-12",
     "showtimes": [
-      "14:00"
+      "16:30"
     ],
-    "showtimesDate": "2026-12-22",
+    "showtimesDate": "2026-12-24",
     "days": {
-      "2026-12-22": [
-        "14:00"
-      ],
       "2026-12-24": [
         "16:30"
       ],
@@ -141,12 +99,6 @@
       ]
     },
     "shows": {
-      "2026-12-22": [
-        {
-          "time": "14:00",
-          "tags": []
-        }
-      ],
       "2026-12-24": [
         {
           "time": "16:30",
@@ -164,12 +116,11 @@
     "vo": false,
     "url": "https://www.liveticket.it/opera.aspx?Id=720910",
     "smart": {
-      "2026-12-22": 55,
       "2026-12-24": 55,
       "2026-12-27": 55
     },
-    "rankUscita": 4,
-    "rankVoto": 3
+    "rankUscita": 3,
+    "rankVoto": 2
   },
   {
     "title": "Dune - Parte tre",
@@ -183,15 +134,12 @@
     },
     "releaseDate": "2026-12-16",
     "showtimes": [
-      "11:00",
+      "13:00",
+      "18:30",
       "21:30"
     ],
-    "showtimesDate": "2026-12-22",
+    "showtimesDate": "2026-12-23",
     "days": {
-      "2026-12-22": [
-        "11:00",
-        "21:30"
-      ],
       "2026-12-23": [
         "13:00",
         "18:30",
@@ -219,23 +167,13 @@
         "16:30",
         "19:15",
         "22:00"
+      ],
+      "2026-12-29": [
+        "13:30",
+        "21:00"
       ]
     },
     "shows": {
-      "2026-12-22": [
-        {
-          "time": "11:00",
-          "tags": [
-            "VO"
-          ]
-        },
-        {
-          "time": "21:30",
-          "tags": [
-            "VO"
-          ]
-        }
-      ],
       "2026-12-23": [
         {
           "time": "13:00",
@@ -343,22 +281,36 @@
             "VO"
           ]
         }
+      ],
+      "2026-12-29": [
+        {
+          "time": "13:30",
+          "tags": [
+            "VO"
+          ]
+        },
+        {
+          "time": "21:00",
+          "tags": [
+            "VO"
+          ]
+        }
       ]
     },
     "room": null,
     "vo": true,
     "url": "https://www.liveticket.it/opera.aspx?Id=713252",
     "smart": {
-      "2026-12-22": 81,
       "2026-12-23": 81,
       "2026-12-24": 81,
       "2026-12-25": 81,
       "2026-12-26": 81,
       "2026-12-27": 81,
-      "2026-12-28": 81
+      "2026-12-28": 81,
+      "2026-12-29": 81
     },
     "rankUscita": 0,
-    "rankVoto": 4
+    "rankVoto": 3
   },
   {
     "title": "Juno",
@@ -394,8 +346,8 @@
     "smart": {
       "2026-12-27": 44
     },
-    "rankUscita": 8,
-    "rankVoto": 5
+    "rankUscita": 7,
+    "rankVoto": 4
   },
   {
     "title": "Minnie e Moskowitz",
@@ -445,8 +397,8 @@
       "2026-12-26": 38,
       "2026-12-28": 38
     },
-    "rankUscita": 6,
-    "rankVoto": 6
+    "rankUscita": 5,
+    "rankVoto": 5
   },
   {
     "title": "Se domani non torno",
@@ -472,6 +424,9 @@
       ],
       "2026-12-28": [
         "09:00"
+      ],
+      "2026-12-29": [
+        "09:00"
       ]
     },
     "shows": {
@@ -492,6 +447,12 @@
           "time": "09:00",
           "tags": []
         }
+      ],
+      "2026-12-29": [
+        {
+          "time": "09:00",
+          "tags": []
+        }
       ]
     },
     "room": null,
@@ -500,47 +461,50 @@
     "smart": {
       "2026-12-26": 41,
       "2026-12-27": 46,
-      "2026-12-28": 41
+      "2026-12-28": 41,
+      "2026-12-29": 46
     },
-    "rankUscita": 5,
-    "rankVoto": 7
+    "rankUscita": 4,
+    "rankVoto": 6
   },
   {
-    "title": "La Luna",
-    "poster": "https://image.tmdb.org/t/p/w185/zuAHvUHi81nNUORRVCflB4SNgxd.jpg",
-    "rating": 6.7,
+    "title": "La tragedia di un uomo ridicolo",
+    "poster": "https://image.tmdb.org/t/p/w185/tjbRGQ7UV49ZVQ1oi3hmj8861TN.jpg",
+    "rating": 6.6,
     "ratings": {
       "letterboxd": null,
-      "imdb": 6.3,
+      "imdb": 6.6,
       "metacritic": null,
-      "mubi": 7
+      "mubi": 6.5
     },
-    "releaseDate": "1979-08-29",
+    "releaseDate": "1981-10-01",
     "showtimes": [
       "18:30"
     ],
-    "showtimesDate": "2026-12-22",
+    "showtimesDate": "2026-12-29",
     "days": {
-      "2026-12-22": [
+      "2026-12-29": [
         "18:30"
       ]
     },
     "shows": {
-      "2026-12-22": [
+      "2026-12-29": [
         {
           "time": "18:30",
-          "tags": []
+          "tags": [
+            "VO"
+          ]
         }
       ]
     },
     "room": null,
-    "vo": false,
-    "url": "https://www.liveticket.it/opera.aspx?Id=705708",
+    "vo": true,
+    "url": "https://www.liveticket.it/opera.aspx?Id=705998",
     "smart": {
-      "2026-12-22": 35
+      "2026-12-29": 34
     },
-    "rankUscita": 9,
-    "rankVoto": 8
+    "rankUscita": 8,
+    "rankVoto": 7
   },
   {
     "title": "Butterfly Jam",
@@ -576,10 +540,10 @@
     "vo": true,
     "url": "https://www.liveticket.it/opera.aspx?Id=717369",
     "smart": {
-      "2026-12-23": 31
+      "2026-12-23": 30
     },
-    "rankUscita": 2,
-    "rankVoto": 9
+    "rankUscita": 1,
+    "rankVoto": 8
   },
   {
     "title": "Fuksas - Da tutta la vita",
@@ -615,8 +579,8 @@
     "smart": {
       "2026-12-23": 46
     },
-    "rankUscita": 3,
-    "rankVoto": 10
+    "rankUscita": 2,
+    "rankVoto": 9
   },
   {
     "title": "L'impero dei sensi",
@@ -673,7 +637,7 @@
       "2026-12-27": 50,
       "2026-12-28": 55
     },
-    "rankUscita": 11,
-    "rankVoto": 11
+    "rankUscita": 10,
+    "rankVoto": 10
   }
 ]
