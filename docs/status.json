@@ -1,14 +1,14 @@
 {
-  "updatedAt": "2026-12-23T21:04:49.216Z",
-  "today": "2026-12-23",
+  "updatedAt": "2026-12-24T02:15:32.489Z",
+  "today": "2026-12-24",
   "ratingScale": 10,
   "ratingSources": {
-    "film": 29,
-    "letterboxd": 10,
-    "imdb": 21,
-    "metacritic": 13,
-    "mubi": 17,
-    "media": 21
+    "film": 26,
+    "letterboxd": 9,
+    "imdb": 19,
+    "metacritic": 12,
+    "mubi": 15,
+    "media": 19
   },
   "widgetUrl": "https://fmarzocchi.github.io/cinema-widget/cinema.json",
   "feeds": [
@@ -24,7 +24,7 @@
       "key": "troisi",
       "label": "TROISI",
       "cinema": "Cinema Troisi",
-      "count": 12,
+      "count": 10,
       "state": "ok",
       "url": "https://fmarzocchi.github.io/cinema-widget/troisi.json"
     },
