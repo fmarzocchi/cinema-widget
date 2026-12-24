@@ -11,27 +11,33 @@
     },
     "releaseDate": "2026-12-16",
     "showtimes": [
-      "17:00"
+      "18:20",
+      "21:30"
     ],
-    "showtimesDate": "2026-12-24",
+    "showtimesDate": "2026-12-25",
     "days": {
-      "2026-12-24": [
-        "17:00"
+      "2026-12-25": [
+        "18:20",
+        "21:30"
       ]
     },
     "shows": {
-      "2026-12-24": [
+      "2026-12-25": [
         {
-          "time": "17:00",
+          "time": "18:20",
+          "tags": []
+        },
+        {
+          "time": "21:30",
           "tags": []
         }
       ]
     },
-    "room": null,
+    "room": "Sala 7",
     "vo": false,
     "url": "https://roma.andromeda.18tickets.it/film/76088",
     "smart": {
-      "2026-12-24": 61
+      "2026-12-25": 61
     },
     "rankUscita": 4,
     "rankVoto": 0
@@ -49,23 +55,29 @@
     "releaseDate": "2026-12-17",
     "showtimes": [
       "16:00",
-      "17:15"
+      "18:45",
+      "21:20"
     ],
-    "showtimesDate": "2026-12-24",
+    "showtimesDate": "2026-12-25",
     "days": {
-      "2026-12-24": [
+      "2026-12-25": [
         "16:00",
-        "17:15"
+        "18:45",
+        "21:20"
       ]
     },
     "shows": {
-      "2026-12-24": [
+      "2026-12-25": [
         {
           "time": "16:00",
           "tags": []
         },
         {
-          "time": "17:15",
+          "time": "18:45",
+          "tags": []
+        },
+        {
+          "time": "21:20",
           "tags": []
         }
       ]
@@ -74,7 +86,7 @@
     "vo": false,
     "url": "https://roma.andromeda.18tickets.it/film/98759",
     "smart": {
-      "2026-12-24": 63
+      "2026-12-25": 58
     },
     "rankUscita": 3,
     "rankVoto": 1
@@ -91,18 +103,18 @@
     },
     "releaseDate": "2026-12-03",
     "showtimes": [
-      "16:30"
+      "16:00"
     ],
-    "showtimesDate": "2026-12-24",
+    "showtimesDate": "2026-12-25",
     "days": {
-      "2026-12-24": [
-        "16:30"
+      "2026-12-25": [
+        "16:00"
       ]
     },
     "shows": {
-      "2026-12-24": [
+      "2026-12-25": [
         {
-          "time": "16:30",
+          "time": "16:00",
           "tags": []
         }
       ]
@@ -111,90 +123,10 @@
     "vo": false,
     "url": "https://roma.andromeda.18tickets.it/film/95624",
     "smart": {
-      "2026-12-24": 36
+      "2026-12-25": 31
     },
     "rankUscita": 6,
     "rankVoto": 2
-  },
-  {
-    "title": "Hexe - Il regno delle streghe",
-    "poster": "https://image.tmdb.org/t/p/w185/5VAYHj5c4XB3D5o9EP4QUuJbaAi.jpg",
-    "rating": 6,
-    "ratings": {
-      "letterboxd": 6,
-      "imdb": 6.6,
-      "metacritic": 5.7,
-      "mubi": 5.8
-    },
-    "releaseDate": "2026-11-26",
-    "showtimes": [
-      "16:00",
-      "18:00"
-    ],
-    "showtimesDate": "2026-12-24",
-    "days": {
-      "2026-12-24": [
-        "16:00",
-        "18:00"
-      ]
-    },
-    "shows": {
-      "2026-12-24": [
-        {
-          "time": "16:00",
-          "tags": []
-        },
-        {
-          "time": "18:00",
-          "tags": []
-        }
-      ]
-    },
-    "room": "Sala 4",
-    "vo": false,
-    "url": "https://roma.andromeda.18tickets.it/film/95592",
-    "smart": {
-      "2026-12-24": 43
-    },
-    "rankUscita": 8,
-    "rankVoto": 3
-  },
-  {
-    "title": "Il re dei re - La più grande storia mai raccontata",
-    "poster": "https://image.tmdb.org/t/p/w185/7DHrQ1Ad8ozibrc8kdboruclHey.jpg",
-    "rating": 5.8,
-    "ratings": {
-      "letterboxd": 6.5,
-      "imdb": 6.8,
-      "metacritic": 4.2,
-      "mubi": null
-    },
-    "releaseDate": "2026-12-03",
-    "showtimes": [
-      "15:30"
-    ],
-    "showtimesDate": "2026-12-24",
-    "days": {
-      "2026-12-24": [
-        "15:30"
-      ]
-    },
-    "shows": {
-      "2026-12-24": [
-        {
-          "time": "15:30",
-          "tags": []
-        }
-      ]
-    },
-    "room": null,
-    "vo": false,
-    "url": "https://roma.andromeda.18tickets.it/film/96682",
-    "smart": {
-      "2026-12-24": 34
-    },
-    "rankUscita": 7,
-    "rankVoto": 4
   },
   {
     "title": "Avengers: Doomsday",
@@ -208,42 +140,45 @@
     },
     "releaseDate": "2026-12-16",
     "showtimes": [
-      "15:30",
-      "16:20",
-      "17:00"
+      "16:15",
+      "17:40",
+      "18:30",
+      "21:15",
+      "21:30"
     ],
-    "showtimesDate": "2026-12-24",
+    "showtimesDate": "2026-12-25",
     "days": {
-      "2026-12-24": [
-        "15:30",
-        "16:20",
-        "17:00"
-      ],
       "2026-12-25": [
-        "21:15"
+        "16:15",
+        "17:40",
+        "18:30",
+        "21:15",
+        "21:30"
       ]
     },
     "shows": {
-      "2026-12-24": [
-        {
-          "time": "15:30",
-          "tags": []
-        },
-        {
-          "time": "16:20",
-          "tags": []
-        },
-        {
-          "time": "17:00",
-          "tags": []
-        }
-      ],
       "2026-12-25": [
+        {
+          "time": "16:15",
+          "tags": []
+        },
+        {
+          "time": "17:40",
+          "tags": []
+        },
+        {
+          "time": "18:30",
+          "tags": []
+        },
         {
           "time": "21:15",
           "tags": [
             "VO"
           ]
+        },
+        {
+          "time": "21:30",
+          "tags": []
         }
       ]
     },
@@ -251,11 +186,10 @@
     "vo": false,
     "url": "https://roma.andromeda.18tickets.it/film/81401",
     "smart": {
-      "2026-12-24": 51,
-      "2026-12-25": 27
+      "2026-12-25": 46
     },
     "rankUscita": 5,
-    "rankVoto": 5
+    "rankVoto": 3
   },
   {
     "title": "Bentornati al Sud",
@@ -326,13 +260,13 @@
     },
     "room": "Sala 1",
     "vo": false,
-    "url": "https://roma.andromeda.18tickets.it/film/99023",
+    "url": "https://roma.andromeda.18tickets.it/film/102719",
     "smart": {
       "2026-12-25": 79,
       "2026-12-28": 79
     },
     "rankUscita": 0,
-    "rankVoto": 6
+    "rankVoto": 4
   },
   {
     "title": "Jumanji: Open World",
@@ -381,7 +315,7 @@
       "2026-12-25": 64
     },
     "rankUscita": 1,
-    "rankVoto": 7
+    "rankVoto": 5
   },
   {
     "title": "Salute!",
@@ -442,6 +376,6 @@
       "2026-12-25": 74
     },
     "rankUscita": 2,
-    "rankVoto": 8
+    "rankVoto": 6
   }
 ]

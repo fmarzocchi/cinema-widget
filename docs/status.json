@@ -1,14 +1,14 @@
 {
-  "updatedAt": "2026-12-24T11:10:56.053Z",
+  "updatedAt": "2026-12-24T21:01:24.776Z",
   "today": "2026-12-24",
   "ratingScale": 10,
   "ratingSources": {
-    "film": 26,
-    "letterboxd": 9,
-    "imdb": 19,
-    "metacritic": 12,
+    "film": 24,
+    "letterboxd": 7,
+    "imdb": 17,
+    "metacritic": 11,
     "mubi": 15,
-    "media": 19
+    "media": 17
   },
   "widgetUrl": "https://fmarzocchi.github.io/cinema-widget/cinema.json",
   "feeds": [
@@ -16,7 +16,7 @@
       "key": "porta",
       "label": "PORTA",
       "cinema": "UCI Cinemas Porta di Roma",
-      "count": 15,
+      "count": 14,
       "state": "ok",
       "url": "https://fmarzocchi.github.io/cinema-widget/porta.json"
     },
@@ -32,7 +32,7 @@
       "key": "andromeda",
       "label": "ANDROMEDA",
       "cinema": "Multisala Andromeda",
-      "count": 9,
+      "count": 7,
       "state": "ok",
       "url": "https://fmarzocchi.github.io/cinema-widget/andromeda.json"
     }
