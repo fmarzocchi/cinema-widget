@@ -7,22 +7,22 @@
       "letterboxd": 8,
       "imdb": 7.8,
       "metacritic": 6.7,
-      "mubi": 7.1
+      "mubi": 7.2
     },
     "releaseDate": "2026-12-16",
     "showtimes": [
       "18:20",
       "21:30"
     ],
-    "showtimesDate": "2026-12-25",
+    "showtimesDate": "2026-12-26",
     "days": {
-      "2026-12-25": [
+      "2026-12-26": [
         "18:20",
         "21:30"
       ]
     },
     "shows": {
-      "2026-12-25": [
+      "2026-12-26": [
         {
           "time": "18:20",
           "tags": []
@@ -37,7 +37,7 @@
     "vo": false,
     "url": "https://roma.andromeda.18tickets.it/film/76088",
     "smart": {
-      "2026-12-25": 60
+      "2026-12-26": 60
     },
     "rankUscita": 4,
     "rankVoto": 0
@@ -58,16 +58,16 @@
       "18:45",
       "21:20"
     ],
-    "showtimesDate": "2026-12-25",
+    "showtimesDate": "2026-12-26",
     "days": {
-      "2026-12-25": [
+      "2026-12-26": [
         "16:00",
         "18:45",
         "21:20"
       ]
     },
     "shows": {
-      "2026-12-25": [
+      "2026-12-26": [
         {
           "time": "16:00",
           "tags": []
@@ -86,33 +86,82 @@
     "vo": false,
     "url": "https://roma.andromeda.18tickets.it/film/98759",
     "smart": {
-      "2026-12-25": 57
+      "2026-12-26": 57
     },
     "rankUscita": 3,
     "rankVoto": 1
   },
   {
+    "title": "Jumanji: Open World",
+    "poster": "https://image.tmdb.org/t/p/w185/bYf5PYiiN9qjuhHpj9aCU6YAv9F.jpg",
+    "rating": 6.2,
+    "ratings": {
+      "letterboxd": null,
+      "imdb": 6.2,
+      "metacritic": null,
+      "mubi": null
+    },
+    "releaseDate": "2026-12-25",
+    "showtimes": [
+      "16:30",
+      "19:00",
+      "21:30"
+    ],
+    "showtimesDate": "2026-12-26",
+    "days": {
+      "2026-12-26": [
+        "16:30",
+        "19:00",
+        "21:30"
+      ]
+    },
+    "shows": {
+      "2026-12-26": [
+        {
+          "time": "16:30",
+          "tags": []
+        },
+        {
+          "time": "19:00",
+          "tags": []
+        },
+        {
+          "time": "21:30",
+          "tags": []
+        }
+      ]
+    },
+    "room": "Sala 3",
+    "vo": false,
+    "url": "https://roma.andromeda.18tickets.it/film/100772",
+    "smart": {
+      "2026-12-26": 58
+    },
+    "rankUscita": 0,
+    "rankVoto": 2
+  },
+  {
     "title": "Succederà questa notte",
     "poster": "https://image.tmdb.org/t/p/w185/z4WYphWimZ6bjWnaHBRKXeggSp6.jpg",
-    "rating": 6,
+    "rating": 5.9,
     "ratings": {
       "letterboxd": 6.2,
       "imdb": 6.4,
       "metacritic": null,
-      "mubi": 5.4
+      "mubi": 5.2
     },
     "releaseDate": "2026-12-03",
     "showtimes": [
       "16:00"
     ],
-    "showtimesDate": "2026-12-25",
+    "showtimesDate": "2026-12-26",
     "days": {
-      "2026-12-25": [
+      "2026-12-26": [
         "16:00"
       ]
     },
     "shows": {
-      "2026-12-25": [
+      "2026-12-26": [
         {
           "time": "16:00",
           "tags": []
@@ -123,10 +172,10 @@
     "vo": false,
     "url": "https://roma.andromeda.18tickets.it/film/95624",
     "smart": {
-      "2026-12-25": 31
+      "2026-12-26": 30
     },
     "rankUscita": 6,
-    "rankVoto": 2
+    "rankVoto": 3
   },
   {
     "title": "Avengers: Doomsday",
@@ -146,9 +195,9 @@
       "21:15",
       "21:30"
     ],
-    "showtimesDate": "2026-12-25",
+    "showtimesDate": "2026-12-26",
     "days": {
-      "2026-12-25": [
+      "2026-12-26": [
         "16:15",
         "17:40",
         "18:30",
@@ -157,7 +206,7 @@
       ]
     },
     "shows": {
-      "2026-12-25": [
+      "2026-12-26": [
         {
           "time": "16:15",
           "tags": []
@@ -186,10 +235,10 @@
     "vo": false,
     "url": "https://roma.andromeda.18tickets.it/film/81401",
     "smart": {
-      "2026-12-25": 45
+      "2026-12-26": 45
     },
     "rankUscita": 5,
-    "rankVoto": 3
+    "rankVoto": 4
   },
   {
     "title": "Bentornati al Sud",
@@ -210,9 +259,9 @@
       "20:45",
       "21:20"
     ],
-    "showtimesDate": "2026-12-25",
+    "showtimesDate": "2026-12-26",
     "days": {
-      "2026-12-25": [
+      "2026-12-26": [
         "15:30",
         "16:30",
         "18:45",
@@ -225,7 +274,7 @@
       ]
     },
     "shows": {
-      "2026-12-25": [
+      "2026-12-26": [
         {
           "time": "15:30",
           "tags": []
@@ -262,57 +311,8 @@
     "vo": false,
     "url": "https://roma.andromeda.18tickets.it/film/102719",
     "smart": {
-      "2026-12-25": 79,
+      "2026-12-26": 79,
       "2026-12-28": 79
-    },
-    "rankUscita": 0,
-    "rankVoto": 4
-  },
-  {
-    "title": "Jumanji: Open World",
-    "poster": "https://image.tmdb.org/t/p/w185/bYf5PYiiN9qjuhHpj9aCU6YAv9F.jpg",
-    "rating": null,
-    "ratings": {
-      "letterboxd": null,
-      "imdb": null,
-      "metacritic": null,
-      "mubi": null
-    },
-    "releaseDate": "2026-12-25",
-    "showtimes": [
-      "16:30",
-      "19:00",
-      "21:30"
-    ],
-    "showtimesDate": "2026-12-25",
-    "days": {
-      "2026-12-25": [
-        "16:30",
-        "19:00",
-        "21:30"
-      ]
-    },
-    "shows": {
-      "2026-12-25": [
-        {
-          "time": "16:30",
-          "tags": []
-        },
-        {
-          "time": "19:00",
-          "tags": []
-        },
-        {
-          "time": "21:30",
-          "tags": []
-        }
-      ]
-    },
-    "room": "Sala 3",
-    "vo": false,
-    "url": "https://roma.andromeda.18tickets.it/film/100772",
-    "smart": {
-      "2026-12-25": 64
     },
     "rankUscita": 1,
     "rankVoto": 5
@@ -335,9 +335,9 @@
       "19:30",
       "21:30"
     ],
-    "showtimesDate": "2026-12-25",
+    "showtimesDate": "2026-12-26",
     "days": {
-      "2026-12-25": [
+      "2026-12-26": [
         "15:30",
         "16:30",
         "17:30",
@@ -346,7 +346,7 @@
       ]
     },
     "shows": {
-      "2026-12-25": [
+      "2026-12-26": [
         {
           "time": "15:30",
           "tags": []
@@ -373,7 +373,7 @@
     "vo": false,
     "url": "https://roma.andromeda.18tickets.it/film/101102",
     "smart": {
-      "2026-12-25": 74
+      "2026-12-26": 74
     },
     "rankUscita": 2,
     "rankVoto": 6
