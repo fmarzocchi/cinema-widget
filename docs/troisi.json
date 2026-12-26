@@ -203,6 +203,61 @@
     "rankVoto": 4
   },
   {
+    "title": "Werwulf",
+    "poster": "https://image.tmdb.org/t/p/w185/u7qY5rIgQ3tsrD2MLksgbiqs4Ym.jpg",
+    "rating": 7.4,
+    "ratings": {
+      "letterboxd": null,
+      "imdb": 7.7,
+      "metacritic": 6.6,
+      "mubi": 8
+    },
+    "releaseDate": "2027-01-01",
+    "showtimes": [
+      "11:00",
+      "19:00",
+      "21:30"
+    ],
+    "showtimesDate": "2027-01-01",
+    "days": {
+      "2027-01-01": [
+        "11:00",
+        "19:00",
+        "21:30"
+      ]
+    },
+    "shows": {
+      "2027-01-01": [
+        {
+          "time": "11:00",
+          "tags": [
+            "VO"
+          ]
+        },
+        {
+          "time": "19:00",
+          "tags": [
+            "VO"
+          ]
+        },
+        {
+          "time": "21:30",
+          "tags": [
+            "VO"
+          ]
+        }
+      ]
+    },
+    "room": null,
+    "vo": true,
+    "url": "https://www.liveticket.it/opera.aspx?Id=725086",
+    "smart": {
+      "2027-01-01": 87
+    },
+    "rankUscita": 0,
+    "rankVoto": 5
+  },
+  {
     "title": "Dune - Parte tre",
     "poster": "https://image.tmdb.org/t/p/w185/7TuK5ltI7fdjHz5XsbkbnzFcU7Z.jpg",
     "rating": 7.4,
@@ -376,7 +431,7 @@
       "2027-01-01": 59
     },
     "rankUscita": 1,
-    "rankVoto": 5
+    "rankVoto": 6
   },
   {
     "title": "Juno",
@@ -413,61 +468,6 @@
       "2026-12-27": 44
     },
     "rankUscita": 7,
-    "rankVoto": 6
-  },
-  {
-    "title": "Werwulf",
-    "poster": "https://image.tmdb.org/t/p/w185/u7qY5rIgQ3tsrD2MLksgbiqs4Ym.jpg",
-    "rating": 7.3,
-    "ratings": {
-      "letterboxd": null,
-      "imdb": null,
-      "metacritic": 6.6,
-      "mubi": 8
-    },
-    "releaseDate": "2027-01-01",
-    "showtimes": [
-      "11:00",
-      "19:00",
-      "21:30"
-    ],
-    "showtimesDate": "2027-01-01",
-    "days": {
-      "2027-01-01": [
-        "11:00",
-        "19:00",
-        "21:30"
-      ]
-    },
-    "shows": {
-      "2027-01-01": [
-        {
-          "time": "11:00",
-          "tags": [
-            "VO"
-          ]
-        },
-        {
-          "time": "19:00",
-          "tags": [
-            "VO"
-          ]
-        },
-        {
-          "time": "21:30",
-          "tags": [
-            "VO"
-          ]
-        }
-      ]
-    },
-    "room": null,
-    "vo": true,
-    "url": "https://www.liveticket.it/opera.aspx?Id=725086",
-    "smart": {
-      "2027-01-01": 85
-    },
-    "rankUscita": 0,
     "rankVoto": 7
   },
   {

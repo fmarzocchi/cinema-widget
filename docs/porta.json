@@ -47,6 +47,43 @@
     "rankVoto": 0
   },
   {
+    "title": "Werwulf",
+    "poster": "https://image.tmdb.org/t/p/w185/u7qY5rIgQ3tsrD2MLksgbiqs4Ym.jpg",
+    "rating": 7.4,
+    "ratings": {
+      "letterboxd": null,
+      "imdb": 7.7,
+      "metacritic": 6.6,
+      "mubi": 8
+    },
+    "releaseDate": "2027-01-01",
+    "showtimes": [
+      "22:40"
+    ],
+    "showtimesDate": "2027-01-01",
+    "days": {
+      "2027-01-01": [
+        "22:40"
+      ]
+    },
+    "shows": {
+      "2027-01-01": [
+        {
+          "time": "22:40",
+          "tags": []
+        }
+      ]
+    },
+    "room": "Sala 14",
+    "vo": false,
+    "url": "https://ucicinemas.it/film/werwulf/",
+    "smart": {
+      "2027-01-01": 64
+    },
+    "rankUscita": 1,
+    "rankVoto": 1
+  },
+  {
     "title": "Dune - Parte tre",
     "poster": "https://image.tmdb.org/t/p/w185/7TuK5ltI7fdjHz5XsbkbnzFcU7Z.jpg",
     "rating": 7.4,
@@ -59,7 +96,6 @@
     "releaseDate": "2026-12-16",
     "showtimes": [
       "00:30",
-      "10:10",
       "12:00",
       "13:50",
       "15:30",
@@ -72,7 +108,6 @@
     "days": {
       "2026-12-26": [
         "00:30",
-        "10:10",
         "12:00",
         "13:50",
         "15:30",
@@ -139,12 +174,6 @@
       "2026-12-26": [
         {
           "time": "00:30",
-          "tags": [
-            "IMAX"
-          ]
-        },
-        {
-          "time": "10:10",
           "tags": [
             "IMAX"
           ]
@@ -438,43 +467,6 @@
       "2027-01-01": 78
     },
     "rankUscita": 9,
-    "rankVoto": 1
-  },
-  {
-    "title": "Werwulf",
-    "poster": "https://image.tmdb.org/t/p/w185/u7qY5rIgQ3tsrD2MLksgbiqs4Ym.jpg",
-    "rating": 7.3,
-    "ratings": {
-      "letterboxd": null,
-      "imdb": null,
-      "metacritic": 6.6,
-      "mubi": 8
-    },
-    "releaseDate": "2027-01-01",
-    "showtimes": [
-      "22:40"
-    ],
-    "showtimesDate": "2027-01-01",
-    "days": {
-      "2027-01-01": [
-        "22:40"
-      ]
-    },
-    "shows": {
-      "2027-01-01": [
-        {
-          "time": "22:40",
-          "tags": []
-        }
-      ]
-    },
-    "room": "Sala 14",
-    "vo": false,
-    "url": "https://ucicinemas.it/film/werwulf/",
-    "smart": {
-      "2027-01-01": 62
-    },
-    "rankUscita": 1,
     "rankVoto": 2
   },
   {
@@ -599,12 +591,119 @@
     "rankVoto": 4
   },
   {
-    "title": "Nella gioia e nel dolore",
-    "poster": "https://image.tmdb.org/t/p/w185/3JMWodmlFZj0SFzQ1z03pHFlh3A.jpg",
+    "title": "Il re dei re",
+    "poster": "https://image.tmdb.org/t/p/w185/oZl1W0kRjoSdfBOM71sQwKESgiQ.jpg",
     "rating": 6.7,
     "ratings": {
+      "letterboxd": 6.8,
+      "imdb": 7,
+      "metacritic": null,
+      "mubi": 6.2
+    },
+    "releaseDate": "1961-10-11",
+    "showtimes": [
+      "13:20"
+    ],
+    "showtimesDate": "2026-12-26",
+    "days": {
+      "2026-12-26": [
+        "13:20"
+      ],
+      "2026-12-27": [
+        "10:20",
+        "13:20"
+      ],
+      "2026-12-28": [
+        "10:20",
+        "13:20"
+      ],
+      "2026-12-29": [
+        "10:20",
+        "13:20",
+        "16:50"
+      ],
+      "2026-12-30": [
+        "10:20",
+        "13:20",
+        "16:50"
+      ]
+    },
+    "shows": {
+      "2026-12-26": [
+        {
+          "time": "13:20",
+          "tags": []
+        }
+      ],
+      "2026-12-27": [
+        {
+          "time": "10:20",
+          "tags": []
+        },
+        {
+          "time": "13:20",
+          "tags": []
+        }
+      ],
+      "2026-12-28": [
+        {
+          "time": "10:20",
+          "tags": []
+        },
+        {
+          "time": "13:20",
+          "tags": []
+        }
+      ],
+      "2026-12-29": [
+        {
+          "time": "10:20",
+          "tags": []
+        },
+        {
+          "time": "13:20",
+          "tags": []
+        },
+        {
+          "time": "16:50",
+          "tags": []
+        }
+      ],
+      "2026-12-30": [
+        {
+          "time": "10:20",
+          "tags": []
+        },
+        {
+          "time": "13:20",
+          "tags": []
+        },
+        {
+          "time": "16:50",
+          "tags": []
+        }
+      ]
+    },
+    "room": "Sala 9",
+    "vo": false,
+    "url": "https://ucicinemas.it/film/il-re-dei-re/",
+    "smart": {
+      "2026-12-26": 23,
+      "2026-12-27": 24,
+      "2026-12-28": 24,
+      "2026-12-29": 26,
+      "2026-12-30": 26
+    },
+    "rankUscita": 13,
+    "rankVoto": 5
+  },
+  {
+    "title": "Nella gioia e nel dolore",
+    "poster": "https://image.tmdb.org/t/p/w185/3JMWodmlFZj0SFzQ1z03pHFlh3A.jpg",
+    "rating": 6.4,
+    "ratings": {
       "letterboxd": null,
-      "imdb": 6.7,
+      "imdb": 6.4,
       "metacritic": null,
       "mubi": null
     },
@@ -770,126 +869,13 @@
     "vo": false,
     "url": "https://ucicinemas.it/film/nella-gioia-e-nel-dolore/",
     "smart": {
-      "2026-12-26": 50,
-      "2026-12-27": 50,
-      "2026-12-28": 50,
-      "2026-12-29": 51,
-      "2026-12-30": 51
+      "2026-12-26": 48,
+      "2026-12-27": 47,
+      "2026-12-28": 46,
+      "2026-12-29": 47,
+      "2026-12-30": 47
     },
     "rankUscita": 8,
-    "rankVoto": 5
-  },
-  {
-    "title": "Il re dei re",
-    "poster": "https://image.tmdb.org/t/p/w185/oZl1W0kRjoSdfBOM71sQwKESgiQ.jpg",
-    "rating": 6.7,
-    "ratings": {
-      "letterboxd": 6.8,
-      "imdb": 7,
-      "metacritic": null,
-      "mubi": 6.2
-    },
-    "releaseDate": "1961-10-11",
-    "showtimes": [
-      "10:20",
-      "13:20"
-    ],
-    "showtimesDate": "2026-12-26",
-    "days": {
-      "2026-12-26": [
-        "10:20",
-        "13:20"
-      ],
-      "2026-12-27": [
-        "10:20",
-        "13:20"
-      ],
-      "2026-12-28": [
-        "10:20",
-        "13:20"
-      ],
-      "2026-12-29": [
-        "10:20",
-        "13:20",
-        "16:50"
-      ],
-      "2026-12-30": [
-        "10:20",
-        "13:20",
-        "16:50"
-      ]
-    },
-    "shows": {
-      "2026-12-26": [
-        {
-          "time": "10:20",
-          "tags": []
-        },
-        {
-          "time": "13:20",
-          "tags": []
-        }
-      ],
-      "2026-12-27": [
-        {
-          "time": "10:20",
-          "tags": []
-        },
-        {
-          "time": "13:20",
-          "tags": []
-        }
-      ],
-      "2026-12-28": [
-        {
-          "time": "10:20",
-          "tags": []
-        },
-        {
-          "time": "13:20",
-          "tags": []
-        }
-      ],
-      "2026-12-29": [
-        {
-          "time": "10:20",
-          "tags": []
-        },
-        {
-          "time": "13:20",
-          "tags": []
-        },
-        {
-          "time": "16:50",
-          "tags": []
-        }
-      ],
-      "2026-12-30": [
-        {
-          "time": "10:20",
-          "tags": []
-        },
-        {
-          "time": "13:20",
-          "tags": []
-        },
-        {
-          "time": "16:50",
-          "tags": []
-        }
-      ]
-    },
-    "room": "Sala 2",
-    "vo": false,
-    "url": "https://ucicinemas.it/film/il-re-dei-re/",
-    "smart": {
-      "2026-12-26": 24,
-      "2026-12-27": 24,
-      "2026-12-28": 24,
-      "2026-12-29": 26,
-      "2026-12-30": 26
-    },
-    "rankUscita": 13,
     "rankVoto": 6
   },
   {
@@ -904,13 +890,11 @@
     },
     "releaseDate": "2026-11-26",
     "showtimes": [
-      "10:40",
       "13:10"
     ],
     "showtimesDate": "2026-12-26",
     "days": {
       "2026-12-26": [
-        "10:40",
         "13:10"
       ],
       "2026-12-27": [
@@ -933,10 +917,6 @@
     },
     "shows": {
       "2026-12-26": [
-        {
-          "time": "10:40",
-          "tags": []
-        },
         {
           "time": "13:10",
           "tags": []
@@ -987,11 +967,11 @@
         }
       ]
     },
-    "room": "Sala 12",
+    "room": "Sala 1",
     "vo": false,
     "url": "https://ucicinemas.it/film/hexe-il-regno-delle-streghe/",
     "smart": {
-      "2026-12-26": 26,
+      "2026-12-26": 25,
       "2026-12-27": 26,
       "2026-12-28": 26,
       "2026-12-29": 28,
@@ -1006,15 +986,13 @@
     "rating": 5.3,
     "ratings": {
       "letterboxd": null,
-      "imdb": 6.2,
+      "imdb": 6.3,
       "metacritic": 4.3,
       "mubi": null
     },
     "releaseDate": "2026-12-25",
     "showtimes": [
       "00:45",
-      "09:50",
-      "10:50",
       "13:00",
       "14:00",
       "15:00",
@@ -1031,8 +1009,6 @@
     "days": {
       "2026-12-26": [
         "00:45",
-        "09:50",
-        "10:50",
         "13:00",
         "14:00",
         "15:00",
@@ -1106,14 +1082,6 @@
       "2026-12-26": [
         {
           "time": "00:45",
-          "tags": []
-        },
-        {
-          "time": "09:50",
-          "tags": []
-        },
-        {
-          "time": "10:50",
           "tags": []
         },
         {
@@ -1376,7 +1344,7 @@
     "vo": false,
     "url": "https://ucicinemas.it/film/jumanji-open-world/",
     "smart": {
-      "2026-12-26": 55,
+      "2026-12-26": 54,
       "2026-12-27": 50,
       "2026-12-28": 46,
       "2026-12-29": 53,
@@ -1392,14 +1360,12 @@
     "rating": 4.9,
     "ratings": {
       "letterboxd": null,
-      "imdb": 6.7,
+      "imdb": 6.6,
       "metacritic": 3.8,
       "mubi": 4.3
     },
     "releaseDate": "2026-12-16",
     "showtimes": [
-      "09:00",
-      "10:00",
       "11:20",
       "12:30",
       "13:30",
@@ -1419,8 +1385,6 @@
     "showtimesDate": "2026-12-26",
     "days": {
       "2026-12-26": [
-        "09:00",
-        "10:00",
         "11:20",
         "12:30",
         "13:30",
@@ -1515,16 +1479,6 @@
     },
     "shows": {
       "2026-12-26": [
-        {
-          "time": "09:00",
-          "tags": [
-            "XL"
-          ]
-        },
-        {
-          "time": "10:00",
-          "tags": []
-        },
         {
           "time": "11:20",
           "tags": [
@@ -2089,7 +2043,6 @@
     "showtimes": [
       "00:10",
       "00:50",
-      "10:30",
       "14:40",
       "16:30",
       "17:50",
@@ -2104,7 +2057,6 @@
       "2026-12-26": [
         "00:10",
         "00:50",
-        "10:30",
         "14:40",
         "16:30",
         "17:50",
@@ -2172,10 +2124,6 @@
         },
         {
           "time": "00:50",
-          "tags": []
-        },
-        {
-          "time": "10:30",
           "tags": []
         },
         {
@@ -2378,7 +2326,7 @@
         }
       ]
     },
-    "room": "Sala 9",
+    "room": "Sala 12",
     "vo": false,
     "url": "https://ucicinemas.it/film/bentornati-al-sud/",
     "smart": {
@@ -2404,7 +2352,6 @@
     },
     "releaseDate": "2026-12-25",
     "showtimes": [
-      "11:00",
       "13:40",
       "16:40",
       "19:20",
@@ -2413,7 +2360,6 @@
     "showtimesDate": "2026-12-26",
     "days": {
       "2026-12-26": [
-        "11:00",
         "13:40",
         "16:40",
         "19:20",
@@ -2453,10 +2399,6 @@
     },
     "shows": {
       "2026-12-26": [
-        {
-          "time": "11:00",
-          "tags": []
-        },
         {
           "time": "13:40",
           "tags": []
@@ -2676,7 +2618,7 @@
     "vo": false,
     "url": "https://ucicinemas.it/film/scrooge-gli-spiriti-del-natale/",
     "smart": {
-      "2026-12-26": 37,
+      "2026-12-26": 38,
       "2026-12-27": 37,
       "2026-12-28": 37,
       "2026-12-29": 41,

@@ -1,11 +1,11 @@
 {
-  "updatedAt": "2026-12-26T02:02:27.293Z",
+  "updatedAt": "2026-12-26T10:49:05.867Z",
   "today": "2026-12-26",
   "ratingScale": 10,
   "ratingSources": {
     "film": 28,
     "letterboxd": 6,
-    "imdb": 21,
+    "imdb": 22,
     "metacritic": 15,
     "mubi": 18,
     "media": 22
