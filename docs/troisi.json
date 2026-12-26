@@ -35,7 +35,7 @@
     "smart": {
       "2026-12-31": 57
     },
-    "rankUscita": 8,
+    "rankUscita": 9,
     "rankVoto": 0
   },
   {
@@ -74,7 +74,7 @@
     "smart": {
       "2026-12-26": 52
     },
-    "rankUscita": 10,
+    "rankUscita": 11,
     "rankVoto": 1
   },
   {
@@ -111,7 +111,7 @@
     "smart": {
       "2026-12-27": 55
     },
-    "rankUscita": 5,
+    "rankUscita": 6,
     "rankVoto": 2
   },
   {
@@ -160,7 +160,7 @@
       "2026-12-27": 54,
       "2026-12-29": 54
     },
-    "rankUscita": 1,
+    "rankUscita": 2,
     "rankVoto": 3
   },
   {
@@ -199,7 +199,7 @@
     "smart": {
       "2026-12-31": 45
     },
-    "rankUscita": 7,
+    "rankUscita": 8,
     "rankVoto": 4
   },
   {
@@ -214,17 +214,12 @@
     },
     "releaseDate": "2026-12-16",
     "showtimes": [
-      "17:00",
-      "19:45",
-      "22:30"
+      "13:30",
+      "18:30",
+      "21:30"
     ],
-    "showtimesDate": "2026-12-25",
+    "showtimesDate": "2026-12-26",
     "days": {
-      "2026-12-25": [
-        "17:00",
-        "19:45",
-        "22:30"
-      ],
       "2026-12-26": [
         "13:30",
         "18:30",
@@ -251,29 +246,12 @@
       "2026-12-31": [
         "11:00",
         "18:30"
+      ],
+      "2027-01-01": [
+        "16:00"
       ]
     },
     "shows": {
-      "2026-12-25": [
-        {
-          "time": "17:00",
-          "tags": [
-            "VO"
-          ]
-        },
-        {
-          "time": "19:45",
-          "tags": [
-            "VO"
-          ]
-        },
-        {
-          "time": "22:30",
-          "tags": [
-            "VO"
-          ]
-        }
-      ],
       "2026-12-26": [
         {
           "time": "13:30",
@@ -375,21 +353,29 @@
             "VO"
           ]
         }
+      ],
+      "2027-01-01": [
+        {
+          "time": "16:00",
+          "tags": [
+            "VO"
+          ]
+        }
       ]
     },
     "room": null,
     "vo": true,
     "url": "https://www.liveticket.it/opera.aspx?Id=713252",
     "smart": {
-      "2026-12-25": 79,
-      "2026-12-26": 79,
-      "2026-12-27": 79,
-      "2026-12-28": 79,
-      "2026-12-29": 79,
-      "2026-12-30": 79,
-      "2026-12-31": 79
+      "2026-12-26": 78,
+      "2026-12-27": 78,
+      "2026-12-28": 78,
+      "2026-12-29": 78,
+      "2026-12-30": 78,
+      "2026-12-31": 78,
+      "2027-01-01": 59
     },
-    "rankUscita": 0,
+    "rankUscita": 1,
     "rankVoto": 5
   },
   {
@@ -426,8 +412,63 @@
     "smart": {
       "2026-12-27": 44
     },
-    "rankUscita": 6,
+    "rankUscita": 7,
     "rankVoto": 6
+  },
+  {
+    "title": "Werwulf",
+    "poster": "https://image.tmdb.org/t/p/w185/u7qY5rIgQ3tsrD2MLksgbiqs4Ym.jpg",
+    "rating": 7.3,
+    "ratings": {
+      "letterboxd": null,
+      "imdb": null,
+      "metacritic": 6.6,
+      "mubi": 8
+    },
+    "releaseDate": "2027-01-01",
+    "showtimes": [
+      "11:00",
+      "19:00",
+      "21:30"
+    ],
+    "showtimesDate": "2027-01-01",
+    "days": {
+      "2027-01-01": [
+        "11:00",
+        "19:00",
+        "21:30"
+      ]
+    },
+    "shows": {
+      "2027-01-01": [
+        {
+          "time": "11:00",
+          "tags": [
+            "VO"
+          ]
+        },
+        {
+          "time": "19:00",
+          "tags": [
+            "VO"
+          ]
+        },
+        {
+          "time": "21:30",
+          "tags": [
+            "VO"
+          ]
+        }
+      ]
+    },
+    "room": null,
+    "vo": true,
+    "url": "https://www.liveticket.it/opera.aspx?Id=725086",
+    "smart": {
+      "2027-01-01": 85
+    },
+    "rankUscita": 0,
+    "rankVoto": 7
   },
   {
     "title": "Minnie e Moskowitz",
@@ -501,8 +542,8 @@
       "2026-12-29": 43,
       "2026-12-31": 43
     },
-    "rankUscita": 3,
-    "rankVoto": 7
+    "rankUscita": 4,
+    "rankVoto": 8
   },
   {
     "title": "Se domani non torno",
@@ -588,8 +629,8 @@
       "2026-12-30": 41,
       "2026-12-31": 45
     },
-    "rankUscita": 2,
-    "rankVoto": 8
+    "rankUscita": 3,
+    "rankVoto": 9
   },
   {
     "title": "La tragedia di un uomo ridicolo",
@@ -627,8 +668,8 @@
     "smart": {
       "2026-12-29": 34
     },
-    "rankUscita": 9,
-    "rankVoto": 9
+    "rankUscita": 10,
+    "rankVoto": 10
   },
   {
     "title": "The Dreamers",
@@ -666,8 +707,8 @@
     "smart": {
       "2026-12-29": 36
     },
-    "rankUscita": 4,
-    "rankVoto": 10
+    "rankUscita": 5,
+    "rankVoto": 11
   },
   {
     "title": "L'impero dei sensi",
@@ -698,6 +739,9 @@
       ],
       "2026-12-31": [
         "16:30"
+      ],
+      "2027-01-01": [
+        "14:00"
       ]
     },
     "shows": {
@@ -744,6 +788,14 @@
             "VO"
           ]
         }
+      ],
+      "2027-01-01": [
+        {
+          "time": "14:00",
+          "tags": [
+            "VO"
+          ]
+        }
       ]
     },
     "room": null,
@@ -753,9 +805,10 @@
       "2026-12-27": 50,
       "2026-12-28": 55,
       "2026-12-30": 55,
-      "2026-12-31": 50
+      "2026-12-31": 50,
+      "2027-01-01": 45
     },
-    "rankUscita": 11,
-    "rankVoto": 11
+    "rankUscita": 12,
+    "rankVoto": 12
   }
 ]

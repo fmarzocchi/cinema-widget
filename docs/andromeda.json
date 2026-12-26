@@ -37,7 +37,7 @@
     "vo": false,
     "url": "https://roma.andromeda.18tickets.it/film/76088",
     "smart": {
-      "2026-12-26": 60
+      "2026-12-26": 59
     },
     "rankUscita": 4,
     "rankVoto": 0
@@ -86,19 +86,56 @@
     "vo": false,
     "url": "https://roma.andromeda.18tickets.it/film/98759",
     "smart": {
-      "2026-12-26": 57
+      "2026-12-26": 56
     },
     "rankUscita": 3,
     "rankVoto": 1
   },
   {
+    "title": "Succederà questa notte",
+    "poster": "https://image.tmdb.org/t/p/w185/z4WYphWimZ6bjWnaHBRKXeggSp6.jpg",
+    "rating": 5.9,
+    "ratings": {
+      "letterboxd": 6.2,
+      "imdb": 6.4,
+      "metacritic": null,
+      "mubi": 5.2
+    },
+    "releaseDate": "2026-12-03",
+    "showtimes": [
+      "16:00"
+    ],
+    "showtimesDate": "2026-12-26",
+    "days": {
+      "2026-12-26": [
+        "16:00"
+      ]
+    },
+    "shows": {
+      "2026-12-26": [
+        {
+          "time": "16:00",
+          "tags": []
+        }
+      ]
+    },
+    "room": null,
+    "vo": false,
+    "url": "https://roma.andromeda.18tickets.it/film/95624",
+    "smart": {
+      "2026-12-26": 29
+    },
+    "rankUscita": 6,
+    "rankVoto": 2
+  },
+  {
     "title": "Jumanji: Open World",
     "poster": "https://image.tmdb.org/t/p/w185/bYf5PYiiN9qjuhHpj9aCU6YAv9F.jpg",
-    "rating": 6.2,
+    "rating": 5.3,
     "ratings": {
       "letterboxd": null,
       "imdb": 6.2,
-      "metacritic": null,
+      "metacritic": 4.3,
       "mubi": null
     },
     "releaseDate": "2026-12-25",
@@ -135,46 +172,9 @@
     "vo": false,
     "url": "https://roma.andromeda.18tickets.it/film/100772",
     "smart": {
-      "2026-12-26": 58
+      "2026-12-26": 46
     },
     "rankUscita": 0,
-    "rankVoto": 2
-  },
-  {
-    "title": "Succederà questa notte",
-    "poster": "https://image.tmdb.org/t/p/w185/z4WYphWimZ6bjWnaHBRKXeggSp6.jpg",
-    "rating": 5.9,
-    "ratings": {
-      "letterboxd": 6.2,
-      "imdb": 6.4,
-      "metacritic": null,
-      "mubi": 5.2
-    },
-    "releaseDate": "2026-12-03",
-    "showtimes": [
-      "16:00"
-    ],
-    "showtimesDate": "2026-12-26",
-    "days": {
-      "2026-12-26": [
-        "16:00"
-      ]
-    },
-    "shows": {
-      "2026-12-26": [
-        {
-          "time": "16:00",
-          "tags": []
-        }
-      ]
-    },
-    "room": null,
-    "vo": false,
-    "url": "https://roma.andromeda.18tickets.it/film/95624",
-    "smart": {
-      "2026-12-26": 30
-    },
-    "rankUscita": 6,
     "rankVoto": 3
   },
   {
@@ -235,7 +235,7 @@
     "vo": false,
     "url": "https://roma.andromeda.18tickets.it/film/81401",
     "smart": {
-      "2026-12-26": 45
+      "2026-12-26": 44
     },
     "rankUscita": 5,
     "rankVoto": 4
@@ -311,8 +311,8 @@
     "vo": false,
     "url": "https://roma.andromeda.18tickets.it/film/102719",
     "smart": {
-      "2026-12-26": 79,
-      "2026-12-28": 79
+      "2026-12-26": 78,
+      "2026-12-28": 78
     },
     "rankUscita": 1,
     "rankVoto": 5
@@ -373,7 +373,7 @@
     "vo": false,
     "url": "https://roma.andromeda.18tickets.it/film/101102",
     "smart": {
-      "2026-12-26": 74
+      "2026-12-26": 73
     },
     "rankUscita": 2,
     "rankVoto": 6
