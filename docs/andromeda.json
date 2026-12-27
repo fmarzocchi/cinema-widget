@@ -43,12 +43,67 @@
     "rankVoto": 0
   },
   {
-    "title": "Nella gioia e nel dolore",
-    "poster": "https://image.tmdb.org/t/p/w185/3JMWodmlFZj0SFzQ1z03pHFlh3A.jpg",
-    "rating": 6.4,
+    "title": "Salute!",
+    "poster": "https://image.tmdb.org/t/p/w185/8pyA3EYw0peYDI64l53SvRkUb4G.jpg",
+    "rating": 7.3,
     "ratings": {
       "letterboxd": null,
-      "imdb": 6.4,
+      "imdb": 7.3,
+      "metacritic": null,
+      "mubi": null
+    },
+    "releaseDate": "2026-12-25",
+    "showtimes": [
+      "15:30",
+      "17:30",
+      "19:30",
+      "21:30"
+    ],
+    "showtimesDate": "2026-12-27",
+    "days": {
+      "2026-12-27": [
+        "15:30",
+        "17:30",
+        "19:30",
+        "21:30"
+      ]
+    },
+    "shows": {
+      "2026-12-27": [
+        {
+          "time": "15:30",
+          "tags": []
+        },
+        {
+          "time": "17:30",
+          "tags": []
+        },
+        {
+          "time": "19:30",
+          "tags": []
+        },
+        {
+          "time": "21:30",
+          "tags": []
+        }
+      ]
+    },
+    "room": "Sala 4",
+    "vo": false,
+    "url": "https://roma.andromeda.18tickets.it/film/101102",
+    "smart": {
+      "2026-12-27": 74
+    },
+    "rankUscita": 0,
+    "rankVoto": 1
+  },
+  {
+    "title": "Nella gioia e nel dolore",
+    "poster": "https://image.tmdb.org/t/p/w185/3JMWodmlFZj0SFzQ1z03pHFlh3A.jpg",
+    "rating": 6.6,
+    "ratings": {
+      "letterboxd": null,
+      "imdb": 6.6,
       "metacritic": null,
       "mubi": null
     },
@@ -86,10 +141,10 @@
     "vo": false,
     "url": "https://roma.andromeda.18tickets.it/film/98759",
     "smart": {
-      "2026-12-27": 52
+      "2026-12-27": 54
     },
     "rankUscita": 3,
-    "rankVoto": 1
+    "rankVoto": 2
   },
   {
     "title": "Succederà questa notte",
@@ -126,127 +181,15 @@
       "2026-12-27": 29
     },
     "rankUscita": 6,
-    "rankVoto": 2
-  },
-  {
-    "title": "Jumanji: Open World",
-    "poster": "https://image.tmdb.org/t/p/w185/bYf5PYiiN9qjuhHpj9aCU6YAv9F.jpg",
-    "rating": 5.3,
-    "ratings": {
-      "letterboxd": null,
-      "imdb": 6.3,
-      "metacritic": 4.3,
-      "mubi": null
-    },
-    "releaseDate": "2026-12-25",
-    "showtimes": [
-      "15:30",
-      "19:00",
-      "21:30"
-    ],
-    "showtimesDate": "2026-12-27",
-    "days": {
-      "2026-12-27": [
-        "15:30",
-        "19:00",
-        "21:30"
-      ]
-    },
-    "shows": {
-      "2026-12-27": [
-        {
-          "time": "15:30",
-          "tags": []
-        },
-        {
-          "time": "19:00",
-          "tags": []
-        },
-        {
-          "time": "21:30",
-          "tags": []
-        }
-      ]
-    },
-    "room": "Sala 3",
-    "vo": false,
-    "url": "https://roma.andromeda.18tickets.it/film/100772",
-    "smart": {
-      "2026-12-27": 45
-    },
-    "rankUscita": 0,
     "rankVoto": 3
-  },
-  {
-    "title": "Avengers: Doomsday",
-    "poster": "https://image.tmdb.org/t/p/w185/9JbcQUGcuBUEccaPuPyd2TZN7mn.jpg",
-    "rating": 4.9,
-    "ratings": {
-      "letterboxd": null,
-      "imdb": 6.6,
-      "metacritic": 3.8,
-      "mubi": 4.3
-    },
-    "releaseDate": "2026-12-16",
-    "showtimes": [
-      "16:15",
-      "17:40",
-      "18:30",
-      "21:15",
-      "21:30"
-    ],
-    "showtimesDate": "2026-12-27",
-    "days": {
-      "2026-12-27": [
-        "16:15",
-        "17:40",
-        "18:30",
-        "21:15",
-        "21:30"
-      ]
-    },
-    "shows": {
-      "2026-12-27": [
-        {
-          "time": "16:15",
-          "tags": []
-        },
-        {
-          "time": "17:40",
-          "tags": []
-        },
-        {
-          "time": "18:30",
-          "tags": []
-        },
-        {
-          "time": "21:15",
-          "tags": [
-            "VO"
-          ]
-        },
-        {
-          "time": "21:30",
-          "tags": []
-        }
-      ]
-    },
-    "room": "Sala 2",
-    "vo": false,
-    "url": "https://roma.andromeda.18tickets.it/film/81401",
-    "smart": {
-      "2026-12-27": 44
-    },
-    "rankUscita": 5,
-    "rankVoto": 4
   },
   {
     "title": "Bentornati al Sud",
     "poster": "https://image.tmdb.org/t/p/w185/9SLszcveyXSQZoaoX0XLhd0306R.jpg",
-    "rating": null,
+    "rating": 5.8,
     "ratings": {
       "letterboxd": null,
-      "imdb": null,
+      "imdb": 5.8,
       "metacritic": null,
       "mubi": null
     },
@@ -311,35 +254,33 @@
     "vo": false,
     "url": "https://roma.andromeda.18tickets.it/film/102719",
     "smart": {
-      "2026-12-27": 77,
-      "2026-12-28": 77
+      "2026-12-27": 65,
+      "2026-12-28": 65
     },
     "rankUscita": 1,
-    "rankVoto": 5
+    "rankVoto": 4
   },
   {
-    "title": "Salute!",
-    "poster": "https://image.tmdb.org/t/p/w185/8pyA3EYw0peYDI64l53SvRkUb4G.jpg",
-    "rating": null,
+    "title": "Jumanji: Open World",
+    "poster": "https://image.tmdb.org/t/p/w185/bYf5PYiiN9qjuhHpj9aCU6YAv9F.jpg",
+    "rating": 5.3,
     "ratings": {
       "letterboxd": null,
-      "imdb": null,
-      "metacritic": null,
+      "imdb": 6.2,
+      "metacritic": 4.3,
       "mubi": null
     },
     "releaseDate": "2026-12-25",
     "showtimes": [
       "15:30",
-      "17:30",
-      "19:30",
+      "19:00",
       "21:30"
     ],
     "showtimesDate": "2026-12-27",
     "days": {
       "2026-12-27": [
         "15:30",
-        "17:30",
-        "19:30",
+        "19:00",
         "21:30"
       ]
     },
@@ -350,11 +291,7 @@
           "tags": []
         },
         {
-          "time": "17:30",
-          "tags": []
-        },
-        {
-          "time": "19:30",
+          "time": "19:00",
           "tags": []
         },
         {
@@ -363,13 +300,76 @@
         }
       ]
     },
-    "room": "Sala 4",
+    "room": "Sala 3",
     "vo": false,
-    "url": "https://roma.andromeda.18tickets.it/film/101102",
+    "url": "https://roma.andromeda.18tickets.it/film/100772",
     "smart": {
-      "2026-12-27": 67
+      "2026-12-27": 45
     },
     "rankUscita": 2,
+    "rankVoto": 5
+  },
+  {
+    "title": "Avengers: Doomsday",
+    "poster": "https://image.tmdb.org/t/p/w185/9JbcQUGcuBUEccaPuPyd2TZN7mn.jpg",
+    "rating": 4.9,
+    "ratings": {
+      "letterboxd": null,
+      "imdb": 6.6,
+      "metacritic": 3.8,
+      "mubi": 4.3
+    },
+    "releaseDate": "2026-12-16",
+    "showtimes": [
+      "16:15",
+      "17:40",
+      "18:30",
+      "21:15",
+      "21:30"
+    ],
+    "showtimesDate": "2026-12-27",
+    "days": {
+      "2026-12-27": [
+        "16:15",
+        "17:40",
+        "18:30",
+        "21:15",
+        "21:30"
+      ]
+    },
+    "shows": {
+      "2026-12-27": [
+        {
+          "time": "16:15",
+          "tags": []
+        },
+        {
+          "time": "17:40",
+          "tags": []
+        },
+        {
+          "time": "18:30",
+          "tags": []
+        },
+        {
+          "time": "21:15",
+          "tags": [
+            "VO"
+          ]
+        },
+        {
+          "time": "21:30",
+          "tags": []
+        }
+      ]
+    },
+    "room": "Sala 2",
+    "vo": false,
+    "url": "https://roma.andromeda.18tickets.it/film/81401",
+    "smart": {
+      "2026-12-27": 44
+    },
+    "rankUscita": 5,
     "rankVoto": 6
   }
 ]

@@ -1,14 +1,14 @@
 {
-  "updatedAt": "2026-12-27T01:11:21.540Z",
+  "updatedAt": "2026-12-27T10:57:23.508Z",
   "today": "2026-12-27",
   "ratingScale": 10,
   "ratingSources": {
     "film": 28,
     "letterboxd": 6,
-    "imdb": 22,
+    "imdb": 24,
     "metacritic": 14,
     "mubi": 18,
-    "media": 22
+    "media": 24
   },
   "widgetUrl": "https://fmarzocchi.github.io/cinema-widget/cinema.json",
   "feeds": [
