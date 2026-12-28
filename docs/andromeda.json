@@ -39,10 +39,10 @@
   {
     "title": "Salute!",
     "poster": "https://image.tmdb.org/t/p/w185/8pyA3EYw0peYDI64l53SvRkUb4G.jpg",
-    "rating": 7.3,
+    "rating": 7.2,
     "ratings": {
       "letterboxd": null,
-      "imdb": 7.3,
+      "imdb": 7.2,
       "metacritic": null,
       "mubi": null
     },
@@ -80,7 +80,7 @@
     "vo": false,
     "url": "https://roma.andromeda.18tickets.it/film/101102",
     "smart": {
-      "2026-12-28": 71
+      "2026-12-28": 70
     },
     "rankUscita": 0,
     "rankVoto": 1
@@ -173,11 +173,11 @@
   },
   {
     "title": "Bentornati al Sud",
-    "poster": "https://image.tmdb.org/t/p/w185/9SLszcveyXSQZoaoX0XLhd0306R.jpg",
-    "rating": 5.8,
+    "poster": "https://image.tmdb.org/t/p/w185/ke6Hc1yMzZ45P8mZ73DmatJGJpY.jpg",
+    "rating": 5.4,
     "ratings": {
       "letterboxd": null,
-      "imdb": 5.8,
+      "imdb": 5.4,
       "metacritic": null,
       "mubi": null
     },
@@ -227,7 +227,7 @@
     "vo": false,
     "url": "https://roma.andromeda.18tickets.it/film/102719",
     "smart": {
-      "2026-12-28": 64
+      "2026-12-28": 59
     },
     "rankUscita": 1,
     "rankVoto": 4

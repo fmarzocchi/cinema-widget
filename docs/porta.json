@@ -2,10 +2,10 @@
   {
     "title": "The Debut - La grande occasione",
     "poster": "https://image.tmdb.org/t/p/w185/cLCM5GuwOigbMdLrapDriCht2Ye.jpg",
-    "rating": 7.8,
+    "rating": 7.7,
     "ratings": {
       "letterboxd": null,
-      "imdb": 7.8,
+      "imdb": 7.7,
       "metacritic": 8,
       "mubi": 7.5
     },
@@ -40,8 +40,8 @@
     "vo": false,
     "url": "https://ucicinemas.it/film/the-debut/",
     "smart": {
-      "2026-12-29": 65,
-      "2026-12-30": 65
+      "2026-12-29": 64,
+      "2026-12-30": 64
     },
     "rankUscita": 0,
     "rankVoto": 0
@@ -52,7 +52,7 @@
     "rating": 7.4,
     "ratings": {
       "letterboxd": null,
-      "imdb": 7.7,
+      "imdb": 7.6,
       "metacritic": 6.6,
       "mubi": 8
     },
@@ -116,8 +116,6 @@
     "releaseDate": "2026-12-16",
     "showtimes": [
       "00:30",
-      "10:10",
-      "12:00",
       "13:50",
       "15:30",
       "17:30",
@@ -128,8 +126,6 @@
     "days": {
       "2026-12-28": [
         "00:30",
-        "10:10",
-        "12:00",
         "13:50",
         "15:30",
         "17:30",
@@ -188,18 +184,6 @@
           "time": "00:30",
           "tags": [
             "IMAX"
-          ]
-        },
-        {
-          "time": "10:10",
-          "tags": [
-            "IMAX"
-          ]
-        },
-        {
-          "time": "12:00",
-          "tags": [
-            "VO"
           ]
         },
         {
@@ -538,17 +522,16 @@
   {
     "title": "Salute!",
     "poster": "https://image.tmdb.org/t/p/w185/8pyA3EYw0peYDI64l53SvRkUb4G.jpg",
-    "rating": 7.3,
+    "rating": 7.2,
     "ratings": {
       "letterboxd": null,
-      "imdb": 7.3,
+      "imdb": 7.2,
       "metacritic": null,
       "mubi": null
     },
     "releaseDate": "2026-12-25",
     "showtimes": [
       "00:20",
-      "11:00",
       "13:40",
       "16:40",
       "19:20",
@@ -558,7 +541,6 @@
     "days": {
       "2026-12-28": [
         "00:20",
-        "11:00",
         "13:40",
         "16:40",
         "19:20",
@@ -584,10 +566,6 @@
       "2026-12-28": [
         {
           "time": "00:20",
-          "tags": []
-        },
-        {
-          "time": "11:00",
           "tags": []
         },
         {
@@ -661,50 +639,11 @@
     "url": "https://ucicinemas.it/film/salute/",
     "smart": {
       "2026-12-28": 64,
-      "2026-12-29": 65,
-      "2026-12-30": 64
+      "2026-12-29": 64,
+      "2026-12-30": 63
     },
     "rankUscita": 5,
     "rankVoto": 4
-  },
-  {
-    "title": "King",
-    "poster": "https://storage.googleapis.com/uci-infrastructure-bucket/Common/Movies/Posters/KiwzZucrhNgcCtiBeZbFZaTcduQdtbkol9hOUw3V_resized_at_20261222154512.jpg",
-    "rating": 7,
-    "ratings": {
-      "letterboxd": null,
-      "imdb": 7.2,
-      "metacritic": 8.1,
-      "mubi": 5.7
-    },
-    "releaseDate": "2005-12-16",
-    "showtimes": [
-      "11:30"
-    ],
-    "showtimesDate": "2026-12-28",
-    "days": {
-      "2026-12-28": [
-        "11:30"
-      ]
-    },
-    "shows": {
-      "2026-12-28": [
-        {
-          "time": "11:30",
-          "tags": [
-            "VO"
-          ]
-        }
-      ]
-    },
-    "room": "Sala 11",
-    "vo": true,
-    "url": "https://ucicinemas.it/film/king/",
-    "smart": {
-      "2026-12-28": 26
-    },
-    "rankUscita": 12,
-    "rankVoto": 5
   },
   {
     "title": "Il re dei re",
@@ -718,13 +657,11 @@
     },
     "releaseDate": "1961-10-11",
     "showtimes": [
-      "10:20",
       "13:20"
     ],
     "showtimesDate": "2026-12-28",
     "days": {
       "2026-12-28": [
-        "10:20",
         "13:20"
       ],
       "2026-12-29": [
@@ -739,10 +676,6 @@
     "shows": {
       "2026-12-28": [
         {
-          "time": "10:20",
-          "tags": []
-        },
-        {
           "time": "13:20",
           "tags": []
         }
@@ -768,16 +701,16 @@
         }
       ]
     },
-    "room": "Sala 2",
+    "room": "Sala 9",
     "vo": false,
     "url": "https://ucicinemas.it/film/il-re-dei-re/",
     "smart": {
-      "2026-12-28": 24,
+      "2026-12-28": 23,
       "2026-12-29": 25,
       "2026-12-30": 25
     },
-    "rankUscita": 13,
-    "rankVoto": 6
+    "rankUscita": 12,
+    "rankVoto": 5
   },
   {
     "title": "Nella gioia e nel dolore",
@@ -792,7 +725,6 @@
     "releaseDate": "2026-12-17",
     "showtimes": [
       "00:20",
-      "11:40",
       "15:10",
       "18:00",
       "21:10"
@@ -801,7 +733,6 @@
     "days": {
       "2026-12-28": [
         "00:20",
-        "11:40",
         "15:10",
         "18:00",
         "21:10"
@@ -825,10 +756,6 @@
       "2026-12-28": [
         {
           "time": "00:20",
-          "tags": []
-        },
-        {
-          "time": "11:40",
           "tags": []
         },
         {
@@ -898,7 +825,7 @@
       "2026-12-30": 50
     },
     "rankUscita": 8,
-    "rankVoto": 7
+    "rankVoto": 6
   },
   {
     "title": "Hexe - Il regno delle streghe",
@@ -912,14 +839,12 @@
     },
     "releaseDate": "2026-11-26",
     "showtimes": [
-      "10:40",
       "13:10",
       "16:00"
     ],
     "showtimesDate": "2026-12-28",
     "days": {
       "2026-12-28": [
-        "10:40",
         "13:10",
         "16:00"
       ],
@@ -936,10 +861,6 @@
     "shows": {
       "2026-12-28": [
         {
-          "time": "10:40",
-          "tags": []
-        },
-        {
           "time": "13:10",
           "tags": []
         },
@@ -973,7 +894,7 @@
         }
       ]
     },
-    "room": "Sala 12",
+    "room": "Sala 1",
     "vo": false,
     "url": "https://ucicinemas.it/film/hexe-il-regno-delle-streghe/",
     "smart": {
@@ -982,22 +903,21 @@
       "2026-12-30": 26
     },
     "rankUscita": 11,
-    "rankVoto": 8
+    "rankVoto": 7
   },
   {
     "title": "Bentornati al Sud",
-    "poster": "https://image.tmdb.org/t/p/w185/9SLszcveyXSQZoaoX0XLhd0306R.jpg",
-    "rating": 5.8,
+    "poster": "https://image.tmdb.org/t/p/w185/ke6Hc1yMzZ45P8mZ73DmatJGJpY.jpg",
+    "rating": 5.4,
     "ratings": {
       "letterboxd": null,
-      "imdb": 5.8,
+      "imdb": 5.4,
       "metacritic": null,
       "mubi": null
     },
     "releaseDate": "2026-12-25",
     "showtimes": [
       "00:10",
-      "10:30",
       "14:40",
       "16:00",
       "16:30",
@@ -1013,7 +933,6 @@
     "days": {
       "2026-12-28": [
         "00:10",
-        "10:30",
         "14:40",
         "16:00",
         "16:30",
@@ -1060,10 +979,6 @@
       "2026-12-28": [
         {
           "time": "00:10",
-          "tags": []
-        },
-        {
-          "time": "10:30",
           "tags": []
         },
         {
@@ -1210,17 +1125,17 @@
         }
       ]
     },
-    "room": "Sala 9",
+    "room": "Sala 12",
     "vo": false,
     "url": "https://ucicinemas.it/film/bentornati-al-sud/",
     "smart": {
-      "2026-12-28": 56,
-      "2026-12-29": 55,
-      "2026-12-30": 56,
-      "2026-12-31": 59
+      "2026-12-28": 55,
+      "2026-12-29": 50,
+      "2026-12-30": 51,
+      "2026-12-31": 54
     },
     "rankUscita": 6,
-    "rankVoto": 9
+    "rankVoto": 8
   },
   {
     "title": "Jumanji: Open World",
@@ -1235,9 +1150,6 @@
     "releaseDate": "2026-12-25",
     "showtimes": [
       "00:25",
-      "09:50",
-      "10:50",
-      "13:00",
       "14:00",
       "15:00",
       "17:00",
@@ -1253,9 +1165,6 @@
     "days": {
       "2026-12-28": [
         "00:25",
-        "09:50",
-        "10:50",
-        "13:00",
         "14:00",
         "15:00",
         "17:00",
@@ -1305,22 +1214,6 @@
         {
           "time": "00:25",
           "tags": []
-        },
-        {
-          "time": "09:50",
-          "tags": [
-            "VO"
-          ]
-        },
-        {
-          "time": "10:50",
-          "tags": []
-        },
-        {
-          "time": "13:00",
-          "tags": [
-            "VO"
-          ]
         },
         {
           "time": "14:00",
@@ -1486,13 +1379,13 @@
     "vo": false,
     "url": "https://ucicinemas.it/film/jumanji-open-world/",
     "smart": {
-      "2026-12-28": 53,
+      "2026-12-28": 54,
       "2026-12-29": 51,
       "2026-12-30": 50,
       "2026-12-31": 58
     },
     "rankUscita": 7,
-    "rankVoto": 10
+    "rankVoto": 9
   },
   {
     "title": "Avengers: Doomsday",
@@ -1507,10 +1400,6 @@
     "releaseDate": "2026-12-16",
     "showtimes": [
       "00:40",
-      "09:00",
-      "10:00",
-      "11:20",
-      "12:30",
       "13:30",
       "14:50",
       "15:50",
@@ -1528,10 +1417,6 @@
     "days": {
       "2026-12-28": [
         "00:40",
-        "09:00",
-        "10:00",
-        "11:20",
-        "12:30",
         "13:30",
         "14:50",
         "15:50",
@@ -1584,28 +1469,6 @@
         {
           "time": "00:40",
           "tags": []
-        },
-        {
-          "time": "09:00",
-          "tags": [
-            "XL"
-          ]
-        },
-        {
-          "time": "10:00",
-          "tags": []
-        },
-        {
-          "time": "11:20",
-          "tags": [
-            "VO"
-          ]
-        },
-        {
-          "time": "12:30",
-          "tags": [
-            "XL"
-          ]
         },
         {
           "time": "13:30",
@@ -1822,7 +1685,7 @@
       "2026-12-30": 48
     },
     "rankUscita": 10,
-    "rankVoto": 11
+    "rankVoto": 10
   },
   {
     "title": "Angry Birds 3 - Terremoto in famiglia",
@@ -1830,7 +1693,7 @@
     "rating": 4.7,
     "ratings": {
       "letterboxd": null,
-      "imdb": 5.6,
+      "imdb": 5.5,
       "metacritic": 3.8,
       "mubi": null
     },
@@ -1946,7 +1809,7 @@
       "2027-01-03": 51
     },
     "rankUscita": 2,
-    "rankVoto": 12
+    "rankVoto": 11
   },
   {
     "title": "BTS World Tour ‘ARIRANG’ In Jakarta: Live Viewing",
@@ -1985,7 +1848,7 @@
       "2026-12-29": 52
     },
     "rankUscita": 4,
-    "rankVoto": 13
+    "rankVoto": 12
   },
   {
     "title": "Scrooge: Gli spiriti del Natale",
@@ -2037,11 +1900,11 @@
     "vo": false,
     "url": "https://ucicinemas.it/film/scrooge-gli-spiriti-del-natale/",
     "smart": {
-      "2026-12-28": 37,
+      "2026-12-28": 38,
       "2026-12-29": 38,
       "2026-12-30": 38
     },
-    "rankUscita": 14,
-    "rankVoto": 14
+    "rankUscita": 13,
+    "rankVoto": 13
   }
 ]
