@@ -1,14 +1,14 @@
 {
-  "updatedAt": "2026-12-29T12:00:28.159Z",
+  "updatedAt": "2026-12-29T18:32:03.746Z",
   "today": "2026-12-29",
   "ratingScale": 10,
   "ratingSources": {
-    "film": 26,
+    "film": 27,
     "letterboxd": 6,
-    "imdb": 23,
-    "metacritic": 13,
-    "mubi": 17,
-    "media": 23
+    "imdb": 25,
+    "metacritic": 14,
+    "mubi": 19,
+    "media": 25
   },
   "widgetUrl": "https://fmarzocchi.github.io/cinema-widget/cinema.json",
   "feeds": [
@@ -24,7 +24,7 @@
       "key": "troisi",
       "label": "TROISI",
       "cinema": "Cinema Troisi",
-      "count": 13,
+      "count": 14,
       "state": "ok",
       "url": "https://fmarzocchi.github.io/cinema-widget/troisi.json"
     },
@@ -38,6 +38,14 @@
     }
   ],
   "warnings": [
-    "Letterboxd: 3 richieste fallite (HTTP 403), sospesa per questo giro"
-  ]
+    "Letterboxd: 3 richieste fallite (HTTP 403), sospesa per questo giro",
+    "Nessuna chiave Anthropic: le schede nuove hanno trama ufficiale e voti, senza recensioni"
+  ],
+  "sheets": {
+    "film": 27,
+    "conTrailer": 23,
+    "conCritica": 1,
+    "conRecensioni": 1,
+    "nuoveOggi": 0
+  }
 }

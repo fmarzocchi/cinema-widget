@@ -1,5 +1,6 @@
 [
   {
+    "id": "tmdb-680",
     "title": "Pulp Fiction",
     "poster": "https://image.tmdb.org/t/p/w185/hOpN58hkQGZph5LHhyRrryy1hzF.jpg",
     "rating": 9,
@@ -25,7 +26,8 @@
           "time": "21:15",
           "tags": [
             "VO"
-          ]
+          ],
+          "url": "https://www.liveticket.it/evento.aspx?Id=723188&InstantBuy=1"
         }
       ]
     },
@@ -35,10 +37,11 @@
     "smart": {
       "2026-12-31": 57
     },
-    "rankUscita": 7,
+    "rankUscita": 8,
     "rankVoto": 0
   },
   {
+    "id": "tmdb-144",
     "title": "Il cielo sopra Berlino",
     "poster": "https://image.tmdb.org/t/p/w185/lP5RCnonnc7jq7bq6NHRSfBgSvB.jpg",
     "rating": 8.3,
@@ -64,7 +67,8 @@
           "time": "23:58",
           "tags": [
             "VO"
-          ]
+          ],
+          "url": "https://www.liveticket.it/evento.aspx?Id=725096&InstantBuy=1"
         }
       ]
     },
@@ -74,10 +78,11 @@
     "smart": {
       "2027-01-04": 50
     },
-    "rankUscita": 8,
+    "rankUscita": 9,
     "rankVoto": 1
   },
   {
+    "id": "tmdb-1309373",
     "title": "Il canto della foresta",
     "poster": "https://image.tmdb.org/t/p/w185/1Ty8uGoVEc4g4W7AFPdcOzXktG3.jpg",
     "rating": 7.7,
@@ -103,7 +108,8 @@
           "time": "11:00",
           "tags": [
             "VO"
-          ]
+          ],
+          "url": "https://www.liveticket.it/evento.aspx?Id=725354&InstantBuy=1"
         }
       ]
     },
@@ -117,6 +123,7 @@
     "rankVoto": 2
   },
   {
+    "id": "tmdb-243",
     "title": "Alta Fedeltà",
     "poster": "https://image.tmdb.org/t/p/w185/o2N5fRIUXllDzoWeVJvexfd4LdZ.jpg",
     "rating": 7.5,
@@ -142,7 +149,8 @@
           "time": "23:58",
           "tags": [
             "VO"
-          ]
+          ],
+          "url": "https://www.liveticket.it/evento.aspx?Id=723615&InstantBuy=1"
         }
       ]
     },
@@ -156,6 +164,7 @@
     "rankVoto": 3
   },
   {
+    "id": "tmdb-10102",
     "title": "La grande abbuffata",
     "poster": "https://image.tmdb.org/t/p/w185/dlNr9FalrQokAFI8amwvvGq62Iz.jpg",
     "rating": 7.5,
@@ -187,7 +196,8 @@
           "time": "00:30",
           "tags": [
             "VO"
-          ]
+          ],
+          "url": "https://www.liveticket.it/evento.aspx?Id=725105&InstantBuy=1"
         }
       ],
       "2027-01-03": [
@@ -195,7 +205,8 @@
           "time": "00:30",
           "tags": [
             "VO"
-          ]
+          ],
+          "url": "https://www.liveticket.it/evento.aspx?Id=725108&InstantBuy=1"
         }
       ],
       "2027-01-04": [
@@ -203,7 +214,8 @@
           "time": "00:30",
           "tags": [
             "VO"
-          ]
+          ],
+          "url": "https://www.liveticket.it/evento.aspx?Id=725107&InstantBuy=1"
         }
       ]
     },
@@ -215,10 +227,11 @@
       "2027-01-03": 45,
       "2027-01-04": 40
     },
-    "rankUscita": 10,
+    "rankUscita": 11,
     "rankVoto": 4
   },
   {
+    "id": "tmdb-1421903",
     "title": "Werwulf",
     "poster": "https://image.tmdb.org/t/p/w185/u7qY5rIgQ3tsrD2MLksgbiqs4Ym.jpg",
     "rating": 7.4,
@@ -262,19 +275,22 @@
           "time": "11:00",
           "tags": [
             "VO"
-          ]
+          ],
+          "url": "https://www.liveticket.it/evento.aspx?Id=725085&InstantBuy=1"
         },
         {
           "time": "19:00",
           "tags": [
             "VO"
-          ]
+          ],
+          "url": "https://www.liveticket.it/evento.aspx?Id=725087&InstantBuy=1"
         },
         {
           "time": "21:30",
           "tags": [
             "VO"
-          ]
+          ],
+          "url": "https://www.liveticket.it/evento.aspx?Id=725093&InstantBuy=1"
         }
       ],
       "2027-01-02": [
@@ -282,19 +298,22 @@
           "time": "13:30",
           "tags": [
             "VO"
-          ]
+          ],
+          "url": "https://www.liveticket.it/evento.aspx?Id=725109&InstantBuy=1"
         },
         {
           "time": "19:00",
           "tags": [
             "VO"
-          ]
+          ],
+          "url": "https://www.liveticket.it/evento.aspx?Id=725110&InstantBuy=1"
         },
         {
           "time": "21:30",
           "tags": [
             "VO"
-          ]
+          ],
+          "url": "https://www.liveticket.it/evento.aspx?Id=725111&InstantBuy=1"
         }
       ],
       "2027-01-03": [
@@ -302,13 +321,15 @@
           "time": "16:30",
           "tags": [
             "VO"
-          ]
+          ],
+          "url": "https://www.liveticket.it/evento.aspx?Id=725292&InstantBuy=1"
         },
         {
           "time": "19:00",
           "tags": [
             "VO"
-          ]
+          ],
+          "url": "https://www.liveticket.it/evento.aspx?Id=725293&InstantBuy=1"
         }
       ],
       "2027-01-04": [
@@ -316,19 +337,22 @@
           "time": "14:00",
           "tags": [
             "VO"
-          ]
+          ],
+          "url": "https://www.liveticket.it/evento.aspx?Id=725294&InstantBuy=1"
         },
         {
           "time": "18:30",
           "tags": [
             "VO"
-          ]
+          ],
+          "url": "https://www.liveticket.it/evento.aspx?Id=725295&InstantBuy=1"
         },
         {
           "time": "21:00",
           "tags": [
             "VO"
-          ]
+          ],
+          "url": "https://www.liveticket.it/evento.aspx?Id=725296&InstantBuy=1"
         }
       ]
     },
@@ -345,6 +369,7 @@
     "rankVoto": 5
   },
   {
+    "id": "tmdb-1170608",
     "title": "Dune - Parte tre",
     "poster": "https://image.tmdb.org/t/p/w185/7TuK5ltI7fdjHz5XsbkbnzFcU7Z.jpg",
     "rating": 7.4,
@@ -393,13 +418,15 @@
           "time": "13:30",
           "tags": [
             "VO"
-          ]
+          ],
+          "url": "https://www.liveticket.it/evento.aspx?Id=724742&InstantBuy=1"
         },
         {
           "time": "21:00",
           "tags": [
             "VO"
-          ]
+          ],
+          "url": "https://www.liveticket.it/evento.aspx?Id=724743&InstantBuy=1"
         }
       ],
       "2026-12-30": [
@@ -407,19 +434,22 @@
           "time": "11:00",
           "tags": [
             "VO"
-          ]
+          ],
+          "url": "https://www.liveticket.it/evento.aspx?Id=724744&InstantBuy=1"
         },
         {
           "time": "13:45",
           "tags": [
             "VO"
-          ]
+          ],
+          "url": "https://www.liveticket.it/evento.aspx?Id=724745&InstantBuy=1"
         },
         {
           "time": "18:30",
           "tags": [
             "VO"
-          ]
+          ],
+          "url": "https://www.liveticket.it/evento.aspx?Id=724746&InstantBuy=1"
         }
       ],
       "2026-12-31": [
@@ -427,13 +457,15 @@
           "time": "11:00",
           "tags": [
             "VO"
-          ]
+          ],
+          "url": "https://www.liveticket.it/evento.aspx?Id=725224&InstantBuy=1"
         },
         {
           "time": "18:30",
           "tags": [
             "VO"
-          ]
+          ],
+          "url": "https://www.liveticket.it/evento.aspx?Id=725225&InstantBuy=1"
         }
       ],
       "2027-01-01": [
@@ -441,7 +473,8 @@
           "time": "16:00",
           "tags": [
             "VO"
-          ]
+          ],
+          "url": "https://www.liveticket.it/evento.aspx?Id=725226&InstantBuy=1"
         }
       ],
       "2027-01-02": [
@@ -449,7 +482,8 @@
           "time": "16:00",
           "tags": [
             "VO"
-          ]
+          ],
+          "url": "https://www.liveticket.it/evento.aspx?Id=725227&InstantBuy=1"
         }
       ],
       "2027-01-03": [
@@ -457,7 +491,8 @@
           "time": "13:30",
           "tags": [
             "VO"
-          ]
+          ],
+          "url": "https://www.liveticket.it/evento.aspx?Id=725228&InstantBuy=1"
         }
       ],
       "2027-01-04": [
@@ -465,7 +500,8 @@
           "time": "11:00",
           "tags": [
             "VO"
-          ]
+          ],
+          "url": "https://www.liveticket.it/evento.aspx?Id=725229&InstantBuy=1"
         }
       ]
     },
@@ -485,6 +521,7 @@
     "rankVoto": 6
   },
   {
+    "id": "tmdb-24349",
     "title": "Minnie e Moskowitz",
     "poster": "https://image.tmdb.org/t/p/w185/pufOqUEeEzbUma3WfnLS0AHiMl5.jpg",
     "rating": 7.3,
@@ -513,7 +550,8 @@
           "time": "16:15",
           "tags": [
             "VO"
-          ]
+          ],
+          "url": "https://www.liveticket.it/evento.aspx?Id=725063&InstantBuy=1"
         }
       ],
       "2026-12-31": [
@@ -521,7 +559,8 @@
           "time": "14:00",
           "tags": [
             "VO"
-          ]
+          ],
+          "url": "https://www.liveticket.it/evento.aspx?Id=725253&InstantBuy=1"
         }
       ]
     },
@@ -536,6 +575,7 @@
     "rankVoto": 7
   },
   {
+    "id": "tmdb-2292",
     "title": "Clerks - Commessi",
     "poster": "https://image.tmdb.org/t/p/w185/sdhMo6XpcvIQIfltjF5e8pviQt1.jpg",
     "rating": 7.3,
@@ -559,7 +599,8 @@
       "2027-01-03": [
         {
           "time": "21:30",
-          "tags": []
+          "tags": [],
+          "url": "https://www.liveticket.it/evento.aspx?Id=719877&InstantBuy=1"
         }
       ]
     },
@@ -569,10 +610,11 @@
     "smart": {
       "2027-01-03": 42
     },
-    "rankUscita": 6,
+    "rankUscita": 7,
     "rankVoto": 8
   },
   {
+    "id": "tmdb-1583853",
     "title": "Se domani non torno",
     "poster": "https://image.tmdb.org/t/p/w185/yfnAxbirYCIm1qP9ZT9LjYIj6DQ.jpg",
     "rating": 7.1,
@@ -611,37 +653,43 @@
       "2026-12-29": [
         {
           "time": "09:00",
-          "tags": []
+          "tags": [],
+          "url": "https://www.liveticket.it/evento.aspx?Id=724732&InstantBuy=1"
         }
       ],
       "2026-12-30": [
         {
           "time": "09:00",
-          "tags": []
+          "tags": [],
+          "url": "https://www.liveticket.it/evento.aspx?Id=724733&InstantBuy=1"
         }
       ],
       "2026-12-31": [
         {
           "time": "09:00",
-          "tags": []
+          "tags": [],
+          "url": "https://www.liveticket.it/evento.aspx?Id=725254&InstantBuy=1"
         }
       ],
       "2027-01-02": [
         {
           "time": "09:00",
-          "tags": []
+          "tags": [],
+          "url": "https://www.liveticket.it/evento.aspx?Id=725255&InstantBuy=1"
         }
       ],
       "2027-01-03": [
         {
           "time": "09:00",
-          "tags": []
+          "tags": [],
+          "url": "https://www.liveticket.it/evento.aspx?Id=725256&InstantBuy=1"
         }
       ],
       "2027-01-04": [
         {
           "time": "09:00",
-          "tags": []
+          "tags": [],
+          "url": "https://www.liveticket.it/evento.aspx?Id=725288&InstantBuy=1"
         }
       ]
     },
@@ -660,6 +708,46 @@
     "rankVoto": 9
   },
   {
+    "id": "tmdb-49992",
+    "title": "La gabbianella e il gatto",
+    "poster": "https://image.tmdb.org/t/p/w185/asxZY6vnrbHx3QF5FeaAgUqiXTM.jpg",
+    "rating": 7,
+    "ratings": {
+      "letterboxd": null,
+      "imdb": 7.2,
+      "metacritic": null,
+      "mubi": 6.8
+    },
+    "releaseDate": "1998-12-23",
+    "showtimes": [
+      "11:00"
+    ],
+    "showtimesDate": "2027-01-03",
+    "days": {
+      "2027-01-03": [
+        "11:00"
+      ]
+    },
+    "shows": {
+      "2027-01-03": [
+        {
+          "time": "11:00",
+          "tags": [],
+          "url": "https://www.liveticket.it/evento.aspx?Id=726622&InstantBuy=1"
+        }
+      ]
+    },
+    "room": null,
+    "vo": false,
+    "url": "https://www.liveticket.it/opera.aspx?Id=726623",
+    "smart": {
+      "2027-01-03": 39
+    },
+    "rankUscita": 6,
+    "rankVoto": 10
+  },
+  {
+    "id": "baciami stupido kiss me stupid",
     "title": "Baciami Stupido (Kiss Me, Stupid)",
     "poster": "https://cinematroisi.liveticket.it/wp-content/uploads/sites/48/22318_it-180x257.jpg",
     "rating": 6.9,
@@ -685,7 +773,8 @@
           "time": "11:00",
           "tags": [
             "VO"
-          ]
+          ],
+          "url": "https://www.liveticket.it/evento.aspx?Id=712493&InstantBuy=1"
         }
       ]
     },
@@ -695,10 +784,11 @@
     "smart": {
       "2027-01-02": 33
     },
-    "rankUscita": 11,
-    "rankVoto": 10
+    "rankUscita": 12,
+    "rankVoto": 11
   },
   {
+    "id": "tmdb-42144",
     "title": "La tragedia di un uomo ridicolo",
     "poster": "https://image.tmdb.org/t/p/w185/tjbRGQ7UV49ZVQ1oi3hmj8861TN.jpg",
     "rating": 6.6,
@@ -724,7 +814,8 @@
           "time": "18:30",
           "tags": [
             "VO"
-          ]
+          ],
+          "url": "https://www.liveticket.it/evento.aspx?Id=705997&InstantBuy=1"
         }
       ]
     },
@@ -734,10 +825,11 @@
     "smart": {
       "2026-12-29": 34
     },
-    "rankUscita": 9,
-    "rankVoto": 11
+    "rankUscita": 10,
+    "rankVoto": 12
   },
   {
+    "id": "l impero dei sensi",
     "title": "L'impero dei sensi",
     "poster": "https://cinematroisi.liveticket.it/wp-content/uploads/sites/48/5879it_it-180x257.jpg",
     "rating": null,
@@ -774,13 +866,15 @@
           "time": "16:30",
           "tags": [
             "VO"
-          ]
+          ],
+          "url": "https://www.liveticket.it/evento.aspx?Id=724755&InstantBuy=1"
         },
         {
           "time": "21:15",
           "tags": [
             "VO"
-          ]
+          ],
+          "url": "https://www.liveticket.it/evento.aspx?Id=724756&InstantBuy=1"
         }
       ],
       "2026-12-31": [
@@ -788,7 +882,8 @@
           "time": "16:30",
           "tags": [
             "VO"
-          ]
+          ],
+          "url": "https://www.liveticket.it/evento.aspx?Id=725249&InstantBuy=1"
         }
       ],
       "2027-01-01": [
@@ -796,7 +891,8 @@
           "time": "14:00",
           "tags": [
             "VO"
-          ]
+          ],
+          "url": "https://www.liveticket.it/evento.aspx?Id=725250&InstantBuy=1"
         }
       ],
       "2027-01-04": [
@@ -804,7 +900,8 @@
           "time": "16:30",
           "tags": [
             "VO"
-          ]
+          ],
+          "url": "https://www.liveticket.it/evento.aspx?Id=725251&InstantBuy=1"
         }
       ]
     },
@@ -817,7 +914,7 @@
       "2027-01-01": 45,
       "2027-01-04": 45
     },
-    "rankUscita": 12,
-    "rankVoto": 12
+    "rankUscita": 13,
+    "rankVoto": 13
   }
 ]

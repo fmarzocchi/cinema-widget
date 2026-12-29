@@ -1,5 +1,6 @@
 [
   {
+    "id": "tmdb-1421903",
     "title": "Werwulf",
     "poster": "https://image.tmdb.org/t/p/w185/u7qY5rIgQ3tsrD2MLksgbiqs4Ym.jpg",
     "rating": 7.4,
@@ -23,7 +24,8 @@
       "2027-01-01": [
         {
           "time": "18:45",
-          "tags": []
+          "tags": [],
+          "url": "https://roma.andromeda.18tickets.it/film/101069/1256598c-462d-4e17-a6bf-57ddf302f4c0"
         }
       ]
     },
@@ -37,6 +39,7 @@
     "rankVoto": 0
   },
   {
+    "id": "tmdb-1170608",
     "title": "Dune - Parte tre",
     "poster": "https://image.tmdb.org/t/p/w185/7TuK5ltI7fdjHz5XsbkbnzFcU7Z.jpg",
     "rating": 7.4,
@@ -48,38 +51,34 @@
     },
     "releaseDate": "2026-12-16",
     "showtimes": [
-      "18:20",
       "21:30"
     ],
     "showtimesDate": "2026-12-29",
     "days": {
       "2026-12-29": [
-        "18:20",
         "21:30"
       ]
     },
     "shows": {
       "2026-12-29": [
         {
-          "time": "18:20",
-          "tags": []
-        },
-        {
           "time": "21:30",
-          "tags": []
+          "tags": [],
+          "url": "https://roma.andromeda.18tickets.it/film/76088/fdece81b-ecf6-413f-89c6-b80785e22ad8"
         }
       ]
     },
-    "room": "Sala 7",
+    "room": null,
     "vo": false,
     "url": "https://roma.andromeda.18tickets.it/film/76088",
     "smart": {
-      "2026-12-29": 59
+      "2026-12-29": 62
     },
     "rankUscita": 7,
     "rankVoto": 1
   },
   {
+    "id": "tmdb-1286656",
     "title": "Rocky sono io",
     "poster": "https://image.tmdb.org/t/p/w185/vNWV3Oanv7m44d6WDwGxC0JvY7v.jpg",
     "rating": 7.3,
@@ -106,7 +105,8 @@
       "2026-12-31": [
         {
           "time": "17:00",
-          "tags": []
+          "tags": [],
+          "url": "https://roma.andromeda.18tickets.it/film/103181/4adb5481-9f46-4617-9fc9-e613e60f04a1"
         }
       ],
       "2027-01-01": [
@@ -114,7 +114,8 @@
           "time": "21:15",
           "tags": [
             "VO"
-          ]
+          ],
+          "url": "https://roma.andromeda.18tickets.it/film/103247/ad7a7313-3e29-414a-9da5-8d6b967fbd32"
         }
       ]
     },
@@ -129,6 +130,7 @@
     "rankVoto": 2
   },
   {
+    "id": "tmdb-1698043",
     "title": "Salute!",
     "poster": "https://image.tmdb.org/t/p/w185/8pyA3EYw0peYDI64l53SvRkUb4G.jpg",
     "rating": 7.2,
@@ -140,14 +142,12 @@
     },
     "releaseDate": "2026-12-25",
     "showtimes": [
-      "17:30",
       "19:30",
       "21:30"
     ],
     "showtimesDate": "2026-12-29",
     "days": {
       "2026-12-29": [
-        "17:30",
         "19:30",
         "21:30"
       ]
@@ -155,16 +155,14 @@
     "shows": {
       "2026-12-29": [
         {
-          "time": "17:30",
-          "tags": []
-        },
-        {
           "time": "19:30",
-          "tags": []
+          "tags": [],
+          "url": "https://roma.andromeda.18tickets.it/film/101102/dac6d2d9-09f6-4583-8278-fe1b8d170852"
         },
         {
           "time": "21:30",
-          "tags": []
+          "tags": [],
+          "url": "https://roma.andromeda.18tickets.it/film/101102/cd945586-9cff-465b-adac-3d3c196094ed"
         }
       ]
     },
@@ -172,12 +170,13 @@
     "vo": false,
     "url": "https://roma.andromeda.18tickets.it/film/101102",
     "smart": {
-      "2026-12-29": 69
+      "2026-12-29": 81
     },
     "rankUscita": 3,
     "rankVoto": 3
   },
   {
+    "id": "tmdb-1632174",
     "title": "Nella gioia e nel dolore",
     "poster": "https://image.tmdb.org/t/p/w185/3JMWodmlFZj0SFzQ1z03pHFlh3A.jpg",
     "rating": 6.6,
@@ -189,44 +188,34 @@
     },
     "releaseDate": "2026-12-17",
     "showtimes": [
-      "16:00",
-      "18:45",
       "21:20"
     ],
     "showtimesDate": "2026-12-29",
     "days": {
       "2026-12-29": [
-        "16:00",
-        "18:45",
         "21:20"
       ]
     },
     "shows": {
       "2026-12-29": [
         {
-          "time": "16:00",
-          "tags": []
-        },
-        {
-          "time": "18:45",
-          "tags": []
-        },
-        {
           "time": "21:20",
-          "tags": []
+          "tags": [],
+          "url": "https://roma.andromeda.18tickets.it/film/98759/f84a1120-310b-4359-86bd-b5cb56c20c89"
         }
       ]
     },
-    "room": "Sala 7",
+    "room": null,
     "vo": false,
     "url": "https://roma.andromeda.18tickets.it/film/98759",
     "smart": {
-      "2026-12-29": 56
+      "2026-12-29": 53
     },
     "rankUscita": 6,
     "rankVoto": 4
   },
   {
+    "id": "tmdb-1499546",
     "title": "Succederà questa notte",
     "poster": "https://image.tmdb.org/t/p/w185/z4WYphWimZ6bjWnaHBRKXeggSp6.jpg",
     "rating": 6,
@@ -240,17 +229,18 @@
     "showtimes": [
       "16:00"
     ],
-    "showtimesDate": "2026-12-29",
+    "showtimesDate": "2026-12-30",
     "days": {
-      "2026-12-29": [
+      "2026-12-30": [
         "16:00"
       ]
     },
     "shows": {
-      "2026-12-29": [
+      "2026-12-30": [
         {
           "time": "16:00",
-          "tags": []
+          "tags": [],
+          "url": "https://roma.andromeda.18tickets.it/film/95624/f387a57a-670f-4e77-b031-cc012ddccf69"
         }
       ]
     },
@@ -258,12 +248,13 @@
     "vo": false,
     "url": "https://roma.andromeda.18tickets.it/film/95624",
     "smart": {
-      "2026-12-29": 30
+      "2026-12-30": 53
     },
     "rankUscita": 9,
     "rankVoto": 5
   },
   {
+    "id": "tmdb-1493004",
     "title": "Bentornati al Sud",
     "poster": "https://image.tmdb.org/t/p/w185/ke6Hc1yMzZ45P8mZ73DmatJGJpY.jpg",
     "rating": 5.4,
@@ -275,18 +266,12 @@
     },
     "releaseDate": "2026-12-25",
     "showtimes": [
-      "15:30",
-      "16:30",
-      "18:45",
       "20:45",
       "21:20"
     ],
     "showtimesDate": "2026-12-29",
     "days": {
       "2026-12-29": [
-        "15:30",
-        "16:30",
-        "18:45",
         "20:45",
         "21:20"
       ]
@@ -294,24 +279,14 @@
     "shows": {
       "2026-12-29": [
         {
-          "time": "15:30",
-          "tags": []
-        },
-        {
-          "time": "16:30",
-          "tags": []
-        },
-        {
-          "time": "18:45",
-          "tags": []
-        },
-        {
           "time": "20:45",
-          "tags": []
+          "tags": [],
+          "url": "https://roma.andromeda.18tickets.it/film/99023/769846e5-9738-4291-81af-ed0730ad5655"
         },
         {
           "time": "21:20",
-          "tags": []
+          "tags": [],
+          "url": "https://roma.andromeda.18tickets.it/film/99023/2e118064-d39b-456e-adde-69d38c0b0699"
         }
       ]
     },
@@ -325,6 +300,7 @@
     "rankVoto": 6
   },
   {
+    "id": "tmdb-1260649",
     "title": "Jumanji: Open World",
     "poster": "https://image.tmdb.org/t/p/w185/bYf5PYiiN9qjuhHpj9aCU6YAv9F.jpg",
     "rating": 5.3,
@@ -336,44 +312,34 @@
     },
     "releaseDate": "2026-12-25",
     "showtimes": [
-      "16:30",
-      "19:00",
       "21:30"
     ],
     "showtimesDate": "2026-12-29",
     "days": {
       "2026-12-29": [
-        "16:30",
-        "19:00",
         "21:30"
       ]
     },
     "shows": {
       "2026-12-29": [
         {
-          "time": "16:30",
-          "tags": []
-        },
-        {
-          "time": "19:00",
-          "tags": []
-        },
-        {
           "time": "21:30",
-          "tags": []
+          "tags": [],
+          "url": "https://roma.andromeda.18tickets.it/film/100772/a61a00b9-f323-4c24-9350-75eedd788d25"
         }
       ]
     },
-    "room": "Sala 3",
+    "room": null,
     "vo": false,
     "url": "https://roma.andromeda.18tickets.it/film/100772",
     "smart": {
-      "2026-12-29": 46
+      "2026-12-29": 43
     },
     "rankUscita": 5,
     "rankVoto": 7
   },
   {
+    "id": "tmdb-1003596",
     "title": "Avengers: Doomsday",
     "poster": "https://image.tmdb.org/t/p/w185/9JbcQUGcuBUEccaPuPyd2TZN7mn.jpg",
     "rating": 4.9,
@@ -385,18 +351,12 @@
     },
     "releaseDate": "2026-12-16",
     "showtimes": [
-      "16:15",
-      "17:40",
-      "18:30",
       "21:15",
       "21:30"
     ],
     "showtimesDate": "2026-12-29",
     "days": {
       "2026-12-29": [
-        "16:15",
-        "17:40",
-        "18:30",
         "21:15",
         "21:30"
       ]
@@ -404,30 +364,20 @@
     "shows": {
       "2026-12-29": [
         {
-          "time": "16:15",
-          "tags": []
-        },
-        {
-          "time": "17:40",
-          "tags": []
-        },
-        {
-          "time": "18:30",
-          "tags": []
-        },
-        {
           "time": "21:15",
           "tags": [
             "VO"
-          ]
+          ],
+          "url": "https://roma.andromeda.18tickets.it/film/81501/fb6118c3-6ec2-4df7-bcb0-7dfd2465a0cb"
         },
         {
           "time": "21:30",
-          "tags": []
+          "tags": [],
+          "url": "https://roma.andromeda.18tickets.it/film/81401/8c866db6-d995-47c0-bfbd-8eeaed20e3c7"
         }
       ]
     },
-    "room": "Sala 2",
+    "room": null,
     "vo": false,
     "url": "https://roma.andromeda.18tickets.it/film/81401",
     "smart": {
@@ -437,6 +387,7 @@
     "rankVoto": 8
   },
   {
+    "id": "tmdb-1300926",
     "title": "Angry Birds 3 - Terremoto in famiglia",
     "poster": "https://image.tmdb.org/t/p/w185/qGJ3SUy7XYrgidCrfTCttbMlPn6.jpg",
     "rating": 4.7,
@@ -460,7 +411,8 @@
       "2026-12-31": [
         {
           "time": "15:30",
-          "tags": []
+          "tags": [],
+          "url": "https://roma.andromeda.18tickets.it/film/103214/31494f64-5205-4601-b8a8-8b8ba8be0888"
         }
       ]
     },

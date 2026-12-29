@@ -1,24 +1,283 @@
 {
   "tmdb-1170608": {
     "tmdb": {
-      "plot": "Paul Atreides è diventato Imperatore dell’universo. Ma il suo dominio è minacciato dai numerosi nemici.",
+      "lingua": "en",
+      "plot": "Paul Atreides è diventato Imperatore dell’universo. Ma il suo dominio è minacciato dai numerosi nemici e pur avendo previsto questo futuro, Paul lo considera il meno distruttivo possibile per l’umanità. Sposato con la principessa Irulan ma innamorato di Chani, Paul non riesce ad avere figli a causa di un complotto delle Bene Gesserit. Intanto queste, insieme alla Gilda Spaziale e ai Tleilaxu, tramano per eliminarlo.",
       "director": "Denis Villeneuve",
       "runtime": 150,
       "backdrop": "https://image.tmdb.org/t/p/w780/Ab0xvjvnZIbqKUItfX08jf1qH17.jpg",
-      "trailer": "https://www.youtube.com/watch?v=BlAyKxScwyk",
-      "il": "2026-12-29T15:00:00.000Z"
+      "trailer": "https://www.youtube.com/watch?v=NdvqHc56lE0",
+      "il": "2026-12-29T18:32:03.825Z"
     },
     "ia": {
       "plot": "Paul Atreides è diventato Imperatore. Governare però è più difficile che conquistare: i nemici aumentano e attorno al trono si prepara una congiura.",
       "critic": "Convincono la regia, le immagini e il suono. La scrittura e il ritmo dividono.",
       "audience": "Più convinto della critica: 7,8 su IMDb e 8 su Letterboxd.",
       "reviews": [
-        { "source": "Daruma View", "quote": "una chiusura dignitosa, a tratti magnifica da vedere e da sentire", "url": "https://darumaview.it/2026/dune-parte-tre-recensione-film" },
-        { "source": "Moviestruckers", "quote": "un film che sembra divertirsi moltissimo con il proprio mondo", "url": "https://www.moviestruckers.it/recensioni/dune-parte-tre-recensione-film-denis-villeneuve/" },
-        { "source": "Cinemando", "quote": "Denis Villeneuve finisce per smarrire proprio ciò che rendeva Messia di Dune un'opera tanto complessa e controversa", "url": "https://cinemando.blog/2026/12/18/dune-parte-3-recensione-film/" }
+        {
+          "source": "Daruma View",
+          "quote": "una chiusura dignitosa, a tratti magnifica da vedere e da sentire",
+          "url": "https://darumaview.it/2026/dune-parte-tre-recensione-film"
+        },
+        {
+          "source": "Moviestruckers",
+          "quote": "un film che sembra divertirsi moltissimo con il proprio mondo",
+          "url": "https://www.moviestruckers.it/recensioni/dune-parte-tre-recensione-film-denis-villeneuve/"
+        },
+        {
+          "source": "Cinemando",
+          "quote": "Denis Villeneuve finisce per smarrire proprio ciò che rendeva Messia di Dune un'opera tanto complessa e controversa",
+          "url": "https://cinemando.blog/2026/12/18/dune-parte-3-recensione-film/"
+        }
       ],
       "tentativi": 1,
       "il": "2026-12-29T15:00:00.000Z"
+    }
+  },
+  "tmdb-1391239": {
+    "tmdb": {
+      "lingua": "en",
+      "plot": "Mona Friedman è una donna timida e riservata, abituata a una vita tranquilla. Tutto cambia quando viene scelta per entrare in una compagnia teatrale amatoriale. Spinta da un regista deciso a far emergere il suo talento, Mona scoprirà una passione inaspettata per la recitazione, trasformandosi in un'attrice determinata a difendere il proprio ruolo e la propria visione artistica.",
+      "director": "Jesse Eisenberg",
+      "runtime": 105,
+      "backdrop": "https://image.tmdb.org/t/p/w780/7Isf0F9S7wilM37jOB51g5DHEjz.jpg",
+      "trailer": "https://www.youtube.com/watch?v=lF9n06SMDPU",
+      "il": "2026-12-29T18:32:03.784Z"
+    }
+  },
+  "tmdb-1421903": {
+    "tmdb": {
+      "lingua": "en",
+      "plot": "Nella Gran Bretagna medievale, una creatura misteriosa si aggira per la campagna nebbiosa, trasformando il folklore locale in una realtà terrificante mentre gli abitanti del villaggio affrontano un'antica minaccia soprannaturale.",
+      "director": "Robert Eggers",
+      "runtime": 120,
+      "backdrop": "https://image.tmdb.org/t/p/w780/1FJ1T657TcQFqavlf4blZayajOr.jpg",
+      "trailer": "https://www.youtube.com/watch?v=CL1EFACsWag",
+      "il": "2026-12-29T18:32:03.805Z"
+    }
+  },
+  "tmdb-1286656": {
+    "tmdb": {
+      "lingua": "en",
+      "plot": "La vera e appassionante storia di un attore sconosciuto, Sylvester Stallone, convinto di non essere destinato solo a scrivere Rocky, ma a interpretare Rocky Balboa. Dopo aver ricevuto rifiuti a ogni passo, scommette tutto su se stesso e non cede sul desiderio di interpretare il protagonista, contro ogni previsione.",
+      "director": "Peter Farrelly",
+      "runtime": 128,
+      "backdrop": "https://image.tmdb.org/t/p/w780/1lnnjBCRLZzKRhQipK5zm61YkPe.jpg",
+      "trailer": "https://www.youtube.com/watch?v=jq5oCjhQtIc",
+      "il": "2026-12-29T18:32:03.843Z"
+    }
+  },
+  "tmdb-1698043": {
+    "tmdb": {
+      "lingua": "it",
+      "plot": "Un chirurgo estetico che passa più tempo sui social che in corsia. Una primaria che si fa in quattro per i suoi pazienti e non molla mai. Un incidente con un camion che trasporta zampogne. Una regione che forse non esiste dove si trova l’ospedale più pazzo e umano del mondo. Il Sant’Onofrio Martire non è solo un policlinico ma un microcosmo coloratissimo popolato da infermieri che ballano lo Joropo, pazienti che fanno i medici, corsie dove si mangiano cotolette e pallotte cacio e ova.",
+      "director": "Riccardo Milani",
+      "runtime": 97,
+      "backdrop": "https://image.tmdb.org/t/p/w780/e8zBekBxOyhAbbQBwHAJhlwO2Z5.jpg",
+      "trailer": "https://www.youtube.com/watch?v=bRp3Zu8dhA4",
+      "il": "2026-12-29T18:32:03.872Z"
+    }
+  },
+  "king": {},
+  "tmdb-36362": {
+    "tmdb": {
+      "lingua": "en",
+      "plot": "Il film inizia con la nascita di Gesù, nel quadro di una situazione particolarmente travagliata a causa della spietata dominazione romana sul territorio di Giudea. La vita di Cristo viene poi narrata secondo le tappe consuete dalla strage degli innocenti da parte di Erode, al lavoro di Gesù come falegname, dalle tentazioni, alla predicazione fino alla crocefissione e alla resurrezione. Un kolossal religioso, tra spettacolo hollywoodiano e ricostruzione storica fantasiosa. Ray accentua la lettura \"politica\" della vicenda soprattutto nelle figure di Barabba e di Giuda, visti come ribelli al potere della dominazione di Roma.",
+      "director": "Nicholas Ray",
+      "runtime": 168,
+      "backdrop": "https://image.tmdb.org/t/p/w780/b9QEPn1UfZ7fzCzoQlROL9zPoVJ.jpg",
+      "trailer": "https://www.youtube.com/watch?v=iHEPRuWNF1A",
+      "il": "2026-12-29T18:32:03.899Z"
+    }
+  },
+  "tmdb-1632174": {
+    "tmdb": {
+      "lingua": "it",
+      "plot": "Adriana Parigi è una diva del cinema, celebrata e amata non solo nel pubblico ma anche nel privato. Ha un gruppo di amici con cui ha un rapporto profondo, un matrimonio che nel tempo si è trasformato e un amore nascosto, sfuggente ma passionale, che non ha mai vissuto davvero. Mentre la sua carriera è all’apice e la sua vita emotiva è sempre più intensa, Adriana inizia lentamente a sgretolarsi. Il tempo e la verità si confondono, costringendo sia lei che le persone che le sono accanto a fare i conti con sé stesse. “Nella gioia e nel dolore” è una promessa ma anche una rivoluzione, una corsa contro il tempo, per fermarlo e rendere eterno anche un solo attimo. Perché la vita può stravolgere tutto, ma non può cancellare quello che conta veramente: le persone, i legami, l’amore.",
+      "director": "Ferzan Özpetek",
+      "runtime": 136,
+      "backdrop": "https://image.tmdb.org/t/p/w780/ugJZz21COQ53EPyI44PVuCA15OG.jpg",
+      "trailer": "https://www.youtube.com/watch?v=McvUAvR4bbg",
+      "il": "2026-12-29T18:32:03.924Z"
+    }
+  },
+  "tmdb-1538497": {
+    "tmdb": {
+      "lingua": "en",
+      "plot": "Billie Doe, un'adolescente impulsiva e non convenzionale, scopre di avere abilità magiche che la portano dalla periferia a Hexe, un regno di streghe. Con la cauta madre Alice indaga sui segreti di famiglia legati al mondo delle streghe.",
+      "director": "Jason Hand, ฝน วีระสุนทร",
+      "runtime": 103,
+      "backdrop": "https://image.tmdb.org/t/p/w780/wdjW11Tp4w9EfDBxbjyBJvDVHDA.jpg",
+      "trailer": "https://www.youtube.com/watch?v=9ke5KSOUl-U",
+      "il": "2026-12-29T18:32:03.943Z"
+    }
+  },
+  "tmdb-1493004": {
+    "tmdb": {
+      "lingua": "it",
+      "plot": "Alberto Colombo (Claudio Bisio), ora in pensione, torna a Castellabate per aiutare l'amico Mattia Volpe (Alessandro Siani) ad aprire un B&B in un vecchio edificio storico, sfidando un gruppo di agguerriti investitori svedesi.",
+      "director": "Luca Miniero",
+      "runtime": 105,
+      "backdrop": "https://image.tmdb.org/t/p/w780/t8A6jGZygpx09fh6w6LloRYPpBK.jpg",
+      "trailer": "https://www.youtube.com/watch?v=1-Wb7cnJSN8",
+      "il": "2026-12-29T18:32:03.967Z"
+    }
+  },
+  "tmdb-1260649": {
+    "tmdb": {
+      "lingua": "en",
+      "plot": null,
+      "director": "Jake Kasdan",
+      "runtime": 121,
+      "backdrop": "https://image.tmdb.org/t/p/w780/a8xudyesPoFALJ7l56MY27MJivu.jpg",
+      "trailer": "https://www.youtube.com/watch?v=nIw1O3zvOfE",
+      "il": "2026-12-29T18:32:03.987Z"
+    }
+  },
+  "tmdb-1003596": {
+    "tmdb": {
+      "lingua": "en",
+      "plot": "Gli universi collidono e la Saga del Multiverso dà inizio al suo capitolo finale in Avengers: Doomsday dei Marvel Studios. Amati eroi di tre universi distinti saranno messi su una rotta di collisione mortale e dovranno affrontare una minaccia esistenziale diversa da qualsiasi cosa abbiano mai incontrato. Questo epico film getterà le basi per il futuro del Marvel Cinematic Universe.",
+      "director": "Joe Russo, Anthony Russo",
+      "runtime": 151,
+      "backdrop": "https://image.tmdb.org/t/p/w780/9N21RJNwDuYJP5M0Of3mN4xG3IA.jpg",
+      "trailer": "https://www.youtube.com/watch?v=X1aFkAkFASk",
+      "il": "2026-12-29T18:32:04.008Z"
+    }
+  },
+  "tmdb-1300926": {
+    "tmdb": {
+      "lingua": "en",
+      "plot": "Red affronta la sua sfida più grande: sopravvivere alla paternità… salvando al contempo il mondo.",
+      "director": "John Rice",
+      "runtime": 96,
+      "backdrop": "https://image.tmdb.org/t/p/w780/ieAytQ8YcWEZGQpbBy7vHVddwd.jpg",
+      "trailer": "https://www.youtube.com/watch?v=FjYzudbOzlY",
+      "il": "2026-12-29T18:32:04.025Z"
+    }
+  },
+  "scrooge gli spiriti del natale": {},
+  "tmdb-680": {
+    "tmdb": {
+      "lingua": "en",
+      "plot": "Le vite di due gangster, di un pugile e della moglie di un potente boss della malavita finiscono per intrecciarsi in una paradossale storia di violenza, vendetta e redenzione.",
+      "director": "Quentin Tarantino",
+      "runtime": 154,
+      "backdrop": "https://image.tmdb.org/t/p/w780/suaEOtk1N1sgg2MTM7oZd2cfVp3.jpg",
+      "trailer": "https://www.youtube.com/watch?v=tGpTpVyI_OQ",
+      "il": "2026-12-29T18:32:04.044Z"
+    }
+  },
+  "tmdb-144": {
+    "tmdb": {
+      "lingua": "de",
+      "plot": "Due angeli, Damiel e Cassiel, scendono dal cielo sopra Berlino sulla città ed osservano il comportamento degli umani, la loro disperazione, ma non possono fare nulla per aiutarli. Alla fine Damiel, innamoratosi di una bella trapezista dal cuore puro, perderà la sua condizione di angelo e resterà nella città.",
+      "director": "Wim Wenders",
+      "runtime": 130,
+      "backdrop": "https://image.tmdb.org/t/p/w780/7TlGXrB4WQ3wbpOCUQnBXseCuOl.jpg",
+      "trailer": "https://www.youtube.com/watch?v=_Zih4o6NLCc",
+      "il": "2026-12-29T18:32:04.080Z"
+    }
+  },
+  "tmdb-1309373": {
+    "tmdb": {
+      "lingua": "fr",
+      "plot": "Un nonno, suo figlio e il figlio del figlio: Michel, Vincent (il regista) e Simon. Tre maschi di età diverse che condividono l'esperienza, più che consapevoli della sua rarità, di osservare da vicinissimo la natura. Rispettandola. Nelle foreste di conifere del dipartimento francese dei Vosgi, come a una base sicura dopo le loro esplorazioni, tornano in una baita di legno illuminata solo da candele. Tra i tre si compie la trasmissione della passione per animali e ambiente, in uno scambio continuo di saperi e curiosità. Un patrimonio di storie tramandate per via orale e di esperienze, rilevazione sul campo. Per Michel la scintilla è scattata, tanti anni prima, con l'avvistamento di un gallo cedrone, razza ormai scomparsa da quei territori.",
+      "director": "Vincent Munier",
+      "runtime": 99,
+      "backdrop": "https://image.tmdb.org/t/p/w780/aUoZx5eljCac6fhKK4dafIvTYDY.jpg",
+      "trailer": "https://www.youtube.com/watch?v=heoMyS_hjm8",
+      "il": "2026-12-29T18:32:04.113Z"
+    }
+  },
+  "tmdb-243": {
+    "tmdb": {
+      "lingua": "en",
+      "plot": "Rob Gordon, proprietario a Chicago del Championship Vinyl, anomalo negozio di dischi pop, è scaricato dall'amata Laura. L'abbandono lo porta a un bilancio dei suoi fallimenti sentimentali, e a crescere. Dal romanzo (1995) di Nick Hornby, sceneggiato in quattro tra cui J. Cusack, anche coproduttore. Strutturata su monologhi spiritosi e un po' autolesionistici, detti dal protagonista guardando in macchina, l'aguzza e garbata commedia si sviluppa a 2 livelli: il negozio con i due maniacali amici-commessi (il calvo Louiso e il frenetico Black) e la sfilata, in flashback o al presente, delle Top Five, le cinque fanciulle che, secondo lui, gli hanno spezzato il cuore.",
+      "director": "Stephen Frears",
+      "runtime": 113,
+      "backdrop": "https://image.tmdb.org/t/p/w780/tmP4COlAaowO0FniW30aatOcmMq.jpg",
+      "trailer": "https://www.youtube.com/watch?v=6P4dXJ_Tvns",
+      "il": "2026-12-29T18:32:04.140Z"
+    }
+  },
+  "tmdb-10102": {
+    "tmdb": {
+      "lingua": "fr",
+      "plot": "Quattro amici amanti del convivio, Ugo, Marcello, Philippe e Michel si riuniscono nella villa di Philippe, dove un tempo soggiornò Boileau. Nelle loro intenzioni c'è il tentativo di un 'suicidio gastronomico', i quattro infatti decidono di cucinare prelibatissime pietanze e mangiarne senza mai smettere, fino a morire di indigestione. Durante l'immensa abbuffata, ospitano tre prostitute ed una maestra elementare che era passata dal giardino della villa con la sua scolaresca.",
+      "director": "Marco Ferreri",
+      "runtime": 123,
+      "backdrop": "https://image.tmdb.org/t/p/w780/7P01mkgduUa5ls4tNeaDCCowbAz.jpg",
+      "trailer": "https://www.youtube.com/watch?v=usASQnTtaWA",
+      "il": "2026-12-29T18:32:04.180Z"
+    }
+  },
+  "tmdb-24349": {
+    "tmdb": {
+      "lingua": "en",
+      "plot": "Minnie lavora al museo, ha una famiglia perbene ma non familiarizza granché con gli uomini. Moskowitz invece fa il posteggiatore, ha un aspetto a dir poco singolare (baffoni e coda di cavallo) e un modo di fare piuttosto... istintivo. Nessuno riuscirebbe a pensarli insieme, ma è forse proprio per questo che si innamorano.",
+      "director": "John Cassavetes",
+      "runtime": 115,
+      "backdrop": "https://image.tmdb.org/t/p/w780/fnHcASfxa8afgkwpnzYBVkjPNDg.jpg",
+      "trailer": "https://www.youtube.com/watch?v=hIPoCwux0kI",
+      "il": "2026-12-29T18:32:04.202Z"
+    }
+  },
+  "tmdb-2292": {
+    "tmdb": {
+      "lingua": "en",
+      "plot": "La pellicola racconta le vicende di una intera giornata di un commesso di alimentari nella periferia americana, Dante Hicks, costretto a recarsi al lavoro nel suo giorno di riposo. Tra dialoghi contorti e surreali, scenette divertenti e grottesche (memorabile la polemica sulla posizione politica dei subappaltatori che stavano costruendo la seconda Morte Nera di Guerre stellari e la scena del signore anziano che chiede di utilizzare il bagno), la giornata di Dante passa di guaio in guaio, peggiorando sempre più. Insieme a Dante ci sarà a fargli compagnia Randal, il ragazzo che lavora al videonoleggio accanto all'alimentari, perennemente in pausa.",
+      "director": "Kevin Smith",
+      "runtime": 92,
+      "backdrop": "https://image.tmdb.org/t/p/w780/sjfbZVKRGh84lNxhqvuhdvovh18.jpg",
+      "trailer": "https://www.youtube.com/watch?v=f8yqQkABBjY",
+      "il": "2026-12-29T18:32:04.221Z"
+    }
+  },
+  "tmdb-1583853": {
+    "tmdb": {
+      "lingua": "it",
+      "plot": "Giulia è la figlia ideale. Studia, disegna, sogna di vivere in una brughiera, colleziona scatole e regala sorrisi dolcissimi. Poi una sera scompare, inghiottita da una morte assurda: un femminicidio. Travolto dal dolore più atroce che un padre possa sopportare, Gino Cecchettin sceglie di non stare in silenzio, si interroga sugli esiti più efferati di una cultura patriarcale che ancora ci riguarda e trova le parole per ricordare chi era Giulia e cosa ha imparato da lei. In questa lunga lettera scritta insieme a Marco Franzoso, Gino ripercorre la sua storia di padre, i giorni della gioia e quelli del dolore. Commuove e invita a “costruire un’alleanza tra i sessi, anziché consolidare la prevaricazione di uno sull’altro”. Ci esorta ad ascoltare le giovani e i giovani del nostro Paese e a lavorare insieme per costruire relazioni fondate sull’empatia e sul rispetto reciproco.",
+      "director": "Paola Randi",
+      "runtime": 106,
+      "backdrop": "https://image.tmdb.org/t/p/w780/uIztlFaiWBy0tOLPPmJtFeINliV.jpg",
+      "trailer": "https://www.youtube.com/watch?v=M4T73uO9VxQ",
+      "il": "2026-12-29T18:32:04.239Z"
+    }
+  },
+  "tmdb-49992": {
+    "tmdb": {
+      "lingua": "it",
+      "plot": "Avvelenata da una macchia di petrolio, una gabbiana riesce ad affidare il proprio uovo ad un gatto facendosi promettere di prendersi cura e di insegnare a volare al nascituro.",
+      "director": "Enzo D'Alò",
+      "runtime": 75,
+      "backdrop": "https://image.tmdb.org/t/p/w780/nh9IaBoDGFZvnRdd6ghplEQLVv1.jpg",
+      "trailer": "https://www.youtube.com/watch?v=geF6ZDcNVPY",
+      "il": "2026-12-29T18:32:04.257Z"
+    }
+  },
+  "baciami stupido kiss me stupid": {},
+  "tmdb-42144": {
+    "tmdb": {
+      "lingua": "it",
+      "plot": "Un industriale caseario della Bassa Padana si vede rapito il figlio ventenne il giorno del suo compleanno. Cerca di mettersi in contatto con i rapitori, ma a poco a poco si convince che il figlio è stato ucciso. Allora l'uomo decide di tentare una truffa. Il miliardo che ha racimolato tra gli usurai gli servirà per salvare la sua azienda (che era in dissesto).",
+      "director": "Bernardo Bertolucci",
+      "runtime": 116,
+      "backdrop": "https://image.tmdb.org/t/p/w780/sngUVNXhF6HrmoULBugytp991KB.jpg",
+      "trailer": "https://www.youtube.com/results?search_query=La%20tragedia%20di%20un%20uomo%20ridicolo%201981%20trailer%20ufficiale",
+      "il": "2026-12-29T18:32:04.277Z"
+    }
+  },
+  "l impero dei sensi": {},
+  "tmdb-1499546": {
+    "tmdb": {
+      "lingua": "it",
+      "plot": "A Oslo, Thea e Matteo attendono la nascita del loro bambino. Nel frattempo, a Mumbai, Carlo chiede a Greta di sposarlo in pubblico. Sette anni dopo, a Roma, Matteo sta giocando a tennis quando Greta si presenta per una partita, vestita da sposa. Per lui è amore a prima vista, ma lei si è appena sposata. La vita continua e Matteo non riesce a dimenticare Greta. Sette anni dopo, si incontrano di nuovo per caso. Entrambi sono sposati e hanno figli con altre persone. L'amore li fa sempre incontrare nel momento sbagliato. Liberamente ispirato alla raccolta di racconti \"Legami\" di Eshkol Nevo.",
+      "director": "Nanni Moretti",
+      "runtime": 103,
+      "backdrop": "https://image.tmdb.org/t/p/w780/psE6lXFajtD6btvuEdWYfAhDPP7.jpg",
+      "trailer": "https://www.youtube.com/watch?v=sUXfbwSm43s",
+      "il": "2026-12-29T18:32:04.299Z"
     }
   }
 }
