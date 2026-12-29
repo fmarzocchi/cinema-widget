@@ -1,14 +1,14 @@
 {
-  "updatedAt": "2026-12-29T18:32:03.746Z",
+  "updatedAt": "2026-12-29T22:01:08.986Z",
   "today": "2026-12-29",
   "ratingScale": 10,
   "ratingSources": {
-    "film": 27,
+    "film": 28,
     "letterboxd": 6,
-    "imdb": 25,
+    "imdb": 26,
     "metacritic": 14,
     "mubi": 19,
-    "media": 25
+    "media": 26
   },
   "widgetUrl": "https://fmarzocchi.github.io/cinema-widget/cinema.json",
   "feeds": [
@@ -16,7 +16,7 @@
       "key": "porta",
       "label": "PORTA",
       "cinema": "UCI Cinemas Porta di Roma",
-      "count": 14,
+      "count": 15,
       "state": "ok",
       "url": "https://fmarzocchi.github.io/cinema-widget/porta.json"
     },
@@ -42,8 +42,8 @@
     "Nessuna chiave Anthropic: le schede nuove hanno trama ufficiale e voti, senza recensioni"
   ],
   "sheets": {
-    "film": 27,
-    "conTrailer": 23,
+    "film": 28,
+    "conTrailer": 24,
     "conCritica": 1,
     "conRecensioni": 1,
     "nuoveOggi": 0
