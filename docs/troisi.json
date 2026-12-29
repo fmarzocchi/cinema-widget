@@ -35,8 +35,47 @@
     "smart": {
       "2026-12-31": 57
     },
-    "rankUscita": 8,
+    "rankUscita": 7,
     "rankVoto": 0
+  },
+  {
+    "title": "Il cielo sopra Berlino",
+    "poster": "https://image.tmdb.org/t/p/w185/lP5RCnonnc7jq7bq6NHRSfBgSvB.jpg",
+    "rating": 8.3,
+    "ratings": {
+      "letterboxd": null,
+      "imdb": 7.9,
+      "metacritic": 7.9,
+      "mubi": 9
+    },
+    "releaseDate": "1987-12-11",
+    "showtimes": [
+      "23:58"
+    ],
+    "showtimesDate": "2027-01-04",
+    "days": {
+      "2027-01-04": [
+        "23:58"
+      ]
+    },
+    "shows": {
+      "2027-01-04": [
+        {
+          "time": "23:58",
+          "tags": [
+            "VO"
+          ]
+        }
+      ]
+    },
+    "room": null,
+    "vo": true,
+    "url": "https://www.liveticket.it/opera.aspx?Id=725097",
+    "smart": {
+      "2027-01-04": 50
+    },
+    "rankUscita": 8,
+    "rankVoto": 1
   },
   {
     "title": "Il canto della foresta",
@@ -72,10 +111,10 @@
     "vo": true,
     "url": "https://www.liveticket.it/opera.aspx?Id=725355",
     "smart": {
-      "2026-12-29": 54
+      "2026-12-29": 53
     },
     "rankUscita": 2,
-    "rankVoto": 1
+    "rankVoto": 2
   },
   {
     "title": "Alta Fedeltà",
@@ -113,8 +152,8 @@
     "smart": {
       "2026-12-31": 45
     },
-    "rankUscita": 6,
-    "rankVoto": 2
+    "rankUscita": 5,
+    "rankVoto": 3
   },
   {
     "title": "La grande abbuffata",
@@ -137,6 +176,9 @@
       ],
       "2027-01-03": [
         "00:30"
+      ],
+      "2027-01-04": [
+        "00:30"
       ]
     },
     "shows": {
@@ -155,6 +197,14 @@
             "VO"
           ]
         }
+      ],
+      "2027-01-04": [
+        {
+          "time": "00:30",
+          "tags": [
+            "VO"
+          ]
+        }
       ]
     },
     "room": null,
@@ -162,10 +212,11 @@
     "url": "https://www.liveticket.it/opera.aspx?Id=725106",
     "smart": {
       "2027-01-02": 40,
-      "2027-01-03": 45
+      "2027-01-03": 45,
+      "2027-01-04": 40
     },
     "rankUscita": 10,
-    "rankVoto": 3
+    "rankVoto": 4
   },
   {
     "title": "Werwulf",
@@ -198,6 +249,11 @@
       "2027-01-03": [
         "16:30",
         "19:00"
+      ],
+      "2027-01-04": [
+        "14:00",
+        "18:30",
+        "21:00"
       ]
     },
     "shows": {
@@ -254,6 +310,26 @@
             "VO"
           ]
         }
+      ],
+      "2027-01-04": [
+        {
+          "time": "14:00",
+          "tags": [
+            "VO"
+          ]
+        },
+        {
+          "time": "18:30",
+          "tags": [
+            "VO"
+          ]
+        },
+        {
+          "time": "21:00",
+          "tags": [
+            "VO"
+          ]
+        }
       ]
     },
     "room": null,
@@ -262,10 +338,11 @@
     "smart": {
       "2027-01-01": 87,
       "2027-01-02": 87,
-      "2027-01-03": 87
+      "2027-01-03": 87,
+      "2027-01-04": 87
     },
     "rankUscita": 0,
-    "rankVoto": 4
+    "rankVoto": 5
   },
   {
     "title": "Dune - Parte tre",
@@ -279,17 +356,11 @@
     },
     "releaseDate": "2026-12-16",
     "showtimes": [
-      "16:30",
-      "19:15",
-      "22:00"
+      "13:30",
+      "21:00"
     ],
-    "showtimesDate": "2026-12-28",
+    "showtimesDate": "2026-12-29",
     "days": {
-      "2026-12-28": [
-        "16:30",
-        "19:15",
-        "22:00"
-      ],
       "2026-12-29": [
         "13:30",
         "21:00"
@@ -311,29 +382,12 @@
       ],
       "2027-01-03": [
         "13:30"
+      ],
+      "2027-01-04": [
+        "11:00"
       ]
     },
     "shows": {
-      "2026-12-28": [
-        {
-          "time": "16:30",
-          "tags": [
-            "VO"
-          ]
-        },
-        {
-          "time": "19:15",
-          "tags": [
-            "VO"
-          ]
-        },
-        {
-          "time": "22:00",
-          "tags": [
-            "VO"
-          ]
-        }
-      ],
       "2026-12-29": [
         {
           "time": "13:30",
@@ -405,22 +459,30 @@
             "VO"
           ]
         }
+      ],
+      "2027-01-04": [
+        {
+          "time": "11:00",
+          "tags": [
+            "VO"
+          ]
+        }
       ]
     },
     "room": null,
     "vo": true,
     "url": "https://www.liveticket.it/opera.aspx?Id=713252",
     "smart": {
-      "2026-12-28": 77,
       "2026-12-29": 77,
       "2026-12-30": 77,
       "2026-12-31": 77,
       "2027-01-01": 58,
       "2027-01-02": 58,
-      "2027-01-03": 63
+      "2027-01-03": 62,
+      "2027-01-04": 58
     },
     "rankUscita": 1,
-    "rankVoto": 5
+    "rankVoto": 6
   },
   {
     "title": "Minnie e Moskowitz",
@@ -434,13 +496,10 @@
     },
     "releaseDate": "2026-09-03",
     "showtimes": [
-      "11:00"
+      "16:15"
     ],
-    "showtimesDate": "2026-12-28",
+    "showtimesDate": "2026-12-29",
     "days": {
-      "2026-12-28": [
-        "11:00"
-      ],
       "2026-12-29": [
         "16:15"
       ],
@@ -449,14 +508,6 @@
       ]
     },
     "shows": {
-      "2026-12-28": [
-        {
-          "time": "11:00",
-          "tags": [
-            "VO"
-          ]
-        }
-      ],
       "2026-12-29": [
         {
           "time": "16:15",
@@ -478,12 +529,11 @@
     "vo": true,
     "url": "https://www.liveticket.it/opera.aspx?Id=724761",
     "smart": {
-      "2026-12-28": 38,
       "2026-12-29": 43,
       "2026-12-31": 43
     },
     "rankUscita": 4,
-    "rankVoto": 6
+    "rankVoto": 7
   },
   {
     "title": "Clerks - Commessi",
@@ -519,8 +569,8 @@
     "smart": {
       "2027-01-03": 42
     },
-    "rankUscita": 7,
-    "rankVoto": 7
+    "rankUscita": 6,
+    "rankVoto": 8
   },
   {
     "title": "Se domani non torno",
@@ -536,11 +586,8 @@
     "showtimes": [
       "09:00"
     ],
-    "showtimesDate": "2026-12-28",
+    "showtimesDate": "2026-12-29",
     "days": {
-      "2026-12-28": [
-        "09:00"
-      ],
       "2026-12-29": [
         "09:00"
       ],
@@ -554,16 +601,13 @@
         "09:00"
       ],
       "2027-01-03": [
+        "09:00"
+      ],
+      "2027-01-04": [
         "09:00"
       ]
     },
     "shows": {
-      "2026-12-28": [
-        {
-          "time": "09:00",
-          "tags": []
-        }
-      ],
       "2026-12-29": [
         {
           "time": "09:00",
@@ -589,6 +633,12 @@
         }
       ],
       "2027-01-03": [
+        {
+          "time": "09:00",
+          "tags": []
+        }
+      ],
+      "2027-01-04": [
         {
           "time": "09:00",
           "tags": []
@@ -599,15 +649,15 @@
     "vo": false,
     "url": "https://www.liveticket.it/opera.aspx?Id=715083",
     "smart": {
-      "2026-12-28": 40,
       "2026-12-29": 45,
       "2026-12-30": 40,
       "2026-12-31": 45,
       "2027-01-02": 40,
-      "2027-01-03": 45
+      "2027-01-03": 45,
+      "2027-01-04": 40
     },
     "rankUscita": 3,
-    "rankVoto": 8
+    "rankVoto": 9
   },
   {
     "title": "Baciami Stupido (Kiss Me, Stupid)",
@@ -646,7 +696,7 @@
       "2027-01-02": 33
     },
     "rankUscita": 11,
-    "rankVoto": 9
+    "rankVoto": 10
   },
   {
     "title": "La tragedia di un uomo ridicolo",
@@ -685,45 +735,6 @@
       "2026-12-29": 34
     },
     "rankUscita": 9,
-    "rankVoto": 10
-  },
-  {
-    "title": "The Dreamers",
-    "poster": "https://cinematroisi.liveticket.it/wp-content/uploads/sites/48/16769_it-180x257.jpg",
-    "rating": null,
-    "ratings": {
-      "letterboxd": null,
-      "imdb": null,
-      "metacritic": null,
-      "mubi": null
-    },
-    "releaseDate": "2026-04-19",
-    "showtimes": [
-      "00:45"
-    ],
-    "showtimesDate": "2026-12-29",
-    "days": {
-      "2026-12-29": [
-        "00:45"
-      ]
-    },
-    "shows": {
-      "2026-12-29": [
-        {
-          "time": "00:45",
-          "tags": [
-            "VO"
-          ]
-        }
-      ]
-    },
-    "room": null,
-    "vo": true,
-    "url": "https://www.liveticket.it/opera.aspx?Id=725357",
-    "smart": {
-      "2026-12-29": 36
-    },
-    "rankUscita": 5,
     "rankVoto": 11
   },
   {
@@ -738,13 +749,11 @@
     },
     "releaseDate": null,
     "showtimes": [
-      "14:30"
+      "16:30",
+      "21:15"
     ],
-    "showtimesDate": "2026-12-28",
+    "showtimesDate": "2026-12-30",
     "days": {
-      "2026-12-28": [
-        "14:30"
-      ],
       "2026-12-30": [
         "16:30",
         "21:15"
@@ -754,17 +763,12 @@
       ],
       "2027-01-01": [
         "14:00"
+      ],
+      "2027-01-04": [
+        "16:30"
       ]
     },
     "shows": {
-      "2026-12-28": [
-        {
-          "time": "14:30",
-          "tags": [
-            "VO"
-          ]
-        }
-      ],
       "2026-12-30": [
         {
           "time": "16:30",
@@ -794,16 +798,24 @@
             "VO"
           ]
         }
+      ],
+      "2027-01-04": [
+        {
+          "time": "16:30",
+          "tags": [
+            "VO"
+          ]
+        }
       ]
     },
     "room": null,
     "vo": true,
     "url": "https://www.liveticket.it/opera.aspx?Id=724754",
     "smart": {
-      "2026-12-28": 45,
       "2026-12-30": 55,
       "2026-12-31": 50,
-      "2027-01-01": 45
+      "2027-01-01": 45,
+      "2027-01-04": 45
     },
     "rankUscita": 12,
     "rankVoto": 12
