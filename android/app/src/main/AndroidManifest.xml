@@ -16,6 +16,13 @@
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
+            <!-- cinemaroma://film/<id>?sala=porta&giorno=2026-12-29, per il widget di Essential Apps. -->
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="cinemaroma" android:host="film" />
+            </intent-filter>
         </activity>
         <receiver android:name=".CinemaWidgetVerticale" android:exported="false" android:label="@string/widget_verticale">
             <intent-filter>

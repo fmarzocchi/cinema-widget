@@ -65,7 +65,14 @@ class MainActivity : ComponentActivity() {
         fun dati(f: Film, sala: Sala, giorno: LocalDate): Intent =
             Intent().putExtra("film", f.id).putExtra("sala", sala.ordinal).putExtra("giorno", giorno.toString())
 
-        private fun leggi(i: Intent?): Richiesta? {
+        internal fun leggi(i: Intent?): Richiesta? {
+            val link = i?.data?.takeIf { it.scheme == "cinemaroma" && it.host == "film" }
+            if (link != null) {
+                val film = link.lastPathSegment?.takeIf { it.isNotBlank() } ?: return null
+                val giorno = runCatching { LocalDate.parse(link.getQueryParameter("giorno")) }.getOrNull() ?: adessoRoma().toLocalDate()
+                val sala = link.getQueryParameter("sala")
+                return Richiesta(film, Sala.entries.firstOrNull { it.name.equals(sala, ignoreCase = true) } ?: Sala.PORTA, giorno)
+            }
             val film = i?.getStringExtra("film") ?: return null
             val giorno = runCatching { LocalDate.parse(i.getStringExtra("giorno")) }.getOrNull() ?: return null
             return Richiesta(film, Sala.entries.getOrNull(i.getIntExtra("sala", 0)) ?: Sala.PORTA, giorno)
