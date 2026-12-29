@@ -11,9 +11,14 @@ import androidx.work.PeriodicWorkRequestBuilder
 import androidx.work.WorkManager
 import androidx.work.WorkerParameters
 import androidx.work.workDataOf
+import coil.ImageLoader
+import coil.ImageLoaderFactory
 import java.util.concurrent.TimeUnit
 
-class CinemaApp : Application()
+class CinemaApp : Application(), ImageLoaderFactory {
+    // Senza questo, se Android segnala per errore "offline" le locandine non vengono nemmeno richieste.
+    override fun newImageLoader() = ImageLoader.Builder(this).networkObserverEnabled(false).build()
+}
 
 /** Tiene aggiornato il widget: ogni mezz'ora toglie gli orari passati, ogni ora riscarica i dati. */
 class Aggiornatore(c: Context, p: WorkerParameters) : CoroutineWorker(c, p) {
