@@ -15,7 +15,6 @@ import android.graphics.Rect
 import android.graphics.RectF
 import android.graphics.drawable.BitmapDrawable
 import android.graphics.drawable.Icon
-import android.net.Uri
 import android.os.Bundle
 import android.text.Layout
 import android.text.StaticLayout
@@ -56,7 +55,7 @@ class CinemaWidget : AppWidgetProvider() {
 
     override fun onReceive(c: Context, i: Intent) {
         val scelte = scelte(c)
-        when (i.action) {
+        when (if (i.action == TASTO) i.getStringExtra("tasto") else i.action) {
             SALA -> scelte.edit().putInt("sala", i.getIntExtra("n", 0)).commit()
             ORDINE -> scelte.edit().putInt("ordine", ordine(c).dopo().ordinal).commit()
             AGGIORNA -> return Aggiornatore.ora(c, subito = true)
@@ -77,10 +76,12 @@ class CinemaWidget : AppWidgetProvider() {
     }
 
     companion object {
+        private const val TASTO = "it.fmarzocchi.cinemaroma.TASTO"
         private const val SALA = "it.fmarzocchi.cinemaroma.SALA"
         private const val ORDINE = "it.fmarzocchi.cinemaroma.ORDINE"
         private const val AGGIORNA = "it.fmarzocchi.cinemaroma.AGGIORNA"
-        private const val INGRANDITO = 2.5f // l'inverso di scaleX e scaleY in layout/widget.xml
+        private const val INGRANDITO = 5f // l'inverso di scaleX e scaleY in layout/widget.xml
+        private const val INGRANDITO_TASTI = 4f
         private val turno = Mutex()
 
         private fun scelte(c: Context) = c.getSharedPreferences("widget", Context.MODE_PRIVATE)
@@ -125,29 +126,21 @@ class CinemaWidget : AppWidgetProvider() {
             fun RemoteViews.disegno(vista: Int, crea: (Tinte) -> Bitmap) = disegno(vista, crea(CHIARO), crea(SCURO))
             val v = RemoteViews(c.packageName, R.layout.widget)
 
-            listOf(R.id.sala0, R.id.sala1, R.id.sala2).forEachIndexed { n, vista ->
-                val s = Sala.entries[n]
-                v.disegno(vista) { p.linguetta(s.sigla, s == sala, it) }
-                v.setContentDescription(vista, s.nome)
-                v.setOnClickPendingIntent(vista, comando(c, SALA, n))
-            }
-            v.disegno(R.id.ordine) { p.bottone(ordine(c).nome.uppercase(), it) }
-            v.setContentDescription(R.id.ordine, "Ordina: ${ordine(c).nome}")
-            v.setOnClickPendingIntent(R.id.ordine, comando(c, ORDINE, 0))
-            v.disegno(R.id.aggiorna) { p.giro(it) }
-            v.setOnClickPendingIntent(R.id.aggiorna, comando(c, AGGIORNA, 0))
+            val sale = Sala.entries.map { s -> Tasto(s.nome, Intent().putExtra("n", s.ordinal)) { p.linguetta(s.sigla, s == sala, it, s == Sala.entries.first()) } }
+            v.tasti(c, p, u, R.id.sale, R.id.elenco_sale, SALA, sale)
+            v.tasti(c, p, u, R.id.tasti, R.id.elenco_tasti, TASTO, listOf(
+                Tasto("Ordina: ${ordine(c).nome}", Intent().putExtra("tasto", ORDINE)) { p.bottone(ordine(c).nome.uppercase(), it) },
+                Tasto("Aggiorna", Intent().putExtra("tasto", AGGIORNA)) { p.giro(it) },
+            ))
             val piede = oraAggiornamento(programma?.aggiornato)
             v.disegno(R.id.piede) { p.scritta(piede ?: " ", PIEDINO, it.tenue) }
             v.setContentDescription(R.id.piede, piede ?: "")
 
-            v.setViewLayoutHeight(R.id.testa, TESTA * u, TypedValue.COMPLEX_UNIT_DIP)
             v.setViewLayoutHeight(R.id.piede, PIEDE * u, TypedValue.COMPLEX_UNIT_DIP)
-            v.setViewLayoutWidth(R.id.aggiorna, 37 * u, TypedValue.COMPLEX_UNIT_DIP)
-            v.setViewLayoutWidth(R.id.elenco, corpoA * u * INGRANDITO, TypedValue.COMPLEX_UNIT_DIP)
+            v.setViewLayoutWidth(R.id.elenco, altezza * INGRANDITO, TypedValue.COMPLEX_UNIT_DIP)
             v.setViewLayoutHeight(R.id.elenco, larghezza * INGRANDITO, TypedValue.COMPLEX_UNIT_DIP)
 
             val vuoto = voci.isEmpty()
-            v.setViewVisibility(R.id.elenco, if (vuoto) View.GONE else View.VISIBLE)
             v.setViewVisibility(R.id.vuoto, if (vuoto) View.VISIBLE else View.GONE)
             if (vuoto) {
                 val testo = if (programma == null) "Tocca ↻ per scaricare i film" else "Nessuno spettacolo in programma"
@@ -155,10 +148,13 @@ class CinemaWidget : AppWidgetProvider() {
                 v.setContentDescription(R.id.vuoto, testo)
             }
             val elenco = RemoteViews.RemoteCollectionItems.Builder().setViewTypeCount(1).setHasStableIds(true)
-            voci.forEachIndexed { n, voce ->
+            // Anche senza film l'elenco c'è, vuoto: serve a non far cambiare pagina alla Home.
+            voci.ifEmpty { listOf(p.vuoto(corpoA).let { Voce(null, it, it, "", adesso.toLocalDate(), null) }) }.forEachIndexed { n, voce ->
                 elenco.addItem(n.toLong(), RemoteViews(c.packageName, R.layout.widget_scheda).apply {
                     voce.locandina?.let { setImageViewBitmap(R.id.locandina, it) }
                     setViewVisibility(R.id.locandina, if (voce.locandina == null) View.GONE else View.VISIBLE)
+                    setViewLayoutWidth(R.id.scheda, corpoA * u * INGRANDITO, TypedValue.COMPLEX_UNIT_DIP)
+                    setViewLayoutMargin(R.id.scheda, RemoteViews.MARGIN_RIGHT, TESTA * u * INGRANDITO, TypedValue.COMPLEX_UNIT_DIP)
                     setInt(R.id.scheda, "setBackgroundResource", if (voce.film == null) 0 else R.drawable.widget_scheda)
                     disegno(R.id.testi, voce.chiaro, voce.scuro)
                     setContentDescription(R.id.scheda, voce.descrizione)
@@ -176,10 +172,29 @@ class CinemaWidget : AppWidgetProvider() {
             return v
         }
 
-        private fun comando(c: Context, azione: String, n: Int): PendingIntent = PendingIntent.getBroadcast(
-            c, n, Intent(c, CinemaWidget::class.java).setAction(azione).setData(Uri.parse("cinema://$n")).putExtra("n", n),
-            PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE,
-        )
+        private class Tasto(val descrizione: String, val dati: Intent, val disegno: (Tinte) -> Bitmap)
+
+        /** Un gruppo di pulsanti, che per Android è un elenco con una voce sola: strisciarci sopra non muove la Home. */
+        private fun RemoteViews.tasti(c: Context, p: Pennello, u: Float, riquadro: Int, elenco: Int, azione: String, tasti: List<Tasto>) {
+            var largo = 0f
+            val voce = RemoteViews(c.packageName, R.layout.widget_tasti)
+            listOf(R.id.tasto0, R.id.tasto1, R.id.tasto2).forEachIndexed { n, vista ->
+                val t = tasti.getOrNull(n) ?: return@forEachIndexed voce.setViewVisibility(vista, View.GONE)
+                val chiaro = t.disegno(CHIARO)
+                largo += p.unita(chiaro)
+                voce.setIcon(vista, "setImageIcon", Icon.createWithBitmap(p.ruota(chiaro)), Icon.createWithBitmap(p.ruota(t.disegno(SCURO))))
+                voce.setContentDescription(vista, t.descrizione)
+                voce.setOnClickFillInIntent(vista, t.dati)
+            }
+            setViewLayoutWidth(riquadro, largo * u, TypedValue.COMPLEX_UNIT_DIP)
+            setViewLayoutHeight(riquadro, TESTA * u, TypedValue.COMPLEX_UNIT_DIP)
+            setViewLayoutWidth(elenco, TESTA * u * INGRANDITO_TASTI, TypedValue.COMPLEX_UNIT_DIP)
+            setViewLayoutHeight(elenco, largo * u * INGRANDITO_TASTI, TypedValue.COMPLEX_UNIT_DIP)
+            setRemoteAdapter(elenco, RemoteViews.RemoteCollectionItems.Builder().setViewTypeCount(1).setHasStableIds(true).addItem(0, voce).build())
+            setPendingIntentTemplate(elenco, PendingIntent.getBroadcast(
+                c, 0, Intent(c, CinemaWidget::class.java).setAction(azione), PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_MUTABLE,
+            ))
+        }
 
         private class Voce(val locandina: Bitmap?, val chiaro: Bitmap, val scuro: Bitmap, val descrizione: String, val giorno: LocalDate, val film: Film?)
 
@@ -250,6 +265,9 @@ class Pennello(c: Context, u: Float, private val nitidezza: Float) {
     private val tipi = Tipi.di(c)
     private val serif = tipi.testo
 
+    /** Quanto è largo un disegno, in unità. */
+    fun unita(b: Bitmap) = b.width / k
+
     private val misure = HashMap<Stile, Pair<Float, Float>>()
 
     private fun testo(stile: Stile, colore: Int) = TextPaint(Paint.ANTI_ALIAS_FLAG or Paint.SUBPIXEL_TEXT_FLAG).apply {
@@ -278,10 +296,12 @@ class Pennello(c: Context, u: Float, private val nitidezza: Float) {
         return tela(t.measureText(s) + 1, stile.a * 1.9f) { drawText(s, 0f, stile.a * 1.35f, t) }
     }
 
-    fun linguetta(s: String, attiva: Boolean, tinte: Tinte): Bitmap {
+    fun linguetta(s: String, attiva: Boolean, tinte: Tinte, prima: Boolean): Bitmap {
         val t = testo(LINGUETTA, if (attiva) tinte.testo else tinte.tenue)
         val l = t.measureText(s)
-        return tela(l + 9.5f, TESTA) {
+        val margine = if (prima) 10f else 0f
+        return tela(margine + l + 9.5f, TESTA) {
+            translate(margine, 0f)
             drawText(s, 0f, 23f, t)
             if (attiva) drawRoundRect(0f, 27.4f, l, 29.4f, 1f, 1f, Paint(Paint.ANTI_ALIAS_FLAG).apply { color = tinte.bordo })
         }
@@ -402,6 +422,6 @@ class Pennello(c: Context, u: Float, private val nitidezza: Float) {
     }
 
     /** L'elenco del widget è ruotato di -90 gradi: le schede vanno girate di +90 per vedersi dritte. */
-    private fun ruota(b: Bitmap): Bitmap =
+    fun ruota(b: Bitmap): Bitmap =
         Bitmap.createBitmap(b, 0, 0, b.width, b.height, Matrix().apply { postRotate(90f) }, false).also { it.density = b.density }
 }

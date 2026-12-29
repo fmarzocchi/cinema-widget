@@ -1,2 +1,2 @@
-<!-- Il raggio diventa 10dp: l'elenco è rimpicciolito a 0,4. -->
-<shape xmlns:android="http://schemas.android.com/apk/res/android"><solid android:color="@color/widget_scheda" /><corners android:radius="25dp" /></shape>
+<!-- Il raggio diventa 10dp: l'elenco è rimpicciolito a 0,2. -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android"><solid android:color="@color/widget_scheda" /><corners android:radius="50dp" /></shape>

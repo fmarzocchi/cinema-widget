@@ -1,14 +1,16 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Nell'elenco ruotato "sopra" vuol dire a sinistra: prima la locandina, poi i testi. Lo spazio
-     dopo la scheda (5dp sullo schermo) sta qui dentro, così anche lì il dito fa scorrere. -->
+     dopo la scheda (5dp sullo schermo) sta qui dentro, così anche lì il dito fa scorrere.
+     La voce è alta quanto il widget: la scheda ne occupa la parte tra linguette e piede. -->
 <FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:paddingBottom="12.5dp">
+    android:paddingBottom="25dp">
     <LinearLayout
         android:id="@+id/scheda"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
+        android:layout_gravity="right"
         android:orientation="vertical">
         <ImageView android:id="@+id/locandina" android:layout_width="match_parent" android:layout_height="wrap_content" android:adjustViewBounds="true" android:scaleType="fitCenter" />
         <ImageView android:id="@+id/testi" android:layout_width="match_parent" android:layout_height="wrap_content" android:adjustViewBounds="true" android:scaleType="fitCenter" />

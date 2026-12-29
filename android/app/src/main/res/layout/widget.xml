@@ -1,49 +1,27 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- I font personalizzati non funzionano nei widget: testi e schede arrivano già disegnati come immagini. -->
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<!-- I font personalizzati non funzionano nei widget: testi e schede arrivano già disegnati come immagini.
+
+     Chi prende il gesto. La schermata Home cambia pagina appena il dito si sposta di lato di 8dp, e un widget
+     può impedirlo solo quando un suo elenco ha già iniziato a scorrere. Per questo:
+     - ogni punto del widget appartiene a un elenco: quello dei film copre tutto, e anche le linguette
+       e i tasti sono piccoli elenchi di una voce sola, che al tocco funzionano da pulsanti;
+     - gli elenchi sono molto più grandi del vero e rimpiccioliti (scaleX, scaleY): il movimento del dito
+       per loro è ingrandito, così partono dopo 1 o 2dp, prima della Home.
+     Android non offre elenchi orizzontali nei widget: sono elenchi verticali ruotati di 90 gradi, con le voci
+     ruotate al contrario. Le misure (scambiate e ingrandite) le imposta CinemaWidget. -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:id="@android:id/background"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@drawable/widget_sfondo"
-    android:clipToOutline="true"
-    android:orientation="vertical">
-    <LinearLayout
-        android:id="@+id/testa"
-        android:layout_width="match_parent"
-        android:layout_height="39dp"
-        android:gravity="center_vertical"
-        android:paddingStart="10dp"
-        android:orientation="horizontal">
-        <ImageView android:id="@+id/sala0" android:layout_width="wrap_content" android:layout_height="match_parent" android:scaleType="center" />
-        <ImageView android:id="@+id/sala1" android:layout_width="wrap_content" android:layout_height="match_parent" android:scaleType="center" />
-        <ImageView android:id="@+id/sala2" android:layout_width="wrap_content" android:layout_height="match_parent" android:scaleType="center" />
-        <FrameLayout android:layout_width="0dp" android:layout_height="1dp" android:layout_weight="1" />
-        <ImageView android:id="@+id/ordine" android:layout_width="wrap_content" android:layout_height="match_parent" android:scaleType="center" />
-        <ImageView android:id="@+id/aggiorna" android:layout_width="32dp" android:layout_height="match_parent" android:contentDescription="@string/aggiorna" android:scaleType="center" />
-    </LinearLayout>
-    <FrameLayout
-        android:layout_width="match_parent"
-        android:layout_height="0dp"
-        android:layout_weight="1">
-        <!-- Android non offre elenchi orizzontali nei widget: è un elenco verticale ruotato di 90 gradi.
-             È grande 2,5 volte e rimpicciolito in proporzione: così il dito fa scorrere i film con meno
-             movimento, prima che la schermata Home prenda il gesto per cambiare pagina.
-             Va da bordo a bordo e i vuoti fanno parte delle schede: il gesto funziona ovunque inizi.
-             Le misure (scambiate e ingrandite) le imposta CinemaWidget; le schede arrivano ruotate al contrario. -->
-        <ListView
-            android:id="@+id/elenco"
-            android:layout_width="100dp"
-            android:layout_height="300dp"
-            android:layout_gravity="center"
-            android:divider="@null"
-            android:dividerHeight="0dp"
-            android:listSelector="@android:color/transparent"
-            android:overScrollMode="never"
-            android:rotation="-90"
-            android:scaleX="0.4"
-            android:scaleY="0.4"
-            android:scrollbars="none" />
-        <ImageView android:id="@+id/vuoto" android:layout_width="match_parent" android:layout_height="match_parent" android:scaleType="center" android:visibility="gone" />
+    android:clipToOutline="true">
+    <ListView android:id="@+id/elenco" style="@style/ElencoDiLato" android:scaleX="0.2" android:scaleY="0.2" />
+    <ImageView android:id="@+id/vuoto" android:layout_width="match_parent" android:layout_height="match_parent" android:scaleType="center" android:visibility="gone" />
+    <ImageView android:id="@+id/piede" android:layout_width="wrap_content" android:layout_height="20dp" android:layout_gravity="bottom|end" android:paddingHorizontal="10dp" android:scaleType="center" />
+    <FrameLayout android:id="@+id/sale" android:layout_width="150dp" android:layout_height="39dp" android:layout_gravity="top|start">
+        <ListView android:id="@+id/elenco_sale" style="@style/ElencoDiLato" android:scaleX="0.25" android:scaleY="0.25" />
     </FrameLayout>
-    <ImageView android:id="@+id/piede" android:layout_width="wrap_content" android:layout_gravity="end" android:layout_height="20dp" android:paddingHorizontal="10dp" android:scaleType="center" />
-</LinearLayout>
+    <FrameLayout android:id="@+id/tasti" android:layout_width="90dp" android:layout_height="39dp" android:layout_gravity="top|end">
+        <ListView android:id="@+id/elenco_tasti" style="@style/ElencoDiLato" android:scaleX="0.25" android:scaleY="0.25" />
+    </FrameLayout>
+</FrameLayout>
