@@ -333,7 +333,8 @@ export function leggiUci(risposta, data, acc = new Map()) {
     acc.set(titolo, {
       titolo,
       poster: poster.startsWith('http') ? poster : null,
-      link: film.slug ? `https://ucicinemas.it/film/${film.slug}/` : 'https://ucicinemas.it/',
+      // Riserva se manca la pagina d'acquisto: il cinema già scelto, non la pagina generica del film.
+      link: 'https://ucicinemas.it/cinema/uci-cinemas-porta-di-roma-roma',
       proiezioni,
     });
   }

@@ -34,7 +34,7 @@ La firma si configura in `android/keystore.properties` (`storeFile`, `storePassw
 
 ## Schede dei film
 
-`schede.mjs` prende da TMDB trama ufficiale, trailer, regista, durata e immagine. Con il secret facoltativo `ANTHROPIC_API_KEY` chiede a Claude, una volta per film, una trama breve, la sintesi di critica e pubblico e fino a tre recensioni, tutto senza spoiler. Ogni citazione viene cercata nella pagina originale: se non c'è, si scarta. I risultati restano in `cache/schede.json`; si riprova una sola volta, dopo una settimana, se le recensioni erano meno di due. Si preparano al massimo 8 schede per giro (`MAX_SCHEDE_IA`). Senza chiave l'app mostra la trama ufficiale e i singoli voti.
+`schede.mjs` prende da TMDB trama ufficiale, trailer in lingua originale, regista, durata e immagine. Con il secret facoltativo `ANTHROPIC_API_KEY` chiede a Claude, una volta per film, una trama breve, la sintesi di critica e pubblico e fino a tre recensioni, tutto senza spoiler. Ogni citazione viene cercata nella pagina originale: se non c'è, si scarta. I risultati restano in `cache/schede.json`; si riprova una sola volta, dopo una settimana, se le recensioni erano meno di due. Si preparano al massimo 8 schede per giro (`MAX_SCHEDE_IA`). Senza chiave l'app mostra la trama ufficiale e i singoli voti.
 
 Ogni film ha un `id` che collega `cinema.json` a `schede.json`.
 

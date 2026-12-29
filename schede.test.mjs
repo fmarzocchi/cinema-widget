@@ -1,12 +1,18 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { scegliTrailer, citazionePresente, verifica, componi, daRifare } from './schede.mjs';
+import { scegliTrailer, leggiTmdb, citazionePresente, verifica, componi, daRifare } from './schede.mjs';
 import { acquistiAndromeda, acquistiTroisi, costruisciFeed } from './feeds.mjs';
 
-test('trailer: italiano e non finale', () => {
+test('trailer: lingua originale, non finale, mai doppiato', () => {
   const v = (key, name, lingua, type = 'Trailer') => ({ key, name, iso_639_1: lingua, type, site: 'YouTube', official: true });
-  assert.match(scegliTrailer([v('finale1', 'Trailer Finale', 'it'), v('inglese', 'Trailer', 'en'), v('giusto1', 'Trailer Ufficiale', 'it')]), /giusto1$/);
-  assert.equal(scegliTrailer([]), null);
+  const inglese = [v('finale1', 'Final Trailer', 'en'), v('italiano', 'Trailer Ufficiale', 'it'), v('giusto1', 'Official Trailer', 'en')];
+  assert.match(scegliTrailer(inglese, 'en'), /giusto1$/);
+  assert.match(scegliTrailer(inglese, 'it'), /italiano$/);
+  assert.match(scegliTrailer([...inglese, v('coreano', 'Trailer', 'ko')], 'ko'), /coreano$/);
+  assert.equal(scegliTrailer([v('italiano', 'Trailer', 'it')], 'en'), null);
+  assert.equal(scegliTrailer([], 'en'), null);
+  const d = { original_language: 'en', original_title: 'Dune: Part Three', release_date: '2026-12-16', videos: { results: [v('italiano', 'Trailer', 'it')] } };
+  assert.equal(leggiTmdb(d).trailer, 'https://www.youtube.com/results?search_query=Dune%3A%20Part%20Three%202026%20trailer%20original');
 });
 
 test('citazioni: solo quelle presenti nella pagina', async () => {

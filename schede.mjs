@@ -27,23 +27,34 @@ const giorniDa = (iso) => (Date.now() - Date.parse(iso)) / 86400000;
 
 /* ------------------------------------------------------------------ TMDB -- */
 
-/** Trailer su YouTube: italiano prima, ufficiale prima, e mai il "finale" se c'è altro (svela di più). */
-export function scegliTrailer(video) {
+/**
+ * Trailer su YouTube in lingua originale: ufficiale prima, e mai il "finale" se c'è altro (svela di più).
+ * Se nella lingua del film non c'è, va bene quello internazionale in inglese; mai un doppiaggio italiano.
+ */
+export function scegliTrailer(video, lingua) {
   const peso = (v) =>
-    (v.iso_639_1 === 'it' ? 0 : 8) + (v.type === 'Trailer' ? 0 : 4) + (/final/i.test(v.name || '') ? 2 : 0) + (v.official ? 0 : 1);
+    (v.iso_639_1 === lingua ? 0 : 8) + (v.type === 'Trailer' ? 0 : 4) + (/final/i.test(v.name || '') ? 2 : 0) + (v.official ? 0 : 1);
   const scelto = (video || [])
     .filter((v) => v.site === 'YouTube' && /^[\w-]{6,20}$/.test(v.key || '') && ['Trailer', 'Teaser'].includes(v.type))
+    .filter((v) => v.iso_639_1 === lingua || v.iso_639_1 === 'en')
     .sort((a, b) => peso(a) - peso(b))[0];
   return scelto ? `https://www.youtube.com/watch?v=${scelto.key}` : null;
 }
 
+/** Senza un trailer adatto su TMDB: la ricerca su YouTube col titolo originale. */
+const cercaTrailer = (d) =>
+  d.original_title
+    ? `https://www.youtube.com/results?search_query=${encodeURIComponent(`${d.original_title} ${(d.release_date || '').slice(0, 4)} trailer ${d.original_language === 'it' ? 'ufficiale' : 'original'}`)}`
+    : null;
+
 export function leggiTmdb(d) {
   return {
+    lingua: d.original_language || null,
     plot: d.overview?.trim() || null,
     director: (d.credits?.crew || []).filter((p) => p.job === 'Director').map((p) => p.name).slice(0, 2).join(', ') || null,
     runtime: d.runtime > 0 ? d.runtime : null,
     backdrop: d.backdrop_path ? `https://image.tmdb.org/t/p/w780${d.backdrop_path}` : null,
-    trailer: scegliTrailer(d.videos?.results),
+    trailer: scegliTrailer(d.videos?.results, d.original_language) || cercaTrailer(d),
   };
 }
 
@@ -215,11 +226,15 @@ export async function aggiornaSchede(film, { tmdbKey, leggiJson, leggiTesto, pul
   for (const f of film) {
     const voce = (cache[f.id] ||= {});
     const tmdbId = /^tmdb-(\d+)$/.exec(f.id)?.[1];
-    if (!tmdbKey || !tmdbId || (voce.tmdb?.il && giorniDa(voce.tmdb.il) < GIORNI_TMDB)) continue;
+    if (!tmdbKey || !tmdbId || (voce.tmdb?.lingua !== undefined && giorniDa(voce.tmdb.il) < GIORNI_TMDB)) continue;
     try {
       const d = await leggiJson(
         `${TMDB}/movie/${tmdbId}?api_key=${tmdbKey}&language=it-IT&append_to_response=videos,credits&include_video_language=it,en`,
       );
+      if (d.original_language && !['it', 'en'].includes(d.original_language)) {
+        const altri = await leggiJson(`${TMDB}/movie/${tmdbId}/videos?api_key=${tmdbKey}&language=${d.original_language}`);
+        d.videos = { results: [...(d.videos?.results || []), ...(altri.results || [])] };
+      }
       voce.tmdb = { ...leggiTmdb(d), il: new Date().toISOString() };
     } catch (err) {
       avvisi.push(`Scheda "${f.title}": TMDB ${err.message}`);
