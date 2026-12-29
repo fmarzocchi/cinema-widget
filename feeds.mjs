@@ -3,11 +3,12 @@
  *
  * Recupera la programmazione di tre sale e scrive in docs/:
  *   cinema.json      tutte e tre le sale insieme: è il file che legge il widget
+ *   schede.json      trama, trailer, critica, pubblico e recensioni (app; vedi schede.mjs)
  *   porta.json       UCI Cinemas Porta di Roma   (API JSON del sito UCI)
  *   troisi.json      Cinema Troisi               (pagina settimanale Liveticket)
  *   andromeda.json   Multisala Andromeda         (schede film 18tickets)
  *
- * Nessuna libreria da installare: gira con Node 22 così com'è.
+ * Gira con Node 22; l'unica libreria (@anthropic-ai/sdk) serve alle schede ed è facoltativa.
  * Se una sala non risponde, il suo feed precedente resta pubblicato e l'HTML
  * ricevuto finisce in debug/ per capire cosa è cambiato.
  */
@@ -18,6 +19,7 @@ import { dirname, join } from 'node:path';
 import { createGunzip } from 'node:zlib';
 import { Readable } from 'node:stream';
 import { createInterface } from 'node:readline';
+import { aggiornaSchede } from './schede.mjs';
 
 const ROOT = dirname(fileURLToPath(import.meta.url));
 const DOCS = join(ROOT, 'docs');
@@ -282,6 +284,9 @@ function meta(html, prop) {
 const UCI_API =
   'https://myuci---uci-backend-production-nfluwp7wga-oc.a.run.app/api/theatres/uci-cinemas-porta-di-roma-roma/programming/';
 
+/** Pagina d'acquisto di un singolo spettacolo ("/movies/<film>/acquista/…"), verificata il 29/12/2026. */
+const linkUci = (percorso) => (/^\/[^/]/.test(String(percorso || '')) ? `https://ucicinemas.it${percorso}` : null);
+
 function uciProiezioni(film, data) {
   const out = [];
   for (const gruppo of film.screens || []) {
@@ -300,7 +305,7 @@ function uciProiezioni(film, data) {
           if (!/^\d{2}:\d{2}$/.test(ora)) continue;
           const tipo = Array.isArray(p.screen_type) ? p.screen_type[0] : p.screen_type;
           const tags = unisciEtichette(etichetteFormato(formato, v.screen?.name, p.room, tipo), vo ? ['VO'] : [], etichetteTitolo(film.title));
-          out.push({ data, ora, sala: nomeSala(p.room || v.screen?.name || formato), tags });
+          out.push({ data, ora, sala: nomeSala(p.room || v.screen?.name || formato), tags, link: linkUci(p.cart_link) });
         }
       }
     }
@@ -434,15 +439,17 @@ export function leggiTroisi(html, inizioSettimana) {
     const proiezioni = [];
     const tags = etichetteTitolo(titolo);
     for (const riga of righe.slice(1)) {
-      const testi = celle(riga).map((c) => senzaTag(c));
+      const caselle = celle(riga);
+      const testi = caselle.map((c) => senzaTag(c));
       for (const [indice, data] of colonne) {
         if (!data || indice >= testi.length) continue;
+        const acquisti = acquistiTroisi(caselle[indice]);
         for (const ora of orariIn(testi[indice])) {
           if (oraVera && ora === '23:59') {
             const dopoMezzanotte = Number(oraVera.slice(0, 2)) < 6;
-            proiezioni.push({ data: dopoMezzanotte ? piuGiorni(data, 1) : data, ora: oraVera, sala: null, tags });
+            proiezioni.push({ data: dopoMezzanotte ? piuGiorni(data, 1) : data, ora: oraVera, sala: null, tags, link: acquisti.get(ora) || null });
           } else {
-            proiezioni.push({ data, ora, sala: null, tags });
+            proiezioni.push({ data, ora, sala: null, tags, link: acquisti.get(ora) || null });
           }
         }
       }
@@ -463,6 +470,17 @@ export function leggiTroisi(html, inizioSettimana) {
   }
 
   return { film: [...film.values()], intestazioneTrovata };
+}
+
+/** Orario -> pagina d'acquisto Liveticket, dai link di una casella della tabella. */
+export function acquistiTroisi(casella) {
+  const out = new Map();
+  for (const a of String(casella).matchAll(/<a\b[^>]*href=["'][^"']*evento\.aspx\?Id=(\d+)[^"']*["'][^>]*>([\s\S]*?)<\/a>/gi)) {
+    for (const ora of orariIn(senzaTag(a[2]))) {
+      if (!out.has(ora)) out.set(ora, `https://www.liveticket.it/evento.aspx?Id=${a[1]}&InstantBuy=1`);
+    }
+  }
+  return out;
 }
 
 async function scaricaTroisi(oggi) {
@@ -500,6 +518,19 @@ export function leggiLinkAndromeda(html) {
   return [...trovati.entries()].map(([id, titolo]) => ({ id, titolo, url: `${ANDROMEDA_BASE}/film/${id}` }));
 }
 
+/** "data|orario" -> pagina dello spettacolo già selezionato (…/film/<film>/<proiezione>). */
+export function acquistiAndromeda(html, url) {
+  const out = new Map();
+  for (const [a] of String(html).matchAll(/<a\b[^>]*film-projection[^>]*>/gi)) {
+    const quando = /data-date-extended=["'][^"']*?(\d{1,2}\/\d{1,2}\/\d{4}) ore (\d{1,2}:\d{2})/i.exec(a);
+    const id = /\sdata-id=["']([\w-]+)["']/i.exec(a)?.[1];
+    if (!quando || !id) continue;
+    const chiave = `${dataItaISO(quando[1])}|${orario(quando[2])}`;
+    if (!out.has(chiave)) out.set(chiave, `${url}/${id}`);
+  }
+  return out;
+}
+
 export function leggiSchedaAndromeda(html, { titolo: ripiego, url }) {
   const candidati = [
     meta(html, 'og:title'),
@@ -514,6 +545,7 @@ export function leggiSchedaAndromeda(html, { titolo: ripiego, url }) {
   const poster = ogImage ? assoluto(ogImage, ANDROMEDA_BASE) : null;
 
   const proiezioni = [];
+  const acquisti = acquistiAndromeda(html, url);
   let dataCorrente = null;
   for (const m of senzaTag(html).matchAll(DATA_O_ORA)) {
     if (m[1]) {
@@ -524,10 +556,12 @@ export function leggiSchedaAndromeda(html, { titolo: ripiego, url }) {
     const [h, min] = m[2].split(':').map(Number);
     if (h < PRIMA_ORA_PLAUSIBILE) continue;
     const sala = m[3] ? m[3].replace(/\s+/g, ' ').trim() : null;
+    const ora = `${String(h).padStart(2, '0')}:${String(min).padStart(2, '0')}`;
     proiezioni.push({
       data: dataCorrente,
-      ora: `${String(h).padStart(2, '0')}:${String(min).padStart(2, '0')}`,
+      ora,
       sala,
+      link: acquisti.get(`${dataCorrente}|${ora}`) || null,
       tags: unisciEtichette(etichetteTitolo(titolo), etichetteFormato(sala)),
     });
   }
@@ -1036,6 +1070,9 @@ export function titoliMigliori(elenchiDiFilm) {
   return migliori;
 }
 
+/** Identificativo del film, uguale nelle tre sale: collega cinema.json a schede.json. */
+export const idFilm = (titolo, info) => (info?.esatto && info.id ? `tmdb-${info.id}` : chiaveTitolo(titolo));
+
 function titoloDaMostrare(raw, info, titoli) {
   // Il titolo di TMDB solo se l'abbinamento è esatto: "Avengers: Endgame Extra" resta com'è.
   const tmdb = info?.esatto ? info.titolo : null;
@@ -1116,12 +1153,13 @@ export function costruisciFeed(film, { oggi, info = new Map(), titoli = new Map(
   for (const f of unisciDoppioni(film)) {
     const grezzo = {};
     const speciali = {};
-    for (const { data, ora, tags } of f.proiezioni) {
+    for (const { data, ora, tags, link } of f.proiezioni) {
       if (!ammesse.has(data)) continue;
       (grezzo[data] ||= []).push(ora);
       // Stesso orario e stesse etichette = un solo spettacolo (sale diverse o doppie schede).
       const chiave = `${ora}|${(tags || []).join(',')}`;
-      (speciali[data] ||= new Map()).set(chiave, { time: ora, tags: tags || [] });
+      const delGiorno = (speciali[data] ||= new Map());
+      if (!delGiorno.get(chiave)?.url) delGiorno.set(chiave, { time: ora, tags: tags || [], url: link || null });
     }
     // Giorni in ordine di data e orari in ordine crescente: il widget può fidarsi del primo.
     const date = Object.keys(grezzo).sort();
@@ -1145,6 +1183,7 @@ export function costruisciFeed(film, { oggi, info = new Map(), titoli = new Map(
     const poster = dati?.esatto ? dati.poster || f.poster : f.poster || dati?.poster;
 
     voci.push({
+      id: idFilm(f.titolo, dati),
       title: titoloDaMostrare(f.titolo, dati, titoli),
       poster: poster || null,
       rating,
@@ -1340,6 +1379,21 @@ async function main() {
     feeds,
     warnings: avvisi,
   };
+
+  // Trama, trailer, critica, pubblico e recensioni: il file delle schede film dell'app.
+  // Un problema qui non deve mai fermare la programmazione.
+  try {
+    const film = new Map();
+    for (const v of Object.values(perSala).flat()) {
+      if (v.id && !film.has(v.id)) film.set(v.id, v);
+    }
+    const r = await aggiornaSchede([...film.values()], { tmdbKey: process.env.TMDB_API_KEY, leggiJson: fetchJson, leggiTesto: fetchText, pulisci: senzaTag });
+    await writeFile(join(DOCS, 'schede.json'), `${JSON.stringify({ updatedAt: stato.updatedAt, films: r.schede })}\n`, 'utf8');
+    stato.sheets = r.riepilogo;
+    avvisi.push(...r.avvisi);
+  } catch (err) {
+    avvisi.push(`Schede film: ${err.message}`);
+  }
 
   // Il file che legge il widget: tutte e tre le sale in una sola richiesta.
   const cinema = { updatedAt: stato.updatedAt, cinemas: perSala };

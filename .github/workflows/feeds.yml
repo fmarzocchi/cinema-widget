@@ -20,7 +20,7 @@ concurrency:
 jobs:
   aggiorna:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v5
 
@@ -28,9 +28,16 @@ jobs:
         with:
           node-version: '22'
 
+      # Serve solo alle schede film: se non riesce, la programmazione esce lo stesso.
+      - name: Installa la libreria per le schede
+        run: npm ci
+        continue-on-error: true
+
       - name: Scarica la programmazione delle tre sale
         env:
           TMDB_API_KEY: ${{ secrets.TMDB_API_KEY }}
+          # Facoltativa: critica, pubblico e recensioni nelle schede dell'app.
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           FEED_BASE_URL: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}
           RATING_SCALE: '10'
         run: node feeds.mjs

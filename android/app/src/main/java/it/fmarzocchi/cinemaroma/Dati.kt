@@ -1,0 +1,185 @@
+package it.fmarzocchi.cinemaroma
+
+import org.json.JSONArray
+import org.json.JSONObject
+import java.time.Instant
+import java.time.LocalDate
+import java.time.LocalDateTime
+import java.time.LocalTime
+import java.time.ZoneId
+import java.time.format.DateTimeFormatter
+import java.time.format.TextStyle
+import java.time.temporal.ChronoUnit
+import java.util.Locale
+
+val ROMA: ZoneId = ZoneId.of("Europe/Rome")
+
+/** Le tre sale sono fisse. */
+enum class Sala(val chiave: String, val nome: String, val sigla: String) {
+    PORTA("porta", "Porta di Roma", "PORTA"),
+    TROISI("troisi", "Troisi", "TROISI"),
+    ANDROMEDA("andromeda", "Andromeda", "ANDROM"),
+}
+
+enum class Ordine(val nome: String) {
+    SMART("Smart"), VOTO("Voto"), USCITA("Uscita");
+
+    fun dopo() = entries[(ordinal + 1) % entries.size]
+}
+
+data class Spettacolo(val ora: String, val etichetta: String?, val link: String?)
+
+data class Film(
+    val id: String,
+    val titolo: String,
+    val locandina: String?,
+    val voto: Double?,
+    val voti: Map<String, Double>,
+    val uscita: LocalDate?,
+    val spettacoli: Map<LocalDate, List<Spettacolo>>,
+    val smart: Map<LocalDate, Int>,
+) {
+    /** Gli spettacoli di quel giorno non ancora iniziati. */
+    fun futuri(giorno: LocalDate, adesso: LocalDateTime): List<Spettacolo> = when {
+        giorno < adesso.toLocalDate() -> emptyList()
+        giorno > adesso.toLocalDate() -> spettacoli[giorno].orEmpty()
+        else -> {
+            val ora = adesso.toLocalTime().format(ORA)
+            spettacoli[giorno].orEmpty().filter { it.ora >= ora }
+        }
+    }
+}
+
+data class Recensione(val testata: String, val testo: String, val link: String)
+
+data class Scheda(
+    val trama: String?,
+    val regista: String?,
+    val durata: Int?,
+    val immagine: String?,
+    val trailer: String?,
+    val critica: String?,
+    val pubblico: String?,
+    val recensioni: List<Recensione>,
+    val ia: Boolean,
+)
+
+data class Programma(
+    val aggiornato: Instant?,
+    val sale: Map<Sala, List<Film>>,
+    val schede: Map<String, Scheda>,
+) {
+    fun giorni(adesso: LocalDateTime, scelte: Collection<Sala> = Sala.entries): List<LocalDate> =
+        scelte.flatMap { sale[it].orEmpty() }
+            .flatMap { f -> f.spettacoli.keys.filter { f.futuri(it, adesso).isNotEmpty() } }
+            .distinct().sorted()
+
+    fun elenco(sala: Sala, giorno: LocalDate, ordine: Ordine, adesso: LocalDateTime): List<Film> {
+        val perVoto = compareByDescending<Film> { it.voto ?: -1.0 }
+        val perUscita = compareByDescending<Film> { it.uscita ?: LocalDate.MIN }
+        val criterio = when (ordine) {
+            Ordine.SMART -> compareByDescending<Film> { it.smart[giorno] ?: 0 }.then(perVoto)
+            Ordine.VOTO -> perVoto.then(perUscita)
+            Ordine.USCITA -> perUscita.then(perVoto)
+        }
+        return sale[sala].orEmpty().filter { it.futuri(giorno, adesso).isNotEmpty() }.sortedWith(criterio.thenBy { it.titolo })
+    }
+
+    fun film(id: String): Film? = sale.values.flatten().firstOrNull { it.id == id }
+    fun film(id: String, sala: Sala): Film? = sale[sala].orEmpty().firstOrNull { it.id == id }
+}
+
+/* ------------------------------------------------------------- lettura -- */
+
+private fun JSONObject.testo(k: String): String? = if (isNull(k)) null else optString(k).trim().ifEmpty { null }
+private fun JSONObject.web(k: String): String? = testo(k)?.takeIf { it.startsWith("https://") }
+private fun JSONArray?.oggetti(): List<JSONObject> = if (this == null) emptyList() else (0 until length()).mapNotNull { optJSONObject(it) }
+private fun data(s: String?): LocalDate? = runCatching { LocalDate.parse(s) }.getOrNull()
+
+private fun leggiFilm(o: JSONObject): Film? {
+    val titolo = o.testo("title") ?: return null
+    val linkFilm = o.web("url")
+    val spettacoli = o.optJSONObject("shows")?.let { s ->
+        s.keys().asSequence().mapNotNull { k ->
+            data(k)?.let { g ->
+                g to s.optJSONArray(k).oggetti().mapNotNull { x ->
+                    val ora = x.testo("time") ?: return@mapNotNull null
+                    // Senza la pagina dello spettacolo si apre quella del film nel sito del cinema.
+                    Spettacolo(ora, x.optJSONArray("tags")?.optString(0)?.ifEmpty { null }, x.web("url") ?: linkFilm)
+                }
+            }
+        }.toMap()
+    }.orEmpty()
+    val voti = o.optJSONObject("ratings")
+    return Film(
+        id = o.testo("id") ?: titolo.lowercase(Locale.ITALY),
+        titolo = titolo,
+        locandina = o.web("poster"),
+        voto = o.optDouble("rating").takeIf { it > 0 },
+        voti = voti?.keys()?.asSequence()?.associateWith { voti.optDouble(it) }?.filterValues { it > 0 }.orEmpty(),
+        uscita = data(o.testo("releaseDate")),
+        spettacoli = spettacoli,
+        smart = o.optJSONObject("smart")?.let { s ->
+            s.keys().asSequence().mapNotNull { k -> data(k)?.let { it to s.optInt(k) } }.toMap()
+        }.orEmpty(),
+    )
+}
+
+fun leggiProgramma(cinema: String, schede: String?): Programma {
+    val radice = JSONObject(cinema)
+    val sale = radice.getJSONObject("cinemas")
+    val dettagli = schede?.let { runCatching { JSONObject(it).getJSONObject("films") }.getOrNull() }
+    return Programma(
+        aggiornato = runCatching { Instant.parse(radice.getString("updatedAt")) }.getOrNull(),
+        sale = Sala.entries.associateWith { sale.optJSONArray(it.chiave).oggetti().mapNotNull(::leggiFilm) },
+        schede = dettagli?.keys()?.asSequence()?.mapNotNull { id ->
+            dettagli.optJSONObject(id)?.let { o ->
+                id to Scheda(
+                    trama = o.testo("plot"),
+                    regista = o.testo("director"),
+                    durata = o.optInt("runtime").takeIf { it > 0 },
+                    immagine = o.web("backdrop"),
+                    trailer = o.web("trailer"),
+                    critica = o.testo("critic"),
+                    pubblico = o.testo("audience"),
+                    recensioni = o.optJSONArray("reviews").oggetti().mapNotNull { r ->
+                        Recensione(r.testo("source") ?: return@mapNotNull null, r.testo("quote") ?: return@mapNotNull null, r.web("url") ?: return@mapNotNull null)
+                    },
+                    ia = o.optBoolean("ai"),
+                )
+            }
+        }?.toMap().orEmpty(),
+    )
+}
+
+/* --------------------------------------------------------------- testi -- */
+
+val ORA: DateTimeFormatter = DateTimeFormatter.ofPattern("HH:mm")
+
+fun adessoRoma(): LocalDateTime = LocalDateTime.now(ROMA)
+
+fun Double?.voto(): String = if (this == null) "n.a." else String.format(Locale.ITALY, "%.1f", this)
+
+fun nomeGiorno(g: LocalDate, oggi: LocalDate): String = when (ChronoUnit.DAYS.between(oggi, g)) {
+    0L -> "Oggi"
+    1L -> "Domani"
+    in 2L..6L -> g.dayOfWeek.getDisplayName(TextStyle.FULL, Locale.ITALY).replaceFirstChar { it.uppercase() }
+    else -> g.format(DateTimeFormatter.ofPattern("d MMM", Locale.ITALY))
+}
+
+/** "da 13 giorni" per i film usciti da poco; niente per i classici. */
+fun daQuando(uscita: LocalDate?, oggi: LocalDate): String? {
+    val giorni = ChronoUnit.DAYS.between(uscita ?: return null, oggi)
+    return when {
+        giorni < 0 -> "anteprima"
+        giorni == 0L -> "esce oggi"
+        giorni == 1L -> "da 1 giorno"
+        giorni <= 60 -> "da $giorni giorni"
+        else -> null
+    }
+}
+
+fun oraAggiornamento(i: Instant?): String? = i?.atZone(ROMA)?.let {
+    val giorno = if (it.toLocalDate() == LocalDate.now(ROMA)) "" else it.format(DateTimeFormatter.ofPattern("d MMM", Locale.ITALY)) + " "
+    "aggiornato $giorno" + "alle " + it.format(ORA)
+}

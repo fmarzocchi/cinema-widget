@@ -1,0 +1,24 @@
+{
+  "tmdb-1170608": {
+    "tmdb": {
+      "plot": "Paul Atreides è diventato Imperatore dell’universo. Ma il suo dominio è minacciato dai numerosi nemici.",
+      "director": "Denis Villeneuve",
+      "runtime": 150,
+      "backdrop": "https://image.tmdb.org/t/p/w780/Ab0xvjvnZIbqKUItfX08jf1qH17.jpg",
+      "trailer": "https://www.youtube.com/watch?v=BlAyKxScwyk",
+      "il": "2026-12-29T15:00:00.000Z"
+    },
+    "ia": {
+      "plot": "Paul Atreides è diventato Imperatore. Governare però è più difficile che conquistare: i nemici aumentano e attorno al trono si prepara una congiura.",
+      "critic": "Convincono la regia, le immagini e il suono. La scrittura e il ritmo dividono.",
+      "audience": "Più convinto della critica: 7,8 su IMDb e 8 su Letterboxd.",
+      "reviews": [
+        { "source": "Daruma View", "quote": "una chiusura dignitosa, a tratti magnifica da vedere e da sentire", "url": "https://darumaview.it/2026/dune-parte-tre-recensione-film" },
+        { "source": "Moviestruckers", "quote": "un film che sembra divertirsi moltissimo con il proprio mondo", "url": "https://www.moviestruckers.it/recensioni/dune-parte-tre-recensione-film-denis-villeneuve/" },
+        { "source": "Cinemando", "quote": "Denis Villeneuve finisce per smarrire proprio ciò che rendeva Messia di Dune un'opera tanto complessa e controversa", "url": "https://cinemando.blog/2026/12/18/dune-parte-3-recensione-film/" }
+      ],
+      "tentativi": 1,
+      "il": "2026-12-29T15:00:00.000Z"
+    }
+  }
+}
