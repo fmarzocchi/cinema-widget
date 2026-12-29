@@ -1,6 +1,6 @@
 # cinema-widget
 
-Programmazione di tre sale di Roma, per l'app Android "In sala" (cartella `android/`) e per il vecchio widget di Nothing OS (Essential Apps).
+Programmazione di tre sale di Roma, per l'app Android "Front Row" (cartella `android/`) e per il vecchio widget di Nothing OS (Essential Apps).
 
 | Sala | Fonte |
 | --- | --- |

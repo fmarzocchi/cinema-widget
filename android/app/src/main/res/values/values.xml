@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app">In sala</string>
+    <string name="app">Front Row</string>
     <string name="widget_descrizione">I film di Porta di Roma, Troisi e Andromeda</string>
     <style name="Tema" parent="android:Theme.Material.NoActionBar">
         <item name="android:windowBackground">@android:color/black</item>
