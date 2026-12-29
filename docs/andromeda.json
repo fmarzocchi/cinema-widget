@@ -229,10 +229,10 @@
   {
     "title": "Succederà questa notte",
     "poster": "https://image.tmdb.org/t/p/w185/z4WYphWimZ6bjWnaHBRKXeggSp6.jpg",
-    "rating": 5.9,
+    "rating": 6,
     "ratings": {
       "letterboxd": 6.2,
-      "imdb": 6.4,
+      "imdb": 6.5,
       "metacritic": null,
       "mubi": 5.2
     },
@@ -258,7 +258,7 @@
     "vo": false,
     "url": "https://roma.andromeda.18tickets.it/film/95624",
     "smart": {
-      "2026-12-29": 29
+      "2026-12-29": 30
     },
     "rankUscita": 9,
     "rankVoto": 5
