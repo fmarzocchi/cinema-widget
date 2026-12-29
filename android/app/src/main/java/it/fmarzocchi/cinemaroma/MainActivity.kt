@@ -4,11 +4,24 @@ import android.content.Intent
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.SystemBarStyle
-import androidx.activity.compose.BackHandler
+import androidx.activity.compose.PredictiveBackHandler
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
+import androidx.compose.animation.AnimatedContent
+import androidx.compose.animation.ExperimentalSharedTransitionApi
+import androidx.compose.animation.SharedTransitionLayout
+import androidx.compose.animation.SharedTransitionScope
+import androidx.compose.animation.core.SeekableTransitionState
+import androidx.compose.animation.core.rememberTransition
+import androidx.compose.animation.core.spring
+import androidx.compose.animation.core.tween
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.background
-import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.pager.rememberPagerState
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.ui.unit.dp
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.lazy.grid.LazyGridState
 import androidx.compose.foundation.lazy.grid.rememberLazyGridState
@@ -60,6 +73,7 @@ class MainActivity : ComponentActivity() {
     }
 }
 
+@OptIn(ExperimentalSharedTransitionApi::class)
 @Composable
 private fun App(richiesta: Richiesta?, consumata: () -> Unit) {
     val contesto = LocalContext.current
@@ -69,11 +83,11 @@ private fun App(richiesta: Richiesta?, consumata: () -> Unit) {
     var carica by remember { mutableStateOf(false) }
     var adesso by remember { mutableStateOf(adessoRoma()) }
 
-    var sala by rememberSaveable { mutableStateOf(Sala.PORTA) }
+    val pagine = rememberPagerState { Sala.entries.size }
     var ordine by rememberSaveable { mutableStateOf(Ordine.SMART) }
     var giorno by rememberSaveable { mutableStateOf<LocalDate?>(null) }
     var aperto by rememberSaveable { mutableStateOf<String?>(null) }
-    val elenco: LazyGridState = rememberLazyGridState()
+    val griglie: List<LazyGridState> = Sala.entries.map { rememberLazyGridState() }
 
     fun aggiorna() {
         if (carica) return
@@ -104,24 +118,52 @@ private fun App(richiesta: Richiesta?, consumata: () -> Unit) {
     // Gli orari passati spariscono anche se l'app resta aperta.
     LaunchedEffect(Unit) { while (true) { delay(60_000); adesso = adessoRoma() } }
     LaunchedEffect(richiesta) {
-        richiesta?.let { sala = it.sala; giorno = it.giorno; aperto = it.film; consumata() }
+        richiesta?.let { pagine.scrollToPage(it.sala.ordinal); giorno = it.giorno; aperto = it.film; consumata() }
     }
 
-    Box(Modifier.fillMaxSize().background(Color.Black)) {
-        val p = programma
-        val film = aperto?.let { id -> p?.film(id) }
-        if (p != null && film != null) {
-            BackHandler { aperto = null }
-            PaginaScheda(p, film, giorno, adesso) { aperto = null }
-        } else {
-            PaginaElenco(
-                p, sala, ordine, giorno, adesso, carica, errore, elenco,
-                scegliSala = { sala = it; ambito.launch { elenco.scrollToItem(0) } },
-                scegliOrdine = { ordine = ordine.dopo(); ambito.launch { elenco.scrollToItem(0) } },
-                scegliGiorno = { giorno = it; ambito.launch { elenco.scrollToItem(0) } },
-                aggiorna = ::aggiorna,
-                apri = { f, g -> giorno = g; aperto = f.id },
-            )
+    // La scheda aperta. Il gesto "indietro" la accompagna col dito, poi la chiude o la riporta su.
+    val mostrato = aperto?.takeIf { programma?.film(it) != null }
+    val passaggio = remember { SeekableTransitionState(mostrato) }
+    LaunchedEffect(mostrato) { passaggio.animateTo(mostrato) }
+    PredictiveBackHandler(mostrato != null) { gesto ->
+        try {
+            gesto.collect { passaggio.seekTo(it.progress * 0.4f, targetState = null) }
+            aperto = null
+        } catch (e: CancellationException) {
+            ambito.launch { passaggio.animateTo(mostrato) }
+            throw e
+        }
+    }
+
+    SharedTransitionLayout(Modifier.fillMaxSize().background(Color.Black)) {
+        rememberTransition(passaggio, "pagina").AnimatedContent(
+            transitionSpec = { fadeIn(tween(260, 60)) togetherWith fadeOut(tween(200)) },
+        ) { id ->
+            val p = programma
+            val film = id?.let { p?.film(it) }
+            // La locandina toccata diventa l'immagine in testa alla scheda, e viceversa.
+            val condivisa: @Composable (Sala, String) -> Modifier = { sala, chiave ->
+                Modifier.sharedBounds(
+                    rememberSharedContentState("${sala.name}/$chiave"), this@AnimatedContent,
+                    enter = fadeIn(tween(240)), exit = fadeOut(tween(240)),
+                    boundsTransform = { _, _ -> spring(0.86f, 340f) },
+                    resizeMode = SharedTransitionScope.ResizeMode.RemeasureToBounds,
+                    clipInOverlayDuringTransition = OverlayClip(RoundedCornerShape(12.dp)),
+                )
+            }
+            if (p != null && film != null) {
+                PaginaScheda(p, film, giorno, adesso, condivisa(Sala.entries[pagine.currentPage], film.id)) { aperto = null }
+            } else {
+                fun daCapo() { ambito.launch { griglie[pagine.currentPage].animateScrollToItem(0) } }
+                PaginaElenco(
+                    p, pagine, griglie, ordine, giorno, adesso, carica, errore,
+                    scegliOrdine = { ordine = ordine.dopo(); daCapo() },
+                    scegliGiorno = { giorno = it; daCapo() },
+                    aggiorna = ::aggiorna,
+                    condivisa = { sala, f -> condivisa(sala, f.id) },
+                    apri = { f, _, g -> giorno = g; aperto = f.id },
+                )
+            }
         }
     }
 }

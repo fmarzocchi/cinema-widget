@@ -4,8 +4,6 @@ import android.content.ActivityNotFoundException
 import android.widget.Toast
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
-import androidx.compose.foundation.border
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.grid.GridCells
@@ -14,11 +12,8 @@ import androidx.compose.foundation.lazy.grid.LazyGridItemSpanScope
 import androidx.compose.foundation.lazy.grid.LazyGridState
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.items
-import androidx.compose.foundation.selection.selectable
 import androidx.compose.ui.semantics.onClick
 import androidx.compose.ui.semantics.role
-import androidx.compose.foundation.lazy.LazyRow
-import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
@@ -57,6 +52,47 @@ import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.em
 import androidx.compose.ui.unit.sp
+import androidx.compose.animation.AnimatedContent
+import androidx.compose.animation.SizeTransform
+import androidx.compose.animation.animateColorAsState
+import androidx.compose.animation.core.animateDpAsState
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.spring
+import androidx.compose.animation.core.tween
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.slideInHorizontally
+import androidx.compose.animation.slideInVertically
+import androidx.compose.animation.slideOutHorizontally
+import androidx.compose.animation.slideOutVertically
+import androidx.compose.animation.togetherWith
+import androidx.compose.foundation.lazy.grid.itemsIndexed
+import androidx.compose.foundation.pager.HorizontalPager
+import androidx.compose.foundation.pager.PagerState
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.material3.pulltorefresh.PullToRefreshDefaults
+import androidx.compose.material3.pulltorefresh.rememberPullToRefreshState
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.derivedStateOf
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.snapshotFlow
+import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.TransformOrigin
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.graphics.lerp
+import androidx.compose.ui.hapticfeedback.HapticFeedbackType
+import androidx.compose.ui.layout.Layout
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalHapticFeedback
+import androidx.compose.ui.semantics.selected
+import androidx.compose.ui.unit.Constraints
+import androidx.compose.ui.unit.IntOffset
+import kotlinx.coroutines.flow.drop
+import kotlinx.coroutines.launch
+import kotlin.math.abs
+import kotlin.math.roundToInt
 import coil.compose.AsyncImage
 import java.time.LocalDate
 import java.time.LocalDateTime
@@ -70,6 +106,7 @@ private val Carta = Color(0xFF1B1B1C)
 private val Tasto = Color(0xFF262628)
 private val Tenue = Color(0xFF97979D)
 private val Chiaro = Color(0xFFD6D6DB)
+private val Punto = Color(0xFFE5202B)
 private val Rosso = Color(0xFFFF5A62)
 
 @Composable
@@ -124,7 +161,7 @@ private fun Orario(s: Spettacolo, misura: TextUnit) = Row {
 /** Pillola bassa (34 dp) dentro un'area da toccare di 44 dp. */
 @Composable
 private fun Pillola(testo: String, scelta: Boolean, tocca: () -> Unit) = Box(
-    Modifier.height(44.dp).clip(RoundedCornerShape(22.dp)).selectable(scelta, role = Role.Tab, onClick = tocca),
+    Modifier.height(44.dp).premi(tocca = tocca),
     contentAlignment = Alignment.Center,
 ) {
     Box(
@@ -135,76 +172,222 @@ private fun Pillola(testo: String, scelta: Boolean, tocca: () -> Unit) = Box(
 
 /* -------------------------------------------------------------- elenco -- */
 
+private val TITOLI = 60.dp
+private val DATE = 66.dp
+private val RACCOLTA = 13.dp // quanto si accorcia l'intestazione scorrendo
+private const val PICCOLO = 0.6f
+private val Spento = Color(0xFF6E6E74)
+
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun PaginaElenco(
-    programma: Programma?, sala: Sala, ordine: Ordine, giorno: LocalDate?, adesso: LocalDateTime,
-    carica: Boolean, errore: Boolean, stato: LazyGridState,
-    scegliSala: (Sala) -> Unit, scegliOrdine: () -> Unit, scegliGiorno: (LocalDate) -> Unit,
-    aggiorna: () -> Unit, apri: (Film, LocalDate) -> Unit,
+    programma: Programma?, pagine: PagerState, griglie: List<LazyGridState>, ordine: Ordine, giorno: LocalDate?, adesso: LocalDateTime,
+    carica: Boolean, errore: Boolean,
+    scegliOrdine: () -> Unit, scegliGiorno: (LocalDate) -> Unit, aggiorna: () -> Unit,
+    condivisa: @Composable (Sala, Film) -> Modifier = { _, _ -> Modifier },
+    apri: (Film, Sala, LocalDate) -> Unit,
 ) {
     val oggi = adesso.toLocalDate()
-    val giorni = programma?.giorni(adesso, listOf(sala)).orEmpty()
+    val giorni = programma?.giorni(adesso).orEmpty()
     val scelto = giorno?.takeIf { it in giorni } ?: giorni.firstOrNull()
+    val ambito = rememberCoroutineScope()
+    val tatto = LocalHapticFeedback.current
+    val ingresso = rememberCascata(programma != null, salta = true)
 
-    Column(Modifier.fillMaxSize().statusBarsPadding()) {
-        LazyRow(Modifier.padding(top = 8.dp), contentPadding = PaddingValues(horizontal = 16.dp), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-            items(Sala.entries) { s -> Pillola(s.nome, s == sala) { scegliSala(s) } }
-        }
-        Row(Modifier.fillMaxWidth().padding(end = 16.dp), verticalAlignment = Alignment.CenterVertically) {
-            LazyRow(Modifier.weight(1f), contentPadding = PaddingValues(horizontal = 8.dp)) {
-                items(giorni) { g ->
-                    Box(
-                        Modifier.height(44.dp).clip(RoundedCornerShape(12.dp)).selectable(g == scelto, role = Role.Tab) { scegliGiorno(g) }.padding(horizontal = 9.dp),
-                        contentAlignment = Alignment.Center,
-                    ) { Corpo(nomeGiorno(g, oggi), 14.sp, if (g == scelto) Color.White else Tenue, peso = FontWeight.Medium, righe = 1) }
-                }
-            }
-            Box(
-                Modifier.height(44.dp).clip(RoundedCornerShape(12.dp)).clickable(role = Role.Button, onClickLabel = "Cambia ordine", onClick = scegliOrdine).padding(start = 8.dp),
-                contentAlignment = Alignment.Center,
-            ) {
-                Box(Modifier.border(1.dp, Color(0xFF66666B), RoundedCornerShape(6.dp)).padding(horizontal = 9.dp, vertical = 3.dp)) {
-                    Corpo(ordine.nome, 12.sp, Tenue, righe = 1)
-                }
-            }
-        }
+    val corsa = with(LocalDensity.current) { 90.dp.toPx() }
+    val scorso by remember { derivedStateOf { griglie[pagine.currentPage].let { if (it.firstVisibleItemIndex > 0) 1f else (it.firstVisibleItemScrollOffset / corsa).coerceIn(0f, 1f) } } }
+    val raccolta by animateFloatAsState(scorso, spring(stiffness = 900f), label = "intestazione")
+    val alto = WindowInsets.statusBars.asPaddingValues().calculateTopPadding() + 10.dp + TITOLI + DATE
 
-        PullToRefreshBox(carica, aggiorna, Modifier.weight(1f).fillMaxWidth()) {
-            val film = if (programma != null && scelto != null) programma.elenco(sala, scelto, ordine, adesso) else emptyList()
-            val intera: LazyGridItemSpanScope.() -> GridItemSpan = { GridItemSpan(maxLineSpan) }
-            LazyVerticalGrid(
-                GridCells.Adaptive(104.dp), Modifier.fillMaxSize(), stato,
-                contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 6.dp, bottom = 24.dp + WindowInsets.navigationBars.asPaddingValues().calculateBottomPadding()),
-                verticalArrangement = Arrangement.spacedBy(18.dp), horizontalArrangement = Arrangement.spacedBy(10.dp),
-            ) {
-                if (errore) item("errore", intera) {
-                    Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(14.dp)).background(Carta).clickable(onClick = aggiorna).padding(14.dp)) {
-                        Corpo(if (programma == null) "Non riesco a scaricare i film" else "Dati non aggiornati", colore = Color.White, peso = FontWeight.Medium)
-                        Corpo("Controlla la connessione, poi tocca qui per riprovare.", 13.sp, Tenue)
+    // Un colpetto al dito ogni volta che cambia cinema, anche sfogliando.
+    LaunchedEffect(pagine) { snapshotFlow { pagine.currentPage }.drop(1).collect { tatto.performHapticFeedback(HapticFeedbackType.SegmentTick) } }
+
+    Box(Modifier.fillMaxSize()) {
+        val tira = rememberPullToRefreshState()
+        PullToRefreshBox(
+            carica && programma != null, aggiorna, Modifier.fillMaxSize(), tira,
+            indicator = {
+                PullToRefreshDefaults.Indicator(tira, carica && programma != null, Modifier.align(Alignment.TopCenter).padding(top = alto), containerColor = Tasto, color = Color.White)
+            },
+        ) {
+            HorizontalPager(pagine, Modifier.fillMaxSize(), key = { it }) { n ->
+                val sala = Sala.entries[n]
+                val film = if (programma != null && scelto != null) programma.elenco(sala, scelto, ordine, adesso) else emptyList()
+                val intera: LazyGridItemSpanScope.() -> GridItemSpan = { GridItemSpan(maxLineSpan) }
+                LazyVerticalGrid(
+                    GridCells.Adaptive(104.dp), Modifier.fillMaxSize(), griglie[n],
+                    contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = alto + 4.dp, bottom = 24.dp + WindowInsets.navigationBars.asPaddingValues().calculateBottomPadding()),
+                    verticalArrangement = Arrangement.spacedBy(18.dp), horizontalArrangement = Arrangement.spacedBy(10.dp),
+                ) {
+                    if (errore) item("errore", intera) {
+                        Column(Modifier.animateItem().fillMaxWidth().premi(tocca = aggiorna).clip(RoundedCornerShape(14.dp)).background(Carta).padding(14.dp)) {
+                            Corpo(if (programma == null) "Non riesco a scaricare i film" else "Dati non aggiornati", colore = Color.White, peso = FontWeight.Medium)
+                            Corpo("Controlla la connessione, poi tocca qui per riprovare.", 13.sp, Tenue)
+                        }
                     }
+                    if (programma == null) {
+                        if (!errore) items(9) { Attesa() }
+                        return@LazyVerticalGrid
+                    }
+                    if (film.isNotEmpty()) item("riepilogo", intera) {
+                        Riepilogo(film, scelto!!, adesso, ordine, Modifier.animateItem().cascata(ingresso, 0)) {
+                            tatto.performHapticFeedback(HapticFeedbackType.SegmentTick); scegliOrdine()
+                        }
+                    }
+                    itemsIndexed(film, key = { _, f -> f.id }) { i, f ->
+                        Locandina(f, scelto!!, adesso, Modifier.animateItem(tween(260), molla(), tween(140)).cascata(ingresso, i + 1), condivisa(sala, f)) { apri(f, sala, scelto) }
+                    }
+                    if (film.isEmpty()) item("vuoto", intera) {
+                        val primo = programma.giorni(adesso, listOf(sala)).firstOrNull()
+                        Column(Modifier.animateItem().padding(horizontal = 4.dp, vertical = 28.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                            Titolo(if (primo == null) "Nessuno spettacolo in programma" else "Qui non c'è niente in questo giorno", 22.sp)
+                            primo?.let { Pillola("Vai a ${nomeGiorno(it, oggi).lowercase()}", true) { scegliGiorno(it) } }
+                        }
+                    }
+                    oraAggiornamento(programma.aggiornato)?.let { item("ora", intera) { Corpo(it, 12.sp, Tenue, Modifier.animateItem()) } }
                 }
-                items(film, key = { it.id }) { f -> Locandina(f, scelto!!, adesso) { apri(f, scelto) } }
-                if (programma != null && film.isEmpty()) item(span = intera) { Corpo("Nessuno spettacolo in programma", colore = Tenue, modifier = Modifier.padding(vertical = 20.dp)) }
-                oraAggiornamento(programma?.aggiornato)?.let { item("ora", intera) { Corpo(it, 12.sp, Tenue) } }
+            }
+        }
+
+        Column(
+            Modifier.fillMaxWidth().drawBehind {
+                val fine = size.height - RACCOLTA.toPx() * raccolta
+                drawRect(Color.Black, size = Size(size.width, fine))
+                val velo = 18.dp.toPx()
+                drawRect(Brush.verticalGradient(listOf(Color.Black, Color.Transparent), fine, fine + velo), Offset(0f, fine), Size(size.width, velo), alpha = raccolta)
+            }.statusBarsPadding().padding(top = 10.dp),
+        ) {
+            TitoliSale(pagine, { raccolta }, Modifier.height(TITOLI)) { ambito.launch { pagine.animateScrollToPage(it, animationSpec = molla()) } }
+            Box(Modifier.height(DATE).graphicsLayer { translationY = -RACCOLTA.toPx() * raccolta }) {
+                val sala = Sala.entries[pagine.currentPage]
+                val pieni = remember(programma, sala, adesso) { programma?.giorni(adesso, listOf(sala)).orEmpty().toSet() }
+                SelettoreGiorni(giorni, scelto, oggi, pieni, 16.dp, scegliGiorno)
             }
         }
     }
 }
 
+/**
+ * I tre cinema scritti in grande su una riga sola: la riga scorre insieme alle pagine e il colore
+ * passa da un nome all'altro seguendo il dito. Quando l'elenco sale, la riga si rimpicciolisce.
+ */
 @Composable
-private fun Locandina(f: Film, giorno: LocalDate, adesso: LocalDateTime, apri: () -> Unit) {
+private fun TitoliSale(pagine: PagerState, raccolta: () -> Float, modifier: Modifier, scegli: (Int) -> Unit) {
+    val posizione = pagine.currentPage + pagine.currentPageOffsetFraction
+    Layout(
+        content = {
+            Sala.entries.forEachIndexed { i, s ->
+                val vicino = (1 - abs(posizione - i)).coerceIn(0f, 1f)
+                Box(
+                    Modifier.fillMaxHeight().semantics { selected = i == pagine.currentPage }.premi(ruolo = Role.Tab) { scegli(i) },
+                    contentAlignment = Alignment.CenterStart,
+                ) { Titolo(s.nome, 35.sp, colore = lerp(Spento, Color.White, vicino), righe = 1) }
+            }
+        },
+        modifier = modifier.fillMaxWidth().padding(horizontal = 20.dp).graphicsLayer {
+            val scala = 1 + (PICCOLO - 1) * raccolta()
+            scaleX = scala; scaleY = scala
+            transformOrigin = TransformOrigin(0f, 0.36f)
+        },
+    ) { misurabili, limiti ->
+        val nomi = misurabili.map { it.measure(Constraints(minHeight = limiti.maxHeight, maxHeight = limiti.maxHeight)) }
+        val vuoto = 18.dp.roundToPx()
+        val inizi = nomi.runningFold(0) { x, n -> x + n.width + vuoto }
+        layout(limiti.maxWidth, limiti.maxHeight) {
+            val largo = limiti.maxWidth / (1 + (PICCOLO - 1) * raccolta())
+            val massimo = (inizi.last() - vuoto - largo).coerceAtLeast(0f)
+            val a = posizione.toInt().coerceIn(0, nomi.lastIndex)
+            val b = (a + 1).coerceAtMost(nomi.lastIndex)
+            val da = minOf(inizi[a].toFloat(), massimo)
+            val spostamento = da + (minOf(inizi[b].toFloat(), massimo) - da) * (posizione - a).coerceIn(0f, 1f)
+            nomi.forEachIndexed { i, n -> n.place((inizi[i] - spostamento).roundToInt(), 0) }
+        }
+    }
+}
+
+private val CELLA = 50.dp
+
+/** La settimana: giorno piccolo, numero grande. La tessera bianca scivola sul giorno scelto; il punto rosso è oggi. */
+@Composable
+private fun SelettoreGiorni(giorni: List<LocalDate>, scelto: LocalDate?, oggi: LocalDate, pieni: Set<LocalDate>, bordo: Dp, scegli: (LocalDate) -> Unit) {
+    val tatto = LocalHapticFeedback.current
+    val posto = giorni.indexOf(scelto)
+    if (posto < 0) return
+    val scorri = rememberScrollState()
+    val x = animateDpAsState(CELLA * posto, molla(), label = "giorno")
+    val cella = with(LocalDensity.current) { CELLA.toPx() }
+    LaunchedEffect(posto) { scorri.animateScrollTo((cella * (posto - 2.5f)).toInt().coerceAtLeast(0), molla()) }
+    Box(Modifier.horizontalScroll(scorri).padding(horizontal = bordo)) {
+        Box(Modifier.offset { IntOffset(x.value.roundToPx(), 0) }.size(CELLA, 58.dp).padding(horizontal = 1.dp).clip(RoundedCornerShape(16.dp)).background(Color.White))
+        Row {
+            for (g in giorni) {
+                val attivo = g == scelto
+                val numero by animateColorAsState(if (attivo) Color.Black else if (g in pieni) Color.White else Spento, tween(180), label = "numero")
+                val nome by animateColorAsState(if (attivo) Color(0xFF55555A) else if (g in pieni) Tenue else Spento, tween(180), label = "nome")
+                Column(
+                    Modifier.size(CELLA, 58.dp).clearAndSetSemantics {
+                        contentDescription = nomeGiorno(g, oggi); selected = attivo; role = Role.Tab
+                        onClick { scegli(g); true }
+                    }.premi(ruolo = Role.Tab) { if (!attivo) tatto.performHapticFeedback(HapticFeedbackType.SegmentTick); scegli(g) },
+                    Arrangement.Center, Alignment.CenterHorizontally,
+                ) {
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        if (g == oggi) Box(Modifier.padding(end = 3.dp).size(4.dp).clip(CircleShape).background(Punto))
+                        Corpo(if (g == oggi) "Oggi" else g.dayOfWeek.getDisplayName(java.time.format.TextStyle.SHORT, Locale.ITALY).replaceFirstChar { it.uppercase() }, 11.sp, nome, peso = FontWeight.Medium, righe = 1)
+                    }
+                    Titolo(g.dayOfMonth.toString(), 21.sp, colore = numero, righe = 1)
+                }
+            }
+        }
+    }
+}
+
+/** Quanti film ci sono e quando si comincia; a destra l'ordine, che ruota a ogni tocco. */
+@Composable
+private fun Riepilogo(film: List<Film>, giorno: LocalDate, adesso: LocalDateTime, ordine: Ordine, modifier: Modifier, cambia: () -> Unit) =
+    Row(modifier.fillMaxWidth().height(44.dp).padding(start = 4.dp), verticalAlignment = Alignment.CenterVertically) {
+        val prima = film.minOf { it.futuri(giorno, adesso).first().ora }
+        val quando = if (giorno == adesso.toLocalDate()) "il prossimo alle $prima" else "si comincia alle $prima"
+        Corpo("${film.size} film, $quando", 14.sp, Tenue, Modifier.weight(1f), righe = 1)
+        Row(
+            Modifier.height(44.dp).semantics(mergeDescendants = true) {}.premi("Cambia ordine", tocca = cambia).padding(start = 12.dp, end = 4.dp),
+            Arrangement.spacedBy(7.dp), Alignment.CenterVertically,
+        ) {
+            Canvas(Modifier.size(13.dp, 10.dp)) {
+                listOf(1f, 0.68f, 0.36f).forEachIndexed { i, l ->
+                    val y = size.height * (0.08f + i * 0.42f)
+                    drawLine(Color.White, Offset(0f, y), Offset(size.width * l, y), 1.6.dp.toPx(), StrokeCap.Round)
+                }
+            }
+            AnimatedContent(
+                ordine, label = "ordine",
+                transitionSpec = { (slideInVertically(molla()) { it } + fadeIn(tween(160))) togetherWith (slideOutVertically(molla()) { -it } + fadeOut(tween(110))) using SizeTransform(clip = false) },
+            ) { Corpo(it.nome, colore = Color.White, peso = FontWeight.Medium, righe = 1) }
+        }
+    }
+
+@Composable
+private fun Attesa() {
+    val luce by respiro()
+    Column(Modifier.graphicsLayer { alpha = luce }, verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        Box(Modifier.fillMaxWidth().aspectRatio(2f / 3).clip(RoundedCornerShape(10.dp)).background(Tasto))
+        Box(Modifier.fillMaxWidth(0.7f).height(12.dp).clip(RoundedCornerShape(6.dp)).background(Tasto))
+    }
+}
+
+@Composable
+private fun Locandina(f: Film, giorno: LocalDate, adesso: LocalDateTime, modifier: Modifier, immagine: Modifier, apri: () -> Unit) {
     val orari = f.futuri(giorno, adesso)
     Column(
-        Modifier.clip(RoundedCornerShape(10.dp)).clickable(onClick = apri).clearAndSetSemantics {
+        modifier.clearAndSetSemantics {
             contentDescription = "${f.titolo}, voto ${f.voto.voto()}, alle ${orari.joinToString(", ") { it.ora }}"
             role = Role.Button
             onClick { apri(); true }
-        },
+        }.premi(tocca = apri),
     ) {
         AsyncImage(
             f.locandina?.replace("/w185/", "/w342/"), null,
-            Modifier.fillMaxWidth().aspectRatio(2f / 3).clip(RoundedCornerShape(10.dp)).background(Tasto), contentScale = ContentScale.Crop,
+            Modifier.fillMaxWidth().aspectRatio(2f / 3).then(immagine).clip(RoundedCornerShape(10.dp)).background(Tasto), contentScale = ContentScale.Crop,
         )
         Titolo(f.titolo, 15.sp, Modifier.padding(top = 7.dp), righe = 1)
         Row(Modifier.padding(top = 1.dp), verticalAlignment = Alignment.CenterVertically) {
@@ -218,7 +401,7 @@ private fun Locandina(f: Film, giorno: LocalDate, adesso: LocalDateTime, apri: (
 /* -------------------------------------------------------------- scheda -- */
 
 @Composable
-private fun Sezione(titolo: String, nota: String? = null, contenuto: @Composable ColumnScope.() -> Unit) = Column(Modifier.fillMaxWidth().padding(top = 24.dp)) {
+private fun Sezione(titolo: String, modifier: Modifier, nota: String? = null, contenuto: @Composable ColumnScope.() -> Unit) = Column(modifier.fillMaxWidth().padding(top = 24.dp)) {
     Row(Modifier.fillMaxWidth().padding(horizontal = 20.dp), verticalAlignment = Alignment.CenterVertically) {
         Titolo(titolo, 19.sp, Modifier.weight(1f).semantics { heading() })
         nota?.let { Corpo(it, 13.sp, Tenue) }
@@ -234,7 +417,7 @@ private fun Giudizio(titolo: String, testo: String, modifier: Modifier) = Column
 
 @Composable
 private fun Trailer(apri: () -> Unit) = Row(
-    Modifier.height(44.dp).clip(RoundedCornerShape(22.dp)).background(Color.White).clickable(role = Role.Button, onClick = apri).padding(horizontal = 16.dp),
+    Modifier.height(44.dp).premi(tocca = apri).clip(RoundedCornerShape(22.dp)).background(Color.White).padding(horizontal = 16.dp),
     verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(9.dp),
 ) {
     Canvas(Modifier.size(9.dp, 11.dp)) { drawPath(Path().apply { lineTo(size.width, size.height / 2); lineTo(0f, size.height); close() }, Color.Black) }
@@ -245,7 +428,7 @@ private val NOMI_VOTI = listOf("letterboxd" to "Letterboxd", "imdb" to "IMDb", "
 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
-fun PaginaScheda(programma: Programma, film: Film, giornoIniziale: LocalDate?, adesso: LocalDateTime, chiudi: () -> Unit) {
+fun PaginaScheda(programma: Programma, film: Film, giornoIniziale: LocalDate?, adesso: LocalDateTime, condivisa: Modifier = Modifier, chiudi: () -> Unit) {
     val contesto = LocalContext.current
     val sistema = LocalUriHandler.current
     val collegamenti = remember(sistema) {
@@ -263,17 +446,27 @@ fun PaginaScheda(programma: Programma, film: Film, giornoIniziale: LocalDate?, a
         }
     }
     val scheda = programma.schede[film.id]
+    val scorri = rememberScrollState()
+    val ingresso = rememberCascata(pronta = true, salta = false)
     val oggi = adesso.toLocalDate()
 
     Box(Modifier.fillMaxSize()) {
-        Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).navigationBarsPadding()) {
+        Column(Modifier.fillMaxSize().verticalScroll(scorri).navigationBarsPadding()) {
             val immagine = scheda?.immagine
-            AsyncImage(
-                immagine ?: film.locandina?.replace("/w185/", "/w780/"), null,
-                Modifier.statusBarsPadding().padding(start = 12.dp, end = 12.dp, top = 8.dp).fillMaxWidth().height(212.dp).clip(RoundedCornerShape(14.dp)).background(Carta),
-                contentScale = ContentScale.Crop, alignment = if (immagine != null) Alignment.Center else Alignment.TopCenter,
-            )
-            Column(Modifier.padding(horizontal = 20.dp)) {
+            Box(Modifier.statusBarsPadding().padding(start = 12.dp, end = 12.dp, top = 8.dp).fillMaxWidth().height(224.dp).then(condivisa).clip(RoundedCornerShape(14.dp)).background(Carta)) {
+                AsyncImage(
+                    immagine ?: film.locandina?.replace("/w185/", "/w780/"), null,
+                    // L'immagine scorre più piano del testo e si allontana un poco.
+                    Modifier.fillMaxSize().graphicsLayer {
+                        val v = scorri.value.toFloat()
+                        translationY = v * 0.35f
+                        val scala = 1.06f + (v / size.height).coerceIn(0f, 1f) * 0.1f
+                        scaleX = scala; scaleY = scala
+                    },
+                    contentScale = ContentScale.Crop, alignment = if (immagine != null) Alignment.Center else Alignment.TopCenter,
+                )
+            }
+            Column(Modifier.cascata(ingresso, 1).padding(horizontal = 20.dp)) {
                 Titolo(film.titolo, 34.sp, Modifier.padding(top = 18.dp).semantics { heading() })
                 val dettagli = listOfNotNull(
                     scheda?.regista,
@@ -296,39 +489,47 @@ fun PaginaScheda(programma: Programma, film: Film, giornoIniziale: LocalDate?, a
                 .flatMap { f -> f.spettacoli.keys.filter { f.futuri(it, adesso).isNotEmpty() } }.distinct().sorted()
             var scelto by rememberSaveable(film.id) { mutableStateOf(giornoIniziale) }
             val giorno = scelto?.takeIf { it in giorni } ?: giorni.firstOrNull()
-            Sezione("Biglietti", if (giorno == null) null else "Tocca un orario per comprare") {
+            Sezione("Biglietti", Modifier.cascata(ingresso, 3), if (giorno == null) null else "Tocca un orario per comprare") {
                 if (giorno == null) Corpo("Nessuno spettacolo in programma", colore = Tenue, modifier = Modifier.padding(20.dp, 6.dp, 20.dp))
                 else {
-                    LazyRow(Modifier.padding(top = 4.dp), contentPadding = PaddingValues(horizontal = 20.dp), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                        items(giorni) { g -> Pillola(nomeGiorno(g, oggi), g == giorno) { scelto = g } }
-                    }
+                    Spacer(Modifier.height(10.dp))
+                    SelettoreGiorni(giorni, giorno, oggi, giorni.toSet(), 16.dp) { scelto = it }
+                    AnimatedContent(
+                        giorno, label = "orari",
+                        transitionSpec = {
+                            val verso = if (targetState > initialState) 1 else -1
+                            (slideInHorizontally(molla()) { it / 6 * verso } + fadeIn(tween(220, 60))) togetherWith
+                                (slideOutHorizontally(molla()) { -it / 6 * verso } + fadeOut(tween(110))) using SizeTransform(clip = false) { _, _ -> molla() }
+                        },
+                    ) { g -> Column(Modifier.fillMaxWidth()) {
                     for (sala in Sala.entries) {
-                        val spettacoli = programma.film(film.id, sala)?.futuri(giorno, adesso).orEmpty()
+                        val spettacoli = programma.film(film.id, sala)?.futuri(g, adesso).orEmpty()
                         if (spettacoli.isEmpty()) continue
                         Row(Modifier.padding(start = 20.dp, end = 20.dp, top = 10.dp)) {
                             Box(Modifier.width(100.dp).heightIn(min = 44.dp), contentAlignment = Alignment.CenterStart) { Corpo(sala.nome, colore = Tenue) }
                             FlowRow(Modifier.weight(1f), Arrangement.spacedBy(6.dp), Arrangement.spacedBy(6.dp)) {
                                 for (s in spettacoli) Box(
-                                    Modifier.height(44.dp).clip(RoundedCornerShape(10.dp)).background(Tasto)
-                                        .clickable(enabled = s.link != null, onClickLabel = "Compra il biglietto") { s.link?.let(collegamenti::openUri) }
+                                    Modifier.height(44.dp).premi("Compra il biglietto", attivo = s.link != null) { s.link?.let(collegamenti::openUri) }
+                                        .clip(RoundedCornerShape(10.dp)).background(Tasto)
                                         .padding(horizontal = 11.dp),
                                     contentAlignment = Alignment.Center,
                                 ) { Orario(s, 17.sp) }
                             }
                         }
                     }
+                    } }
                 }
             }
 
             val critica = scheda?.critica
             val pubblico = scheda?.pubblico
-            if (critica != null || pubblico != null) Column(Modifier.padding(start = 20.dp, end = 20.dp, top = 24.dp).fillMaxWidth()) {
+            if (critica != null || pubblico != null) Column(Modifier.cascata(ingresso, 5).padding(start = 20.dp, end = 20.dp, top = 24.dp).fillMaxWidth()) {
                 Row(horizontalArrangement = Arrangement.spacedBy(18.dp)) {
                     critica?.let { Giudizio("La critica", it, Modifier.weight(1f)) }
                     pubblico?.let { Giudizio("Il pubblico", it, Modifier.weight(1f)) }
                 }
                 if (scheda.ia) Corpo("generato dall'IA", 11.sp, Tenue, Modifier.align(Alignment.End).padding(top = 8.dp))
-            } else if (film.voti.isNotEmpty()) Sezione("I voti") {
+            } else if (film.voti.isNotEmpty()) Sezione("I voti", Modifier.cascata(ingresso, 5)) {
                 Row(Modifier.fillMaxWidth().padding(start = 20.dp, end = 20.dp, top = 8.dp)) {
                     for ((chiave, nome) in NOMI_VOTI) film.voti[chiave]?.let {
                         Column(Modifier.weight(1f)) { Titolo(it.voto(), 22.sp); Corpo(nome, 12.sp, Tenue, righe = 1) }
@@ -337,14 +538,14 @@ fun PaginaScheda(programma: Programma, film: Film, giornoIniziale: LocalDate?, a
             }
 
             val recensioni = scheda?.recensioni.orEmpty()
-            if (recensioni.isNotEmpty()) Sezione("Recensioni senza spoiler") {
+            if (recensioni.isNotEmpty()) Sezione("Recensioni senza spoiler", Modifier.cascata(ingresso, 7)) {
                 Row(
                     Modifier.padding(top = 12.dp).horizontalScroll(rememberScrollState()).height(IntrinsicSize.Max).padding(horizontal = 20.dp),
                     horizontalArrangement = Arrangement.spacedBy(6.dp),
                 ) {
                     for (r in recensioni) Column(
-                        Modifier.width(236.dp).fillMaxHeight().clip(RoundedCornerShape(14.dp)).background(Carta)
-                            .clickable(onClickLabel = "Leggi la recensione") { collegamenti.openUri(r.link) }.padding(14.dp),
+                        Modifier.width(236.dp).fillMaxHeight().premi("Leggi la recensione") { collegamenti.openUri(r.link) }
+                            .clip(RoundedCornerShape(14.dp)).background(Carta).padding(14.dp),
                     ) {
                         Titolo("«${r.testo.replaceFirstChar { it.uppercase() }}»", 17.sp)
                         Spacer(Modifier.weight(1f).heightIn(min = 10.dp))
@@ -355,8 +556,8 @@ fun PaginaScheda(programma: Programma, film: Film, giornoIniziale: LocalDate?, a
             Spacer(Modifier.height(24.dp))
         }
         Box(
-            Modifier.statusBarsPadding().padding(start = 20.dp, top = 16.dp).size(44.dp).clip(RoundedCornerShape(24.dp)).background(Color(0xCC1C1C1E))
-                .clickable(role = Role.Button, onClick = chiudi).semantics { contentDescription = "Indietro" },
+            Modifier.statusBarsPadding().padding(start = 20.dp, top = 16.dp).size(44.dp).cascata(ingresso, 0).semantics { contentDescription = "Indietro" }
+                .premi(tocca = chiudi).clip(CircleShape).background(Color(0xCC1C1C1E)),
             contentAlignment = Alignment.Center,
         ) {
             Canvas(Modifier.size(20.dp)) {

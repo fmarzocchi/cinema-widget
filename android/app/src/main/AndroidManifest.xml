@@ -6,7 +6,8 @@
         android:label="@string/app"
         android:icon="@mipmap/icona"
         android:theme="@style/Tema"
-        android:allowBackup="false">
+        android:allowBackup="false"
+        android:enableOnBackInvokedCallback="true">
         <activity
             android:name=".MainActivity"
             android:exported="true"
