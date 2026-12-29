@@ -269,7 +269,7 @@ fun PaginaScheda(programma: Programma, film: Film, giornoIniziale: LocalDate?, a
             } else if (film.voti.isNotEmpty()) {
                 Carta("I voti") {
                     for ((chiave, nome) in NOMI_VOTI) film.voti[chiave]?.let {
-                        Row(Modifier.padding(start = 18.dp, end = 18.dp, top = 10.dp)) { Corpo(nome, modifier = Modifier.weight(1f)); Titolo(it.voto(), 17.sp) }
+                        Row(Modifier.padding(start = 18.dp, end = 18.dp, top = 10.dp), verticalAlignment = Alignment.CenterVertically) { Corpo(nome, modifier = Modifier.weight(1f)); Titolo(it.voto(), 17.sp) }
                     }
                 }
             }

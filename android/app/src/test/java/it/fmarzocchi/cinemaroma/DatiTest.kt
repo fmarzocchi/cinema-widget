@@ -23,6 +23,12 @@ class DatiTest {
         assertEquals(listOf(LocalDate.of(2026, 12, 30)), p.giorni(LocalDateTime.of(2026, 12, 29, 23, 0)))
     }
 
+    @Test fun doppioniUniti() {
+        val f = { ora: String -> "{\"id\":\"x\",\"title\":\"X\",\"shows\":{\"2026-12-29\":[{\"time\":\"$ora\",\"tags\":[]}]}}" }
+        val p = leggiProgramma("{\"cinemas\":{\"porta\":[${f("21:00")},${f("18:00")}]}}", null)
+        assertEquals(listOf("18:00", "21:00"), p.sale[Sala.PORTA]!!.single().spettacoli[oggi]!!.map { it.ora })
+    }
+
     @Test fun ordini() {
         val p = leggiProgramma(cinema, null)
         fun ids(o: Ordine) = p.elenco(Sala.PORTA, oggi, o, oggi.atTime(9, 0)).map { it.id }

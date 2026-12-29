@@ -125,13 +125,22 @@ private fun leggiFilm(o: JSONObject): Film? {
     )
 }
 
+/** Se una sala elenca due volte lo stesso film (per esempio in un'edizione speciale), diventa una voce sola. */
+private fun unisci(film: List<Film>): List<Film> = film.groupBy { it.id }.values.map { copie ->
+    copie.first().copy(
+        spettacoli = copie.flatMap { it.spettacoli.entries }.groupBy({ it.key }, { it.value })
+            .mapValues { (_, liste) -> liste.flatten().distinct().sortedBy { it.ora } },
+        smart = copie.flatMap { it.smart.entries }.groupBy({ it.key }, { it.value }).mapValues { it.value.max() },
+    )
+}
+
 fun leggiProgramma(cinema: String, schede: String?): Programma {
     val radice = JSONObject(cinema)
     val sale = radice.getJSONObject("cinemas")
     val dettagli = schede?.let { runCatching { JSONObject(it).getJSONObject("films") }.getOrNull() }
     return Programma(
         aggiornato = runCatching { Instant.parse(radice.getString("updatedAt")) }.getOrNull(),
-        sale = Sala.entries.associateWith { sale.optJSONArray(it.chiave).oggetti().mapNotNull(::leggiFilm) },
+        sale = Sala.entries.associateWith { unisci(sale.optJSONArray(it.chiave).oggetti().mapNotNull(::leggiFilm)) },
         schede = dettagli?.keys()?.asSequence()?.mapNotNull { id ->
             dettagli.optJSONObject(id)?.let { o ->
                 id to Scheda(
