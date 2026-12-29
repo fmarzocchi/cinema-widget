@@ -428,7 +428,7 @@ private val NOMI_VOTI = listOf("letterboxd" to "Letterboxd", "imdb" to "IMDb", "
 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
-fun PaginaScheda(programma: Programma, film: Film, giornoIniziale: LocalDate?, adesso: LocalDateTime, condivisa: Modifier = Modifier, chiudi: () -> Unit) {
+fun PaginaScheda(programma: Programma, film: Film, giornoIniziale: LocalDate?, adesso: LocalDateTime, condivisa: Modifier = Modifier, subito: Boolean = false, chiudi: () -> Unit) {
     val contesto = LocalContext.current
     val sistema = LocalUriHandler.current
     val collegamenti = remember(sistema) {
@@ -447,7 +447,7 @@ fun PaginaScheda(programma: Programma, film: Film, giornoIniziale: LocalDate?, a
     }
     val scheda = programma.schede[film.id]
     val scorri = rememberScrollState()
-    val ingresso = rememberCascata(pronta = true, salta = false)
+    val ingresso = rememberCascata(pronta = true, salta = subito)
     val oggi = adesso.toLocalDate()
 
     Box(Modifier.fillMaxSize()) {
