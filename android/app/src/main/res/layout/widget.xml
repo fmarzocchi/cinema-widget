@@ -27,17 +27,21 @@
         android:layout_height="0dp"
         android:layout_weight="1">
         <!-- Android non offre elenchi orizzontali nei widget: è un elenco verticale ruotato di 90 gradi.
-             Le misure (scambiate) le imposta CinemaWidget; le schede arrivano ruotate al contrario. -->
+             È grande 2,5 volte e rimpicciolito in proporzione: così il dito fa scorrere i film con meno
+             movimento, prima che la schermata Home prenda il gesto per cambiare pagina.
+             Le misure (scambiate e ingrandite) le imposta CinemaWidget; le schede arrivano ruotate al contrario. -->
         <ListView
             android:id="@+id/elenco"
             android:layout_width="100dp"
             android:layout_height="300dp"
             android:layout_gravity="center"
             android:divider="@null"
-            android:dividerHeight="5dp"
+            android:dividerHeight="12.5dp"
             android:listSelector="@android:color/transparent"
             android:overScrollMode="never"
             android:rotation="-90"
+            android:scaleX="0.4"
+            android:scaleY="0.4"
             android:scrollbars="none" />
         <ImageView android:id="@+id/vuoto" android:layout_width="match_parent" android:layout_height="match_parent" android:scaleType="center" android:visibility="gone" />
     </FrameLayout>

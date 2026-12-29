@@ -51,4 +51,22 @@ class DatiTest {
         assertEquals("da 13 giorni", daQuando(LocalDate.of(2026, 12, 16), oggi))
         assertNull(daQuando(LocalDate.of(1999, 1, 1), oggi))
     }
+
+    @Test fun caratteriDiNothing() {
+        fun f(vararg n: String) = Tipi.scegli(n.map { java.io.File("/system/fonts/$it") })?.let { it.first.name to it.second.name }
+        assertNull(f("Roboto-Regular.ttf", "NDot57.otf"))
+        assertEquals("NType82-Regular.otf" to "NType82-Headline.otf", f("NType82-Headline.otf", "NType82Mono-Regular.otf", "NType82-Regular.otf"))
+        assertEquals("NType82.otf" to "NType82.otf", f("NType82.otf"))
+    }
+
+    @Test fun widgetUnSoloGiornoPerFilm() {
+        val f = { id: String, giorni: String, voto: Int, uscita: Int -> """{"id":"$id","title":"$id","rankVoto":$voto,"rankUscita":$uscita,"shows":{$giorni}}""" }
+        val h = { g: String, ora: String -> """"2026-12-$g":[{"time":"$ora","tags":["IMAX","VO"]}]""" }
+        val p = leggiProgramma("""{"cinemas":{"porta":[${f("a", h("29", "21:00") + "," + h("30", "10:00"), 1, 0)},${f("b", h("29", "15:00") + "," + h("31", "10:00"), 0, 1)},${f("c", h("29", "22:00"), 0, 2)},${f("d", h("28", "22:00"), 0, 2)}]}}""", null)
+        fun ids(o: Ordine) = p.perGiorno(Sala.PORTA, o, oggi.atTime(16, 0)).map { (g, l) -> g.dayOfMonth to l.map { it.id } }
+        assertEquals(listOf(29 to listOf("c", "a"), 31 to listOf("b")), ids(Ordine.SMART))
+        assertEquals(listOf(29 to listOf("a", "c"), 31 to listOf("b")), ids(Ordine.USCITA))
+        assertEquals("IMAX·VO", p.film("a")!!.spettacoli[oggi]!!.single().etichetta)
+        assertEquals("OGGI" to null, siglaGiorno(oggi, oggi)); assertEquals("GIO" to "31", siglaGiorno(oggi.plusDays(2), oggi))
+    }
 }

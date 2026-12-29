@@ -1,0 +1,5 @@
+<resources>
+    <color name="widget_sfondo">#1B1B1D</color>
+    <color name="widget_scheda">#262628</color>
+    <color name="widget_segno">#96969C</color>
+</resources>

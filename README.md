@@ -23,6 +23,8 @@ Il secret `TMDB_API_KEY` (chiave gratuita di themoviedb.org) serve a riconoscere
 
 `android/` contiene l'app in Kotlin e Compose con il suo widget. Legge `cinema.json` e `schede.json` da GitHub Pages e ne tiene una copia per l'uso senza rete. Il widget si ridisegna ogni mezz'ora e riscarica i dati al massimo ogni ora.
 
+Il carattere dei titoli è NType 82 di Nothing: è proprietario, quindi l'app lo legge dal telefono e non lo contiene. Se non lo trova usa `cinema_serif.ttf`, una versione ristretta di Besley (licenza SIL Open Font License 1.1). Il resto è in Geist (stessa licenza).
+
 Per compilare servono JDK 17 e l'SDK Android 36:
 
 ```

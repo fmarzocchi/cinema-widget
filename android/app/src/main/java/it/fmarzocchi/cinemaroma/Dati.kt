@@ -38,6 +38,8 @@ data class Film(
     val uscita: LocalDate?,
     val spettacoli: Map<LocalDate, List<Spettacolo>>,
     val smart: Map<LocalDate, Int>,
+    val postoVoto: Int = Int.MAX_VALUE,
+    val postoUscita: Int = Int.MAX_VALUE,
 ) {
     /** Gli spettacoli di quel giorno non ancora iniziati. */
     fun futuri(giorno: LocalDate, adesso: LocalDateTime): List<Spettacolo> = when {
@@ -85,6 +87,21 @@ data class Programma(
         return sale[sala].orEmpty().filter { it.futuri(giorno, adesso).isNotEmpty() }.sortedWith(criterio.thenBy { it.titolo })
     }
 
+    /** Per il widget: ogni film sta in un giorno solo, il primo in cui si può ancora vedere. */
+    fun perGiorno(sala: Sala, ordine: Ordine, adesso: LocalDateTime): Map<LocalDate, List<Film>> =
+        sale[sala].orEmpty()
+            .mapNotNull { f -> f.spettacoli.keys.sorted().firstOrNull { f.futuri(it, adesso).isNotEmpty() }?.let { it to f } }
+            .groupBy({ it.first }, { it.second }).toSortedMap()
+            .mapValues { (giorno, film) ->
+                film.sortedWith(
+                    when (ordine) {
+                        Ordine.SMART -> compareByDescending<Film> { it.smart[giorno] ?: 0 }.thenBy { it.postoVoto }
+                        Ordine.VOTO -> compareBy { it.postoVoto }
+                        Ordine.USCITA -> compareBy { it.postoUscita }
+                    },
+                )
+            }
+
     fun film(id: String): Film? = sale.values.flatten().firstOrNull { it.id == id }
     fun film(id: String, sala: Sala): Film? = sale[sala].orEmpty().firstOrNull { it.id == id }
 }
@@ -94,6 +111,7 @@ data class Programma(
 private fun JSONObject.testo(k: String): String? = if (isNull(k)) null else optString(k).trim().ifEmpty { null }
 private fun JSONObject.web(k: String): String? = testo(k)?.takeIf { it.startsWith("https://") }
 private fun JSONArray?.oggetti(): List<JSONObject> = if (this == null) emptyList() else (0 until length()).mapNotNull { optJSONObject(it) }
+private fun JSONArray?.parole(): List<String> = if (this == null) emptyList() else (0 until length()).map { optString(it).trim() }.filter { it.isNotEmpty() }
 private fun data(s: String?): LocalDate? = runCatching { LocalDate.parse(s) }.getOrNull()
 
 private fun leggiFilm(o: JSONObject): Film? {
@@ -105,7 +123,7 @@ private fun leggiFilm(o: JSONObject): Film? {
                 g to s.optJSONArray(k).oggetti().mapNotNull { x ->
                     val ora = x.testo("time") ?: return@mapNotNull null
                     // Senza la pagina dello spettacolo si apre quella del film nel sito del cinema.
-                    Spettacolo(ora, x.optJSONArray("tags")?.optString(0)?.ifEmpty { null }, x.web("url") ?: linkFilm)
+                    Spettacolo(ora, x.optJSONArray("tags").parole().joinToString("·").ifEmpty { null }, x.web("url") ?: linkFilm)
                 }
             }
         }.toMap()
@@ -122,6 +140,8 @@ private fun leggiFilm(o: JSONObject): Film? {
         smart = o.optJSONObject("smart")?.let { s ->
             s.keys().asSequence().mapNotNull { k -> data(k)?.let { it to s.optInt(k) } }.toMap()
         }.orEmpty(),
+        postoVoto = o.optInt("rankVoto", Int.MAX_VALUE),
+        postoUscita = o.optInt("rankUscita", Int.MAX_VALUE),
     )
 }
 
@@ -174,6 +194,13 @@ fun nomeGiorno(g: LocalDate, oggi: LocalDate): String = when (ChronoUnit.DAYS.be
     1L -> "Domani"
     in 2L..6L -> g.dayOfWeek.getDisplayName(TextStyle.FULL, Locale.ITALY).replaceFirstChar { it.uppercase() }
     else -> g.format(DateTimeFormatter.ofPattern("d MMM", Locale.ITALY))
+}
+
+/** Intestazione verticale del widget: "OGGI", "DOMANI" oppure "VEN" con sotto "25". */
+fun siglaGiorno(g: LocalDate, oggi: LocalDate): Pair<String, String?> = when (ChronoUnit.DAYS.between(oggi, g)) {
+    0L -> "OGGI" to null
+    1L -> "DOMANI" to null
+    else -> g.dayOfWeek.getDisplayName(TextStyle.SHORT, Locale.ITALY).take(3).uppercase(Locale.ITALY) to g.dayOfMonth.toString()
 }
 
 /** "da 13 giorni" per i film usciti da poco; niente per i classici. */

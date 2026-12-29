@@ -10,8 +10,8 @@ import androidx.activity.enableEdgeToEdge
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.lazy.LazyListState
-import androidx.compose.foundation.lazy.rememberLazyListState
+import androidx.compose.foundation.lazy.grid.LazyGridState
+import androidx.compose.foundation.lazy.grid.rememberLazyGridState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -73,7 +73,7 @@ private fun App(richiesta: Richiesta?, consumata: () -> Unit) {
     var ordine by rememberSaveable { mutableStateOf(Ordine.SMART) }
     var giorno by rememberSaveable { mutableStateOf<LocalDate?>(null) }
     var aperto by rememberSaveable { mutableStateOf<String?>(null) }
-    val elenco: LazyListState = rememberLazyListState()
+    val elenco: LazyGridState = rememberLazyGridState()
 
     fun aggiorna() {
         if (carica) return
