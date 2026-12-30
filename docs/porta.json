@@ -2679,7 +2679,6 @@
     },
     "releaseDate": "2026-12-16",
     "showtimes": [
-      "09:00",
       "10:00",
       "11:20",
       "12:30",
@@ -2697,7 +2696,6 @@
     "showtimesDate": "2026-12-30",
     "days": {
       "2026-12-30": [
-        "09:00",
         "10:00",
         "11:20",
         "12:30",
@@ -2784,13 +2782,6 @@
     },
     "shows": {
       "2026-12-30": [
-        {
-          "time": "09:00",
-          "tags": [
-            "XL"
-          ],
-          "url": "https://ucicinemas.it/movies/avengers-doomsday/acquista/5119/8734/1274854"
-        },
         {
           "time": "10:00",
           "tags": [],
@@ -3235,7 +3226,7 @@
     "vo": false,
     "url": "https://ucicinemas.it/cinema/uci-cinemas-porta-di-roma-roma",
     "smart": {
-      "2026-12-30": 47,
+      "2026-12-30": 45,
       "2026-12-31": 47,
       "2027-01-01": 47,
       "2027-01-02": 47,
