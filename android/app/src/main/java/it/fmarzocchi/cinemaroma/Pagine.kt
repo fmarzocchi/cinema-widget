@@ -102,7 +102,7 @@ import java.util.Locale
 private val Geist = FontFamily(
     Font(R.font.geist_regular), Font(R.font.geist_medium, FontWeight.Medium), Font(R.font.geist_semibold, FontWeight.SemiBold),
 )
-private val Carta = Color(0xFF1B1B1C)
+internal val Carta = Color(0xFF1B1B1C)
 internal val Tasto = Color(0xFF262628)
 internal val Tenue = Color(0xFF97979D)
 internal val Chiaro = Color(0xFFD6D6DB)
@@ -226,7 +226,7 @@ fun PaginaElenco(
                         }
                     }
                     if (programma == null) {
-                        if (!errore) items(9) { Attesa() }
+                        if (!errore) items(9) { Riquadro() }
                         return@LazyVerticalGrid
                     }
                     if (film.isNotEmpty()) item("riepilogo", intera) {
@@ -367,7 +367,7 @@ private fun Riepilogo(film: List<Film>, giorno: LocalDate, adesso: LocalDateTime
     }
 
 @Composable
-private fun Attesa() {
+private fun Riquadro() {
     val luce by respiro()
     Column(Modifier.graphicsLayer { alpha = luce }, verticalArrangement = Arrangement.spacedBy(8.dp)) {
         Box(Modifier.fillMaxWidth().aspectRatio(2f / 3).clip(RoundedCornerShape(10.dp)).background(Tasto))
@@ -424,11 +424,13 @@ private fun Trailer(apri: () -> Unit) = Row(
     Corpo("Guarda il trailer", colore = Color.Black, peso = FontWeight.Medium)
 }
 
-private val NOMI_VOTI = listOf("letterboxd" to "Letterboxd", "imdb" to "IMDb", "metacritic" to "Metacritic", "mubi" to "MUBI")
+private val NOMI_VOTI = listOf("letterboxd" to "Letterboxd", "imdb" to "IMDb", "metacritic" to "Metacritic", "mubi" to "MUBI", "tmdb" to "TMDB")
 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
-fun PaginaScheda(programma: Programma, film: Film, giornoIniziale: LocalDate?, adesso: LocalDateTime, condivisa: Modifier = Modifier, subito: Boolean = false, volto: @Composable (String) -> Modifier = { Modifier }, apriPersona: (Persona) -> Unit = {}, chiudi: () -> Unit) {
+fun PaginaScheda(programma: Programma, film: Film, giornoIniziale: LocalDate?, adesso: LocalDateTime, condivisa: Modifier = Modifier, subito: Boolean = false, volto: @Composable (String) -> Modifier = { Modifier }, apriPersona: (Persona) -> Unit = {},
+    scheda: Scheda? = programma.schede[film.id], sotto: (@Composable () -> Unit)? = null, chiudi: () -> Unit,
+) {
     val contesto = LocalContext.current
     val sistema = LocalUriHandler.current
     val collegamenti = remember(sistema) {
@@ -445,7 +447,6 @@ fun PaginaScheda(programma: Programma, film: Film, giornoIniziale: LocalDate?, a
             }
         }
     }
-    val scheda = programma.schede[film.id]
     val scorri = rememberScrollState()
     val ingresso = rememberCascata(pronta = true, salta = subito)
     val oggi = adesso.toLocalDate()
@@ -470,6 +471,7 @@ fun PaginaScheda(programma: Programma, film: Film, giornoIniziale: LocalDate?, a
                 Titolo(film.titolo, 34.sp, Modifier.padding(top = 18.dp).semantics { heading() })
                 val dettagli = listOfNotNull(
                     scheda?.regista,
+                    scheda?.stagioni?.let { if (it == 1) "1 stagione" else "$it stagioni" },
                     scheda?.durata?.let { if (it < 60) "$it min" else "${it / 60} h" + if (it % 60 > 0) " ${it % 60} min" else "" },
                     film.uscita?.let {
                         val anno = if (it.year == oggi.year) "" else " yyyy"
@@ -477,7 +479,7 @@ fun PaginaScheda(programma: Programma, film: Film, giornoIniziale: LocalDate?, a
                     },
                 )
                 if (dettagli.isNotEmpty()) Corpo(dettagli.joinToString(", "), colore = Tenue, modifier = Modifier.padding(top = 4.dp))
-                Row(Modifier.fillMaxWidth().padding(top = 16.dp), verticalAlignment = Alignment.CenterVertically) {
+                if (sotto == null) Row(Modifier.fillMaxWidth().padding(top = 16.dp), verticalAlignment = Alignment.CenterVertically) {
                     Voto(film.voto, 24.sp, 18.dp)
                     Spacer(Modifier.weight(1f))
                     scheda?.trailer?.let { Trailer { collegamenti.openUri(it) } }
@@ -485,13 +487,15 @@ fun PaginaScheda(programma: Programma, film: Film, giornoIniziale: LocalDate?, a
                 scheda?.trama?.let { Corpo(it, 16.sp, modifier = Modifier.padding(top = 18.dp)) }
             }
 
+            sotto?.invoke()
             scheda?.let { Persone(it, Modifier.cascata(ingresso, 2), volto, apriPersona) }
 
             val giorni = programma.sale.values.flatten().filter { it.id == film.id }
                 .flatMap { f -> f.spettacoli.keys.filter { f.futuri(it, adesso).isNotEmpty() } }.distinct().sorted()
             var scelto by rememberSaveable(film.id) { mutableStateOf(giornoIniziale) }
             val giorno = scelto?.takeIf { it in giorni } ?: giorni.firstOrNull()
-            Sezione("Biglietti", Modifier.cascata(ingresso, 3), if (giorno == null) null else "Tocca un orario per comprare") {
+            // Un film fuori programmazione non parla di biglietti.
+            if (programma.film(film.id) != null) Sezione("Biglietti", Modifier.cascata(ingresso, 3), if (giorno == null) null else "Tocca un orario per comprare") {
                 if (giorno == null) Corpo("Nessuno spettacolo in programma", colore = Tenue, modifier = Modifier.padding(20.dp, 6.dp, 20.dp))
                 else {
                     Spacer(Modifier.height(10.dp))

@@ -81,6 +81,7 @@ data class Scheda(
     val ia: Boolean,
     val attori: List<Persona> = emptyList(),
     val troupe: List<Reparto> = emptyList(),
+    val stagioni: Int? = null,
 )
 
 data class Programma(
@@ -119,17 +120,20 @@ data class Programma(
                 )
             }
 
+    /** Chi ha una filmografia già pronta tra i dati pubblicati. */
+    val persone: Set<String> by lazy { schede.values.flatMap { s -> s.attori + s.troupe.flatMap { it.persone } }.mapTo(HashSet()) { it.id } }
+
     fun film(id: String): Film? = sale.values.flatten().firstOrNull { it.id == id }
     fun film(id: String, sala: Sala): Film? = sale[sala].orEmpty().firstOrNull { it.id == id }
 }
 
 /* ------------------------------------------------------------- lettura -- */
 
-private fun JSONObject.testo(k: String): String? = if (isNull(k)) null else optString(k).trim().ifEmpty { null }
+internal fun JSONObject.testo(k: String): String? = if (isNull(k)) null else optString(k).trim().ifEmpty { null }
 private fun JSONObject.web(k: String): String? = testo(k)?.takeIf { it.startsWith("https://") }
-private fun JSONArray?.oggetti(): List<JSONObject> = if (this == null) emptyList() else (0 until length()).mapNotNull { optJSONObject(it) }
-private fun JSONArray?.parole(): List<String> = if (this == null) emptyList() else (0 until length()).map { optString(it).trim() }.filter { it.isNotEmpty() }
-private fun data(s: String?): LocalDate? = runCatching { LocalDate.parse(s) }.getOrNull()
+internal fun JSONArray?.oggetti(): List<JSONObject> = if (this == null) emptyList() else (0 until length()).mapNotNull { optJSONObject(it) }
+internal fun JSONArray?.parole(): List<String> = if (this == null) emptyList() else (0 until length()).map { optString(it).trim() }.filter { it.isNotEmpty() }
+internal fun data(s: String?): LocalDate? = runCatching { LocalDate.parse(s) }.getOrNull()
 
 private fun leggiFilm(o: JSONObject): Film? {
     val titolo = o.testo("title") ?: return null
