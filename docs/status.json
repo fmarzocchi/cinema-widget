@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-30T09:33:09.428Z",
+  "updatedAt": "2026-12-30T11:33:42.635Z",
   "today": "2026-12-30",
   "ratingScale": 10,
   "ratingSources": {
@@ -45,7 +45,7 @@
     "film": 26,
     "persone": {
       "persone": 475,
-      "scaricate": 475,
+      "scaricate": 0,
       "tolte": 0
     },
     "conTrailer": 23,
