@@ -1,14 +1,14 @@
 {
-  "updatedAt": "2026-12-29T22:01:08.986Z",
-  "today": "2026-12-29",
+  "updatedAt": "2026-12-30T02:36:27.997Z",
+  "today": "2026-12-30",
   "ratingScale": 10,
   "ratingSources": {
-    "film": 28,
-    "letterboxd": 6,
-    "imdb": 26,
-    "metacritic": 14,
-    "mubi": 19,
-    "media": 26
+    "film": 26,
+    "letterboxd": 5,
+    "imdb": 24,
+    "metacritic": 15,
+    "mubi": 18,
+    "media": 25
   },
   "widgetUrl": "https://fmarzocchi.github.io/cinema-widget/cinema.json",
   "feeds": [
@@ -16,7 +16,7 @@
       "key": "porta",
       "label": "PORTA",
       "cinema": "UCI Cinemas Porta di Roma",
-      "count": 15,
+      "count": 14,
       "state": "ok",
       "url": "https://fmarzocchi.github.io/cinema-widget/porta.json"
     },
@@ -24,7 +24,7 @@
       "key": "troisi",
       "label": "TROISI",
       "cinema": "Cinema Troisi",
-      "count": 14,
+      "count": 13,
       "state": "ok",
       "url": "https://fmarzocchi.github.io/cinema-widget/troisi.json"
     },
@@ -42,8 +42,8 @@
     "Nessuna chiave Anthropic: le schede nuove hanno trama ufficiale e voti, senza recensioni"
   ],
   "sheets": {
-    "film": 28,
-    "conTrailer": 24,
+    "film": 26,
+    "conTrailer": 23,
     "conCritica": 1,
     "conRecensioni": 1,
     "nuoveOggi": 0

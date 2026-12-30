@@ -82,44 +82,53 @@
     "rankVoto": 1
   },
   {
-    "id": "tmdb-1309373",
-    "title": "Il canto della foresta",
-    "poster": "https://image.tmdb.org/t/p/w185/1Ty8uGoVEc4g4W7AFPdcOzXktG3.jpg",
-    "rating": 7.7,
+    "id": "tmdb-1408589",
+    "title": "Coward",
+    "poster": "https://cinematroisi.liveticket.it/wp-content/uploads/sites/48/1437981it2_it-180x257.jpg",
+    "rating": 7.5,
     "ratings": {
-      "letterboxd": 7.9,
-      "imdb": 7.8,
-      "metacritic": null,
-      "mubi": 7.3
+      "letterboxd": null,
+      "imdb": null,
+      "metacritic": 7.1,
+      "mubi": 7.8
     },
-    "releaseDate": "2026-11-12",
+    "releaseDate": "2025-01-16",
     "showtimes": [
-      "11:00"
+      "11:00",
+      "21:00"
     ],
-    "showtimesDate": "2026-12-29",
+    "showtimesDate": "2027-01-05",
     "days": {
-      "2026-12-29": [
-        "11:00"
+      "2027-01-05": [
+        "11:00",
+        "21:00"
       ]
     },
     "shows": {
-      "2026-12-29": [
+      "2027-01-05": [
         {
           "time": "11:00",
           "tags": [
             "VO"
           ],
-          "url": "https://www.liveticket.it/evento.aspx?Id=725354&InstantBuy=1"
+          "url": "https://www.liveticket.it/evento.aspx?Id=725101&InstantBuy=1"
+        },
+        {
+          "time": "21:00",
+          "tags": [
+            "VO"
+          ],
+          "url": "https://www.liveticket.it/evento.aspx?Id=725103&InstantBuy=1"
         }
       ]
     },
     "room": null,
     "vo": true,
-    "url": "https://www.liveticket.it/opera.aspx?Id=725355",
+    "url": "https://www.liveticket.it/opera.aspx?Id=725102",
     "smart": {
-      "2026-12-29": 53
+      "2027-01-05": 59
     },
-    "rankUscita": 2,
+    "rankUscita": 4,
     "rankVoto": 2
   },
   {
@@ -227,7 +236,7 @@
       "2027-01-03": 45,
       "2027-01-04": 40
     },
-    "rankUscita": 11,
+    "rankUscita": 10,
     "rankVoto": 4
   },
   {
@@ -237,7 +246,7 @@
     "rating": 7.4,
     "ratings": {
       "letterboxd": null,
-      "imdb": 7.6,
+      "imdb": 7.5,
       "metacritic": 6.6,
       "mubi": 8
     },
@@ -267,6 +276,10 @@
         "14:00",
         "18:30",
         "21:00"
+      ],
+      "2027-01-05": [
+        "15:30",
+        "18:00"
       ]
     },
     "shows": {
@@ -354,6 +367,22 @@
           ],
           "url": "https://www.liveticket.it/evento.aspx?Id=725296&InstantBuy=1"
         }
+      ],
+      "2027-01-05": [
+        {
+          "time": "15:30",
+          "tags": [
+            "VO"
+          ],
+          "url": "https://www.liveticket.it/evento.aspx?Id=725100&InstantBuy=1"
+        },
+        {
+          "time": "18:00",
+          "tags": [
+            "VO"
+          ],
+          "url": "https://www.liveticket.it/evento.aspx?Id=725098&InstantBuy=1"
+        }
       ]
     },
     "room": null,
@@ -363,7 +392,8 @@
       "2027-01-01": 87,
       "2027-01-02": 87,
       "2027-01-03": 87,
-      "2027-01-04": 87
+      "2027-01-04": 87,
+      "2027-01-05": 87
     },
     "rankUscita": 0,
     "rankVoto": 5
@@ -375,21 +405,18 @@
     "rating": 7.4,
     "ratings": {
       "letterboxd": 8,
-      "imdb": 7.8,
+      "imdb": 7.7,
       "metacritic": 6.7,
       "mubi": 7.2
     },
     "releaseDate": "2026-12-16",
     "showtimes": [
-      "13:30",
-      "21:00"
+      "11:00",
+      "13:45",
+      "18:30"
     ],
-    "showtimesDate": "2026-12-29",
+    "showtimesDate": "2026-12-30",
     "days": {
-      "2026-12-29": [
-        "13:30",
-        "21:00"
-      ],
       "2026-12-30": [
         "11:00",
         "13:45",
@@ -410,25 +437,12 @@
       ],
       "2027-01-04": [
         "11:00"
+      ],
+      "2027-01-05": [
+        "23:15"
       ]
     },
     "shows": {
-      "2026-12-29": [
-        {
-          "time": "13:30",
-          "tags": [
-            "VO"
-          ],
-          "url": "https://www.liveticket.it/evento.aspx?Id=724742&InstantBuy=1"
-        },
-        {
-          "time": "21:00",
-          "tags": [
-            "VO"
-          ],
-          "url": "https://www.liveticket.it/evento.aspx?Id=724743&InstantBuy=1"
-        }
-      ],
       "2026-12-30": [
         {
           "time": "11:00",
@@ -503,19 +517,28 @@
           ],
           "url": "https://www.liveticket.it/evento.aspx?Id=725229&InstantBuy=1"
         }
+      ],
+      "2027-01-05": [
+        {
+          "time": "23:15",
+          "tags": [
+            "VO"
+          ],
+          "url": "https://www.liveticket.it/evento.aspx?Id=726248&InstantBuy=1"
+        }
       ]
     },
     "room": null,
     "vo": true,
     "url": "https://www.liveticket.it/opera.aspx?Id=713252",
     "smart": {
-      "2026-12-29": 77,
-      "2026-12-30": 77,
-      "2026-12-31": 77,
-      "2027-01-01": 58,
-      "2027-01-02": 58,
+      "2026-12-30": 76,
+      "2026-12-31": 76,
+      "2027-01-01": 57,
+      "2027-01-02": 57,
       "2027-01-03": 62,
-      "2027-01-04": 58
+      "2027-01-04": 57,
+      "2027-01-05": 62
     },
     "rankUscita": 1,
     "rankVoto": 6
@@ -533,27 +556,15 @@
     },
     "releaseDate": "2026-09-03",
     "showtimes": [
-      "16:15"
+      "14:00"
     ],
-    "showtimesDate": "2026-12-29",
+    "showtimesDate": "2026-12-31",
     "days": {
-      "2026-12-29": [
-        "16:15"
-      ],
       "2026-12-31": [
         "14:00"
       ]
     },
     "shows": {
-      "2026-12-29": [
-        {
-          "time": "16:15",
-          "tags": [
-            "VO"
-          ],
-          "url": "https://www.liveticket.it/evento.aspx?Id=725063&InstantBuy=1"
-        }
-      ],
       "2026-12-31": [
         {
           "time": "14:00",
@@ -568,10 +579,9 @@
     "vo": true,
     "url": "https://www.liveticket.it/opera.aspx?Id=724761",
     "smart": {
-      "2026-12-29": 43,
       "2026-12-31": 43
     },
-    "rankUscita": 4,
+    "rankUscita": 3,
     "rankVoto": 7
   },
   {
@@ -628,11 +638,8 @@
     "showtimes": [
       "09:00"
     ],
-    "showtimesDate": "2026-12-29",
+    "showtimesDate": "2026-12-30",
     "days": {
-      "2026-12-29": [
-        "09:00"
-      ],
       "2026-12-30": [
         "09:00"
       ],
@@ -647,16 +654,12 @@
       ],
       "2027-01-04": [
         "09:00"
+      ],
+      "2027-01-05": [
+        "09:00"
       ]
     },
     "shows": {
-      "2026-12-29": [
-        {
-          "time": "09:00",
-          "tags": [],
-          "url": "https://www.liveticket.it/evento.aspx?Id=724732&InstantBuy=1"
-        }
-      ],
       "2026-12-30": [
         {
           "time": "09:00",
@@ -691,20 +694,27 @@
           "tags": [],
           "url": "https://www.liveticket.it/evento.aspx?Id=725288&InstantBuy=1"
         }
+      ],
+      "2027-01-05": [
+        {
+          "time": "09:00",
+          "tags": [],
+          "url": "https://www.liveticket.it/evento.aspx?Id=725290&InstantBuy=1"
+        }
       ]
     },
     "room": null,
     "vo": false,
     "url": "https://www.liveticket.it/opera.aspx?Id=715083",
     "smart": {
-      "2026-12-29": 45,
       "2026-12-30": 40,
       "2026-12-31": 45,
       "2027-01-02": 40,
       "2027-01-03": 45,
-      "2027-01-04": 40
+      "2027-01-04": 40,
+      "2027-01-05": 45
     },
-    "rankUscita": 3,
+    "rankUscita": 2,
     "rankVoto": 9
   },
   {
@@ -784,49 +794,8 @@
     "smart": {
       "2027-01-02": 33
     },
-    "rankUscita": 12,
+    "rankUscita": 11,
     "rankVoto": 11
-  },
-  {
-    "id": "tmdb-42144",
-    "title": "La tragedia di un uomo ridicolo",
-    "poster": "https://image.tmdb.org/t/p/w185/tjbRGQ7UV49ZVQ1oi3hmj8861TN.jpg",
-    "rating": 6.6,
-    "ratings": {
-      "letterboxd": null,
-      "imdb": 6.6,
-      "metacritic": null,
-      "mubi": 6.5
-    },
-    "releaseDate": "1981-10-01",
-    "showtimes": [
-      "18:30"
-    ],
-    "showtimesDate": "2026-12-29",
-    "days": {
-      "2026-12-29": [
-        "18:30"
-      ]
-    },
-    "shows": {
-      "2026-12-29": [
-        {
-          "time": "18:30",
-          "tags": [
-            "VO"
-          ],
-          "url": "https://www.liveticket.it/evento.aspx?Id=705997&InstantBuy=1"
-        }
-      ]
-    },
-    "room": null,
-    "vo": true,
-    "url": "https://www.liveticket.it/opera.aspx?Id=705998",
-    "smart": {
-      "2026-12-29": 34
-    },
-    "rankUscita": 10,
-    "rankVoto": 12
   },
   {
     "id": "l impero dei sensi",
@@ -858,6 +827,9 @@
       ],
       "2027-01-04": [
         "16:30"
+      ],
+      "2027-01-05": [
+        "13:30"
       ]
     },
     "shows": {
@@ -903,6 +875,15 @@
           ],
           "url": "https://www.liveticket.it/evento.aspx?Id=725251&InstantBuy=1"
         }
+      ],
+      "2027-01-05": [
+        {
+          "time": "13:30",
+          "tags": [
+            "VO"
+          ],
+          "url": "https://www.liveticket.it/evento.aspx?Id=725252&InstantBuy=1"
+        }
       ]
     },
     "room": null,
@@ -912,9 +893,10 @@
       "2026-12-30": 55,
       "2026-12-31": 50,
       "2027-01-01": 45,
-      "2027-01-04": 45
+      "2027-01-04": 45,
+      "2027-01-05": 50
     },
-    "rankUscita": 13,
-    "rankVoto": 13
+    "rankUscita": 12,
+    "rankVoto": 12
   }
 ]

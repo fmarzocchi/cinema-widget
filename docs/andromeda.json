@@ -6,7 +6,7 @@
     "rating": 7.4,
     "ratings": {
       "letterboxd": null,
-      "imdb": 7.6,
+      "imdb": 7.5,
       "metacritic": 6.6,
       "mubi": 8
     },
@@ -45,7 +45,7 @@
     "rating": 7.4,
     "ratings": {
       "letterboxd": 8,
-      "imdb": 7.8,
+      "imdb": 7.7,
       "metacritic": 6.7,
       "mubi": 7.2
     },
@@ -79,7 +79,7 @@
     "vo": false,
     "url": "https://roma.andromeda.18tickets.it/film/76088",
     "smart": {
-      "2026-12-30": 58
+      "2026-12-30": 57
     },
     "rankUscita": 7,
     "rankVoto": 1
@@ -140,10 +140,10 @@
     "id": "tmdb-1698043",
     "title": "Salute!",
     "poster": "https://image.tmdb.org/t/p/w185/8pyA3EYw0peYDI64l53SvRkUb4G.jpg",
-    "rating": 7.2,
+    "rating": 7.1,
     "ratings": {
       "letterboxd": null,
-      "imdb": 7.2,
+      "imdb": 7.1,
       "metacritic": null,
       "mubi": null
     },
@@ -191,7 +191,7 @@
     "vo": false,
     "url": "https://roma.andromeda.18tickets.it/film/101102",
     "smart": {
-      "2026-12-30": 71
+      "2026-12-30": 69
     },
     "rankUscita": 3,
     "rankVoto": 3
@@ -244,7 +244,7 @@
     "vo": false,
     "url": "https://roma.andromeda.18tickets.it/film/98759",
     "smart": {
-      "2026-12-30": 53
+      "2026-12-30": 52
     },
     "rankUscita": 6,
     "rankVoto": 4
@@ -292,10 +292,10 @@
     "id": "tmdb-1493004",
     "title": "Bentornati al Sud",
     "poster": "https://image.tmdb.org/t/p/w185/ke6Hc1yMzZ45P8mZ73DmatJGJpY.jpg",
-    "rating": 5.4,
+    "rating": 5.3,
     "ratings": {
       "letterboxd": null,
-      "imdb": 5.4,
+      "imdb": 5.3,
       "metacritic": null,
       "mubi": null
     },
@@ -357,7 +357,7 @@
     "vo": false,
     "url": "https://roma.andromeda.18tickets.it/film/99023",
     "smart": {
-      "2026-12-30": 59
+      "2026-12-30": 56
     },
     "rankUscita": 4,
     "rankVoto": 6
@@ -417,7 +417,7 @@
     "vo": false,
     "url": "https://roma.andromeda.18tickets.it/film/100772",
     "smart": {
-      "2026-12-30": 48
+      "2026-12-30": 47
     },
     "rankUscita": 5,
     "rankVoto": 7
@@ -479,7 +479,7 @@
     "vo": false,
     "url": "https://roma.andromeda.18tickets.it/film/81401",
     "smart": {
-      "2026-12-30": 38
+      "2026-12-30": 37
     },
     "rankUscita": 8,
     "rankVoto": 8
