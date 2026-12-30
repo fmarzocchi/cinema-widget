@@ -24,6 +24,24 @@
                 <data android:scheme="cinemaroma" android:host="film" />
             </intent-filter>
         </activity>
+        <receiver android:name=".WidgetPiccolo" android:exported="false" android:label="@string/widget_piccolo">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_info_piccolo" />
+        </receiver>
+        <receiver android:name=".WidgetLargo" android:exported="false" android:label="@string/widget_largo">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_info_largo" />
+        </receiver>
+        <receiver android:name=".WidgetGrande" android:exported="false" android:label="@string/widget_grande">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_info_grande" />
+        </receiver>
         <receiver android:name=".CinemaWidgetVerticale" android:exported="false" android:label="@string/widget_verticale">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />

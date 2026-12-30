@@ -46,9 +46,7 @@ class CinemaWidgetVerticale : CinemaWidget()
 
 open class CinemaWidget : AppWidgetProvider() {
     override fun onEnabled(c: Context) = Aggiornatore.programma(c)
-    override fun onDisabled(c: Context) {
-        if (TIPI.all { AppWidgetManager.getInstance(c).getAppWidgetIds(ComponentName(c, it)).isEmpty() }) Aggiornatore.ferma(c)
-    }
+    override fun onDisabled(c: Context) = Aggiornatore.fermaSeInutile(c)
 
     override fun onUpdate(c: Context, m: AppWidgetManager, ids: IntArray) {
         Aggiornatore.programma(c)
@@ -87,7 +85,7 @@ open class CinemaWidget : AppWidgetProvider() {
         private const val AGGIORNA = "it.fmarzocchi.cinemaroma.AGGIORNA"
         private const val INGRANDITO = 5f // l'inverso di scaleX e scaleY in layout/widget.xml
         private const val INGRANDITO_TASTI = 4f
-        private val TIPI = listOf(CinemaWidget::class.java, CinemaWidgetVerticale::class.java)
+        internal val TIPI = listOf(CinemaWidget::class.java, CinemaWidgetVerticale::class.java)
         private val turno = Mutex()
 
         private fun scelte(c: Context) = c.getSharedPreferences("widget", Context.MODE_PRIVATE)
@@ -251,7 +249,7 @@ open class CinemaWidget : AppWidgetProvider() {
             return true to out
         }
 
-        private suspend fun locandina(c: Context, url: String): Bitmap? =
+        internal suspend fun locandina(c: Context, url: String): Bitmap? =
             (c.imageLoader.execute(ImageRequest.Builder(c).data(url).allowHardware(false).size(190, 285).build()).drawable as? BitmapDrawable)?.bitmap
     }
 }

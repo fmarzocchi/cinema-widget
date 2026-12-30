@@ -167,7 +167,7 @@ private fun App(richiesta: Richiesta?, volta: Int) {
             try {
                 programma = Archivio.aggiorna(contesto)
                 errore = false
-                CinemaWidget.disegna(contesto)
+                disegnaWidget(contesto)
             } catch (e: CancellationException) {
                 throw e
             } catch (_: Exception) {

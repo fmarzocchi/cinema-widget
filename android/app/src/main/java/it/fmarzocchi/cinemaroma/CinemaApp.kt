@@ -1,6 +1,8 @@
 package it.fmarzocchi.cinemaroma
 
 import android.app.Application
+import android.appwidget.AppWidgetManager
+import android.content.ComponentName
 import android.content.Context
 import androidx.work.CoroutineWorker
 import androidx.work.ExistingPeriodicWorkPolicy
@@ -20,12 +22,17 @@ class CinemaApp : Application(), ImageLoaderFactory {
     override fun newImageLoader() = ImageLoader.Builder(this).networkObserverEnabled(false).build()
 }
 
-/** Tiene aggiornato il widget: ogni mezz'ora toglie gli orari passati, ogni ora riscarica i dati. */
+suspend fun disegnaWidget(c: Context) {
+    CinemaWidget.disegna(c)
+    WidgetFilm.disegnaTutti(c)
+}
+
+/** Tiene aggiornati i widget: ogni mezz'ora toglie gli orari passati, ogni ora riscarica i dati. */
 class Aggiornatore(c: Context, p: WorkerParameters) : CoroutineWorker(c, p) {
     override suspend fun doWork(): Result {
         val c = applicationContext
         if (inputData.getBoolean("subito", false) || Archivio.eta(c) > UN_ORA) runCatching { Archivio.aggiorna(c) }
-        CinemaWidget.disegna(c)
+        disegnaWidget(c)
         return Result.success()
     }
 
@@ -39,7 +46,10 @@ class Aggiornatore(c: Context, p: WorkerParameters) : CoroutineWorker(c, p) {
             )
         }
 
-        fun ferma(c: Context) {
+        /** Quando si toglie l'ultimo widget, di qualunque tipo. */
+        fun fermaSeInutile(c: Context) {
+            val m = AppWidgetManager.getInstance(c)
+            if ((CinemaWidget.TIPI + WidgetFilm.TIPI).any { m.getAppWidgetIds(ComponentName(c, it)).isNotEmpty() }) return
             WorkManager.getInstance(c).cancelUniqueWork("periodico")
         }
 
