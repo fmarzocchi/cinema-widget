@@ -54,6 +54,21 @@ data class Film(
 
 data class Recensione(val testata: String, val testo: String, val link: String)
 
+const val REGIA = "Regia"
+const val RECITAZIONE = "Recitazione"
+
+/** Chi ha lavorato a un film. [ruolo] è il personaggio, per chi recita. */
+data class Persona(val id: String, val nome: String, val ruolo: String?, val foto: String?)
+
+data class Reparto(val nome: String, val persone: List<Persona>)
+
+data class Opera(
+    val id: String, val titolo: String, val data: LocalDate?, val serie: Boolean, val locandina: String?,
+    val votanti: Int, val ruoli: List<String>, val personaggio: String?,
+)
+
+data class Carriera(val foto: String?, val nascita: LocalDate?, val morte: LocalDate?, val luogo: String?, val opere: List<Opera>)
+
 data class Scheda(
     val trama: String?,
     val regista: String?,
@@ -64,6 +79,8 @@ data class Scheda(
     val pubblico: String?,
     val recensioni: List<Recensione>,
     val ia: Boolean,
+    val attori: List<Persona> = emptyList(),
+    val troupe: List<Reparto> = emptyList(),
 )
 
 data class Programma(
@@ -154,6 +171,24 @@ private fun unisci(film: List<Film>): List<Film> = film.groupBy { it.id }.values
     )
 }
 
+private fun leggiPersona(o: JSONObject): Persona? {
+    val id = o.optLong("id").takeIf { it > 0 } ?: return null
+    return Persona(id.toString(), o.testo("name") ?: return null, o.testo("role"), o.web("photo"))
+}
+
+fun leggiCarriera(testo: String): Carriera {
+    val o = JSONObject(testo)
+    return Carriera(
+        foto = o.web("photo"), nascita = data(o.testo("born")), morte = data(o.testo("died")), luogo = o.testo("place"),
+        opere = o.getJSONArray("works").oggetti().mapNotNull { w ->
+            Opera(
+                w.testo("id") ?: return@mapNotNull null, w.testo("title") ?: return@mapNotNull null, data(w.testo("date")), w.optBoolean("tv"),
+                w.web("poster"), w.optInt("votes"), w.optJSONArray("roles").parole(), w.testo("character"),
+            )
+        }.distinctBy { it.id },
+    )
+}
+
 fun leggiProgramma(cinema: String, schede: String?): Programma {
     val radice = JSONObject(cinema)
     val sale = radice.getJSONObject("cinemas")
@@ -175,6 +210,10 @@ fun leggiProgramma(cinema: String, schede: String?): Programma {
                         Recensione(r.testo("source") ?: return@mapNotNull null, r.testo("quote") ?: return@mapNotNull null, r.web("url") ?: return@mapNotNull null)
                     },
                     ia = o.optBoolean("ai"),
+                    attori = o.optJSONArray("cast").oggetti().mapNotNull(::leggiPersona),
+                    troupe = o.optJSONArray("crew").oggetti().mapNotNull { r ->
+                        r.testo("job")?.let { Reparto(it, r.optJSONArray("people").oggetti().mapNotNull(::leggiPersona)) }?.takeIf { it.persone.isNotEmpty() }
+                    },
                 )
             }
         }?.toMap().orEmpty(),

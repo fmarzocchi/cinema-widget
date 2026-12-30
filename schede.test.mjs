@@ -1,5 +1,9 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { mkdtemp, readdir, writeFile } from 'node:fs/promises';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { aggiornaPersone, leggiPersona, leggiPersone } from './persone.mjs';
 import { scegliTrailer, leggiTmdb, citazionePresente, verifica, componi, daRifare } from './schede.mjs';
 import { acquistiAndromeda, acquistiTroisi, costruisciFeed } from './feeds.mjs';
 
@@ -46,4 +50,37 @@ test('link di acquisto per singolo spettacolo', () => {
   const [f] = costruisciFeed([{ titolo: 'Prova', proiezioni: [{ data: '2026-12-29', ora: '18:20', tags: [], link: 'https://b' }] }], { oggi: '2026-12-29' });
   assert.deepEqual(f.shows['2026-12-29'], [{ time: '18:20', tags: [], url: 'https://b' }]);
   assert.equal(f.id, 'prova');
+});
+
+test('persone: attori, troupe e filmografia', () => {
+  const p = (id, job, name = `P${id}`) => ({ id, job, name });
+  const f = leggiPersone({
+    cast: [{ id: 2, name: 'B', character: 'Volpe (voice)', order: 1 }, { id: 1, name: 'A', character: '', order: 0, profile_path: '/a.jpg' }, { id: 2, name: 'B', order: 5 }],
+    crew: [p(9, 'Editor'), p(3, 'Director'), p(3, 'Writer'), p(4, 'Screenplay'), p(5, 'Gaffer')],
+  });
+  assert.deepEqual(f.cast.map((c) => [c.id, c.role]), [[1, null], [2, 'Volpe (voce)']]);
+  assert.deepEqual(f.crew.map((r) => [r.job, r.people.map((x) => x.id)]), [['Regia', [3]], ['Sceneggiatura', [4, 3]], ['Montaggio', [9]]]);
+  const o = (id, extra) => ({ id, title: `F${id}`, media_type: 'movie', vote_count: id, release_date: '2020-01-01', ...extra });
+  const g = leggiPersona({
+    id: 3, name: 'C', combined_credits: {
+      cast: [o(1, { character: 'Tizio' }), o(5, { character: 'Self', genre_ids: [10767] }), o(6, { character: 'Self - Host', media_type: 'tv', title: undefined, name: 'S', release_date: undefined, first_air_date: '2019-01-01' })],
+      crew: [o(1, { job: 'Director' }), o(1, { job: 'Co-Director' }), o(2, { job: 'Thanks' }), o(3, { job: 'Gaffer', department: 'Lighting' })],
+    },
+  });
+  assert.deepEqual(g.works.map((w) => [w.id, w.roles, w.character]), [['tv-6', ['Nel ruolo di sé'], null], ['tmdb-3', ['Luci'], null], ['tmdb-1', ['Recitazione', 'Regia'], 'Tizio']]);
+});
+
+test('persone: scarica le nuove, tiene le fresche, toglie le altre', async () => {
+  const cartella = await mkdtemp(join(tmpdir(), 'persone-'));
+  await writeFile(join(cartella, '1.json'), JSON.stringify({ updatedAt: new Date().toISOString() }));
+  await writeFile(join(cartella, '7.json'), '{}');
+  const chieste = [];
+  const r = await aggiornaPersone([1, 2, 2, 8], { cartella, tmdbKey: 'k', leggiJson: async (u) => {
+    chieste.push(/person\/(\d+)/.exec(u)[1]);
+    if (u.includes('/8?')) throw new Error('HTTP 404');
+    return { id: 2, name: 'B' };
+  } });
+  assert.deepEqual(chieste.sort(), ['2', '8']);
+  assert.deepEqual((await readdir(cartella)).sort(), ['1.json', '2.json']);
+  assert.equal(r.avvisi.length, 1);
 });

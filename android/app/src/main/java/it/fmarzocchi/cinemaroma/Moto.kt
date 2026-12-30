@@ -19,7 +19,10 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.State
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.composed
 import androidx.compose.ui.graphics.graphicsLayer
@@ -49,8 +52,10 @@ fun Modifier.cascata(avanzamento: () -> Float, posto: Int) = graphicsLayer {
 /** Avanzamento di una cascata che parte quando [pronta] diventa vera; se lo è già all'inizio e [salta], è già finita. */
 @Composable
 fun rememberCascata(pronta: Boolean, salta: Boolean): () -> Float {
-    val a = remember { Animatable(if (pronta && salta) 1f else 0f) }
-    LaunchedEffect(pronta) { if (pronta && a.value < 1f) a.animateTo(1f, tween(750, 40, LinearEasing)) }
+    // Tornando indietro a una pagina già vista, l'entrata non si ripete.
+    var vista by rememberSaveable { mutableStateOf(false) }
+    val a = remember { Animatable(if (pronta && (salta || vista)) 1f else 0f) }
+    LaunchedEffect(pronta) { if (pronta) vista = true; if (pronta && a.value < 1f) a.animateTo(1f, tween(750, 40, LinearEasing)) }
     return { a.value }
 }
 

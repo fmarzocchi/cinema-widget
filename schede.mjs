@@ -2,7 +2,7 @@
  * Schede dei film per l'app: trama, trailer, regista, durata, critica, pubblico, recensioni.
  *
  * Due fonti:
- *   TMDB     trama ufficiale, trailer, immagine, regista e durata (serve TMDB_API_KEY)
+ *   TMDB     trama ufficiale, trailer, immagine, durata, attori e troupe (serve TMDB_API_KEY; vedi persone.mjs)
  *   Claude   trama breve, sintesi di critica e pubblico, recensioni senza spoiler, cercate
  *            sul web (serve ANTHROPIC_API_KEY; senza, l'app mostra trama ufficiale e voti)
  *
@@ -14,6 +14,7 @@
 import { readFile, writeFile, mkdir } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
+import { aggiornaPersone, leggiPersone } from './persone.mjs';
 
 const CACHE = join(dirname(fileURLToPath(import.meta.url)), 'cache', 'schede.json');
 const TMDB = 'https://api.themoviedb.org/3';
@@ -55,6 +56,7 @@ export function leggiTmdb(d) {
     runtime: d.runtime > 0 ? d.runtime : null,
     backdrop: d.backdrop_path ? `https://image.tmdb.org/t/p/w780${d.backdrop_path}` : null,
     trailer: scegliTrailer(d.videos?.results, d.original_language) || cercaTrailer(d),
+    ...leggiPersone(d.credits),
   };
 }
 
@@ -190,6 +192,8 @@ export function componi({ tmdb, ia } = {}) {
     runtime: tmdb?.runtime || null,
     backdrop: tmdb?.backdrop || null,
     trailer: tmdb?.trailer || null,
+    cast: tmdb?.cast || [],
+    crew: tmdb?.crew || [],
     critic: ia?.critic || null,
     audience: ia?.audience || null,
     reviews: ia?.reviews || [],
@@ -214,7 +218,7 @@ async function creaClient(avvisi) {
   }
 }
 
-export async function aggiornaSchede(film, { tmdbKey, leggiJson, leggiTesto, pulisci, client } = {}) {
+export async function aggiornaSchede(film, { tmdbKey, leggiJson, leggiTesto, pulisci, client, persone } = {}) {
   const avvisi = [];
   let cache = {};
   try {
@@ -226,7 +230,7 @@ export async function aggiornaSchede(film, { tmdbKey, leggiJson, leggiTesto, pul
   for (const f of film) {
     const voce = (cache[f.id] ||= {});
     const tmdbId = /^tmdb-(\d+)$/.exec(f.id)?.[1];
-    if (!tmdbKey || !tmdbId || (voce.tmdb?.lingua !== undefined && giorniDa(voce.tmdb.il) < GIORNI_TMDB)) continue;
+    if (!tmdbKey || !tmdbId || (voce.tmdb?.cast && giorniDa(voce.tmdb.il) < GIORNI_TMDB)) continue;
     try {
       const d = await leggiJson(
         `${TMDB}/movie/${tmdbId}?api_key=${tmdbKey}&language=it-IT&append_to_response=videos,credits&include_video_language=it,en`,
@@ -270,8 +274,19 @@ export async function aggiornaSchede(film, { tmdbKey, leggiJson, leggiTesto, pul
   await mkdir(dirname(CACHE), { recursive: true });
   await writeFile(CACHE, `${JSON.stringify(cache, null, 2)}\n`, 'utf8');
   const schede = Object.fromEntries(film.map((f) => [f.id, componi(cache[f.id])]));
+  let gente = null;
+  if (tmdbKey && persone) {
+    const ids = Object.values(schede).flatMap((s) => [...s.cast, ...s.crew.flatMap((r) => r.people)]).map((p) => p.id);
+    // Senza nemmeno un nome qualcosa non va con TMDB: meglio non toccare i file che ci sono.
+    if (ids.length) {
+      const { avvisi: a, ...conti } = await aggiornaPersone(ids, { cartella: persone, tmdbKey, leggiJson });
+      avvisi.push(...a);
+      gente = conti;
+    }
+  }
   const riepilogo = {
     film: film.length,
+    ...(gente ? { persone: gente } : {}),
     conTrailer: Object.values(schede).filter((s) => s.trailer).length,
     conCritica: Object.values(schede).filter((s) => s.critic).length,
     conRecensioni: Object.values(schede).filter((s) => s.reviews.length).length,

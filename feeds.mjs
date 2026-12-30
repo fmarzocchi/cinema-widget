@@ -1388,7 +1388,7 @@ async function main() {
     for (const v of Object.values(perSala).flat()) {
       if (v.id && !film.has(v.id)) film.set(v.id, v);
     }
-    const r = await aggiornaSchede([...film.values()], { tmdbKey: process.env.TMDB_API_KEY, leggiJson: fetchJson, leggiTesto: fetchText, pulisci: senzaTag });
+    const r = await aggiornaSchede([...film.values()], { tmdbKey: process.env.TMDB_API_KEY, leggiJson: fetchJson, leggiTesto: fetchText, pulisci: senzaTag, persone: join(DOCS, 'persone') });
     await writeFile(join(DOCS, 'schede.json'), `${JSON.stringify({ updatedAt: stato.updatedAt, films: r.schede })}\n`, 'utf8');
     stato.sheets = r.riepilogo;
     avvisi.push(...r.avvisi);

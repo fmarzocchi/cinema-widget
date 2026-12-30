@@ -103,14 +103,14 @@ private val Geist = FontFamily(
     Font(R.font.geist_regular), Font(R.font.geist_medium, FontWeight.Medium), Font(R.font.geist_semibold, FontWeight.SemiBold),
 )
 private val Carta = Color(0xFF1B1B1C)
-private val Tasto = Color(0xFF262628)
-private val Tenue = Color(0xFF97979D)
-private val Chiaro = Color(0xFFD6D6DB)
-private val Punto = Color(0xFFE5202B)
-private val Rosso = Color(0xFFFF5A62)
+internal val Tasto = Color(0xFF262628)
+internal val Tenue = Color(0xFF97979D)
+internal val Chiaro = Color(0xFFD6D6DB)
+internal val Punto = Color(0xFFE5202B)
+internal val Rosso = Color(0xFFFF5A62)
 
 @Composable
-private fun Titolo(testo: String, misura: TextUnit, modifier: Modifier = Modifier, colore: Color = Color.White, righe: Int = Int.MAX_VALUE) {
+internal fun Titolo(testo: String, misura: TextUnit, modifier: Modifier = Modifier, colore: Color = Color.White, righe: Int = Int.MAX_VALUE) {
     val contesto = LocalContext.current
     val grande = misura.value >= 24
     val tipi = remember { Tipi.di(contesto) }
@@ -123,7 +123,7 @@ private fun Titolo(testo: String, misura: TextUnit, modifier: Modifier = Modifie
 }
 
 @Composable
-private fun Corpo(
+internal fun Corpo(
     testo: String, misura: TextUnit = 14.sp, colore: Color = Chiaro, modifier: Modifier = Modifier,
     peso: FontWeight = FontWeight.Normal, righe: Int = Int.MAX_VALUE,
 ) = Text(
@@ -160,7 +160,7 @@ private fun Orario(s: Spettacolo, misura: TextUnit) = Row {
 
 /** Pillola bassa (34 dp) dentro un'area da toccare di 44 dp. */
 @Composable
-private fun Pillola(testo: String, scelta: Boolean, tocca: () -> Unit) = Box(
+internal fun Pillola(testo: String, scelta: Boolean, tocca: () -> Unit) = Box(
     Modifier.height(44.dp).premi(tocca = tocca),
     contentAlignment = Alignment.Center,
 ) {
@@ -428,7 +428,7 @@ private val NOMI_VOTI = listOf("letterboxd" to "Letterboxd", "imdb" to "IMDb", "
 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
-fun PaginaScheda(programma: Programma, film: Film, giornoIniziale: LocalDate?, adesso: LocalDateTime, condivisa: Modifier = Modifier, subito: Boolean = false, chiudi: () -> Unit) {
+fun PaginaScheda(programma: Programma, film: Film, giornoIniziale: LocalDate?, adesso: LocalDateTime, condivisa: Modifier = Modifier, subito: Boolean = false, volto: @Composable (String) -> Modifier = { Modifier }, apriPersona: (Persona) -> Unit = {}, chiudi: () -> Unit) {
     val contesto = LocalContext.current
     val sistema = LocalUriHandler.current
     val collegamenti = remember(sistema) {
@@ -484,6 +484,8 @@ fun PaginaScheda(programma: Programma, film: Film, giornoIniziale: LocalDate?, a
                 }
                 scheda?.trama?.let { Corpo(it, 16.sp, modifier = Modifier.padding(top = 18.dp)) }
             }
+
+            scheda?.let { Persone(it, Modifier.cascata(ingresso, 2), volto, apriPersona) }
 
             val giorni = programma.sale.values.flatten().filter { it.id == film.id }
                 .flatMap { f -> f.spettacoli.keys.filter { f.futuri(it, adesso).isNotEmpty() } }.distinct().sorted()
@@ -555,16 +557,19 @@ fun PaginaScheda(programma: Programma, film: Film, giornoIniziale: LocalDate?, a
             }
             Spacer(Modifier.height(24.dp))
         }
-        Box(
-            Modifier.statusBarsPadding().padding(start = 20.dp, top = 16.dp).size(44.dp).cascata(ingresso, 0).semantics { contentDescription = "Indietro" }
-                .premi(tocca = chiudi).clip(CircleShape).background(Color(0xCC1C1C1E)),
-            contentAlignment = Alignment.Center,
-        ) {
-            Canvas(Modifier.size(20.dp)) {
-                val w = 2.dp.toPx()
-                drawLine(Color.White, Offset(size.width * .65f, size.height * .15f), Offset(size.width * .3f, size.height * .5f), w, StrokeCap.Round)
-                drawLine(Color.White, Offset(size.width * .3f, size.height * .5f), Offset(size.width * .65f, size.height * .85f), w, StrokeCap.Round)
-            }
-        }
+        Indietro(Modifier.cascata(ingresso, 0), chiudi)
+    }
+}
+
+@Composable
+internal fun Indietro(modifier: Modifier, chiudi: () -> Unit) = Box(
+    Modifier.statusBarsPadding().padding(start = 20.dp, top = 16.dp).size(44.dp).then(modifier).semantics { contentDescription = "Indietro" }
+        .premi(tocca = chiudi).clip(CircleShape).background(Color(0xCC1C1C1E)),
+    contentAlignment = Alignment.Center,
+) {
+    Canvas(Modifier.size(20.dp)) {
+        val w = 2.dp.toPx()
+        drawLine(Color.White, Offset(size.width * .65f, size.height * .15f), Offset(size.width * .3f, size.height * .5f), w, StrokeCap.Round)
+        drawLine(Color.White, Offset(size.width * .3f, size.height * .5f), Offset(size.width * .65f, size.height * .85f), w, StrokeCap.Round)
     }
 }

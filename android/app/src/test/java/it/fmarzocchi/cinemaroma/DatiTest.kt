@@ -69,4 +69,18 @@ class DatiTest {
         assertEquals("IMAX·VO", p.film("a")!!.spettacoli[oggi]!!.single().etichetta)
         assertEquals("OGGI" to null, siglaGiorno(oggi, oggi)); assertEquals("GIO" to "31", siglaGiorno(oggi.plusDays(2), oggi))
     }
+
+    @Test fun personeECarriera() {
+        val schede = """{"films":{"a":{"cast":[{"id":7,"name":"Ada","role":"Volpe","photo":null},{"name":"senza id"}],
+            "crew":[{"job":"Regia","people":[{"id":3,"name":"Bo"}]},{"job":"Suono","people":[]}]},"b":{}}}"""
+        val p = leggiProgramma(cinema, schede)
+        assertEquals(listOf(Persona("7", "Ada", "Volpe", null)), p.schede["a"]!!.attori)
+        assertEquals(listOf(Reparto("Regia", listOf(Persona("3", "Bo", null, null)))), p.schede["a"]!!.troupe)
+        assertEquals(emptyList<Persona>(), p.schede["b"]!!.attori)
+        val c = leggiCarriera("""{"born":"1970-01-02","died":null,"works":[
+            {"id":"tmdb-1","title":"X","date":"2020-05-01","tv":false,"votes":3,"roles":["Recitazione","Regia"],"character":"Tizio"},
+            {"id":"tv-2","title":"Y","date":"","tv":true,"roles":["Nel ruolo di sé"]}]}""")
+        assertEquals(listOf("Nel ruolo di Tizio, regia", "Nel ruolo di sé"), c.opere.map { it.descrizione() })
+        assertNull(c.opere[1].data)
+    }
 }
