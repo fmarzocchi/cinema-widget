@@ -1,14 +1,14 @@
 {
-  "updatedAt": "2026-12-29T12:00:28.159Z",
-  "today": "2026-12-29",
+  "updatedAt": "2026-12-30T02:36:27.997Z",
+  "today": "2026-12-30",
   "ratingScale": 10,
   "ratingSources": {
     "film": 26,
-    "letterboxd": 6,
-    "imdb": 23,
-    "metacritic": 13,
-    "mubi": 17,
-    "media": 23
+    "letterboxd": 5,
+    "imdb": 24,
+    "metacritic": 15,
+    "mubi": 18,
+    "media": 25
   },
   "widgetUrl": "https://fmarzocchi.github.io/cinema-widget/cinema.json",
   "feeds": [
@@ -38,6 +38,14 @@
     }
   ],
   "warnings": [
-    "Letterboxd: 3 richieste fallite (HTTP 403), sospesa per questo giro"
-  ]
+    "Letterboxd: 3 richieste fallite (HTTP 403), sospesa per questo giro",
+    "Nessuna chiave Anthropic: le schede nuove hanno trama ufficiale e voti, senza recensioni"
+  ],
+  "sheets": {
+    "film": 26,
+    "conTrailer": 23,
+    "conCritica": 1,
+    "conRecensioni": 1,
+    "nuoveOggi": 0
+  }
 }
