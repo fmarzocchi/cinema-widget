@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@android:id/background"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/widget_ritaglio"
+    android:clipToOutline="true"
+    android:orientation="vertical">
+    <FrameLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:background="@drawable/widget_testa" android:layout_marginBottom="4dp">
+        <include layout="@layout/widget_testa" />
+    </FrameLayout>
+    <FrameLayout android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:background="@drawable/widget_ritaglio" android:clipToOutline="true">
+        <ViewFlipper android:id="@+id/cambio" android:layout_width="match_parent" android:layout_height="match_parent" android:inAnimation="@anim/widget_sale">
+            <ListView android:id="@+id/elenco" android:layout_width="match_parent" android:layout_height="match_parent" android:clipToPadding="false" android:divider="@null" android:dividerHeight="0dp" android:listSelector="@android:color/transparent" android:overScrollMode="never" android:scrollbars="none" />
+        </ViewFlipper>
+        <ImageView android:id="@+id/vuoto" android:layout_width="match_parent" android:layout_height="match_parent" android:scaleType="center" android:visibility="gone" android:background="@drawable/widget_striscia" />
+    </FrameLayout>
+</LinearLayout>

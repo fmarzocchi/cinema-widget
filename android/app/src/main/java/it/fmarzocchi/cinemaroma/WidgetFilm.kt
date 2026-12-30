@@ -4,6 +4,7 @@ import android.app.PendingIntent
 import android.app.WallpaperManager
 import android.appwidget.AppWidgetManager
 import android.appwidget.AppWidgetProvider
+import android.appwidget.AppWidgetProviderInfo
 import android.content.ComponentName
 import android.content.Context
 import android.content.Intent
@@ -14,7 +15,6 @@ import android.graphics.Color
 import android.graphics.LinearGradient
 import android.graphics.Paint
 import android.graphics.Path
-import android.graphics.PointF
 import android.graphics.Rect
 import android.graphics.RectF
 import android.graphics.Shader
@@ -22,6 +22,7 @@ import android.graphics.Typeface
 import android.graphics.drawable.BitmapDrawable
 import android.graphics.drawable.Icon
 import android.net.Uri
+import android.os.Build
 import android.os.Bundle
 import android.text.StaticLayout
 import android.text.TextPaint
@@ -29,6 +30,7 @@ import android.text.TextUtils
 import android.util.TypedValue
 import android.view.View
 import android.widget.RemoteViews
+import androidx.annotation.RequiresApi
 import coil.imageLoader
 import coil.request.ImageRequest
 import kotlinx.coroutines.CoroutineScope
@@ -36,7 +38,6 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.async
 import kotlinx.coroutines.awaitAll
 import kotlinx.coroutines.coroutineScope
-import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
@@ -48,14 +49,15 @@ import kotlin.math.ceil
 import kotlin.math.max
 import kotlin.math.min
 
-/** 2x2: i film di un cinema in una pila di schede. */
+/** Locandine: il muro del cinema. Le copertine una accanto all'altra, sotto ognuna i suoi orari. */
 class WidgetPiccolo : WidgetFilm()
-
-/** 2x4, stretto e lungo: la stessa pila, con la locandina grande in alto. */
 class WidgetAlto : WidgetFilm()
-
-/** 4x3: la stessa pila, con la locandina a sinistra. */
 class WidgetMedio : WidgetFilm()
+
+/** Strisce: ogni film è un fotogramma largo, senza pannello dietro. */
+class WidgetStriscePiccolo : WidgetFilm()
+class WidgetStrisceAlto : WidgetFilm()
+class WidgetStrisceMedio : WidgetFilm()
 
 /** 4x2: i film uno sotto l'altro, con gli orari accanto alle locandine. */
 class WidgetLargo : WidgetFilm()
@@ -80,7 +82,7 @@ abstract class WidgetFilm : AppWidgetProvider() {
     override fun onAppWidgetOptionsChanged(c: Context, m: AppWidgetManager, id: Int, o: Bundle) = inSecondoPiano { disegna(c, id) }
 
     override fun onDeleted(c: Context, ids: IntArray) {
-        scelte(c).edit().apply { ids.forEach { remove("sala-$it"); remove("ordine-$it"); remove("film-$it") } }.apply()
+        scelte(c).edit().apply { ids.forEach { remove("sala-$it"); remove("ordine-$it"); remove("film-$it"); remove("giorno-$it") } }.apply()
     }
 
     override fun onReceive(c: Context, i: Intent) {
@@ -89,6 +91,7 @@ abstract class WidgetFilm : AppWidgetProvider() {
         when (i.action) {
             SALA -> scelte.putInt("sala-$id", i.getIntExtra("n", 0)).remove("film-$id")
             ORDINE -> scelte.putInt("ordine-$id", ordine(c, id).dopo().ordinal).remove("film-$id")
+            GIORNO -> scelte.putString("giorno-$id", "${i.getStringExtra("giorno")}|${adessoRoma().toLocalDate()}")
             FILM -> scelte.putString("film-$id", i.getStringExtra("film"))
             AGGIORNA -> return Aggiornatore.ora(c, subito = true)
             else -> return super.onReceive(c, i)
@@ -111,9 +114,12 @@ abstract class WidgetFilm : AppWidgetProvider() {
     companion object {
         private const val SALA = "it.fmarzocchi.cinemaroma.w.SALA"
         private const val ORDINE = "it.fmarzocchi.cinemaroma.w.ORDINE"
+        private const val GIORNO = "it.fmarzocchi.cinemaroma.w.GIORNO"
         private const val AGGIORNA = "it.fmarzocchi.cinemaroma.w.AGGIORNA"
         private const val FILM = "it.fmarzocchi.cinemaroma.w.FILM"
-        internal val TIPI = listOf(WidgetPiccolo::class.java, WidgetAlto::class.java, WidgetMedio::class.java, WidgetLargo::class.java, WidgetGrande::class.java)
+        private val LOCANDINE = listOf(WidgetMedio::class.java, WidgetAlto::class.java, WidgetPiccolo::class.java)
+        private val STRISCE = listOf(WidgetStrisceMedio::class.java, WidgetStrisceAlto::class.java, WidgetStriscePiccolo::class.java)
+        internal val TIPI = LOCANDINE + STRISCE + listOf(WidgetLargo::class.java, WidgetGrande::class.java)
         private val turno = Mutex()
 
         // Ogni widget ricorda le sue scelte: se ne possono mettere due con cinema diversi.
@@ -121,9 +127,30 @@ abstract class WidgetFilm : AppWidgetProvider() {
         private fun sala(c: Context, id: Int) = Sala.entries[scelte(c).getInt("sala-$id", 0).coerceIn(0, 2)]
         private fun ordine(c: Context, id: Int) = Ordine.entries[scelte(c).getInt("ordine-$id", 0).coerceIn(0, 2)]
 
+        /** Il giorno scelto vale solo per oggi: domani il widget riparte da oggi. */
+        private fun giornoScelto(c: Context, id: Int, oggi: LocalDate): LocalDate = runCatching {
+            val (giorno, quando) = scelte(c).getString("giorno-$id", null)!!.split('|').map(LocalDate::parse)
+            giorno.takeIf { quando == oggi && it >= oggi }
+        }.getOrNull() ?: oggi
+
         suspend fun disegnaTutti(c: Context) {
             val m = AppWidgetManager.getInstance(c)
             for (t in TIPI) for (id in m.getAppWidgetIds(ComponentName(c, t))) disegna(c, id)
+            if (Build.VERSION.SDK_INT >= 35) runCatching { anteprime(c, m) }
+        }
+
+        /** Nella lista dei widget si vedono i film veri. Android accetta poche anteprime all'ora: basta una volta al giorno. */
+        @RequiresApi(35)
+        private suspend fun anteprime(c: Context, m: AppWidgetManager) {
+            val programma = Archivio.locale(c) ?: return
+            val oggi = adessoRoma().toLocalDate().toString()
+            for (t in LOCANDINE + STRISCE) {
+                val chiave = "anteprima-${t.simpleName}"
+                if (scelte(c).getString(chiave, null) == oggi) continue
+                val v = turno.withLock { viste(c, t, 0, Bundle.EMPTY, programma) }
+                if (!m.setWidgetPreview(ComponentName(c, t), AppWidgetProviderInfo.WIDGET_CATEGORY_HOME_SCREEN, v)) return
+                scelte(c).edit().putString(chiave, oggi).apply()
+            }
         }
 
         private suspend fun disegna(c: Context, id: Int, daCapo: Boolean = false) = turno.withLock {
@@ -131,50 +158,39 @@ abstract class WidgetFilm : AppWidgetProvider() {
             val tipo = TIPI.firstOrNull { id in m.getAppWidgetIds(ComponentName(c, it)) } ?: return@withLock
             val programma = Archivio.locale(c)
             val v = viste(c, tipo, id, m.getAppWidgetOptions(id), programma)
-            if (!daCapo) return@withLock m.updateAppWidget(id, v)
-            val poi = RemoteViews(c.packageName, pannello(tipo))
-            if (tipo in PILE) {
-                // La prima scheda sale dal basso e copre le altre, come quando si passa al film dopo.
-                // Le due mosse vanno separate: insieme, StackView salta l'animazione.
-                m.updateAppWidget(id, v.apply { setDisplayedChild(R.id.elenco, 1) })
-                delay(80)
-                poi.showPrevious(R.id.elenco)
-            } else {
-                m.updateAppWidget(id, v)
-                poi.setScrollPosition(R.id.elenco, 0)
-            }
-            m.partiallyUpdateAppWidget(id, poi)
+            m.updateAppWidget(id, v)
+            // Dall'inizio, con i film nuovi che entrano salendo.
+            if (daCapo) m.partiallyUpdateAppWidget(id, RemoteViews(c.packageName, pannello(tipo)).apply {
+                setScrollPosition(R.id.elenco, 0)
+                if (tipo in LOCANDINE || tipo in STRISCE) setDisplayedChild(R.id.cambio, 0)
+            })
         }
 
-        private val PILE = listOf(WidgetPiccolo::class.java, WidgetAlto::class.java, WidgetMedio::class.java)
         private fun pannello(tipo: Class<*>) = when (tipo) {
-            in PILE -> R.layout.widget_pila
+            in LOCANDINE -> R.layout.widget_locandine
+            in STRISCE -> R.layout.widget_strisce
             WidgetGrande::class.java -> R.layout.widget_indice
             else -> R.layout.widget_righe
         }
 
         internal suspend fun viste(c: Context, tipo: Class<*>, id: Int, o: Bundle, programma: Programma?, adesso: LocalDateTime = adessoRoma(), tinte: Tinta = Tinta.di(c)): RemoteViews {
-            val pila = tipo in PILE
-            val previsto = if (tipo == WidgetPiccolo::class.java || tipo == WidgetAlto::class.java) 167f else 351f
-            val larghezza = o.getInt(AppWidgetManager.OPTION_APPWIDGET_MIN_WIDTH).takeIf { it > 0 }?.toFloat() ?: previsto
+            if (tipo in LOCANDINE || tipo in STRISCE) return visteNuove(c, tipo, id, o, programma, adesso)
+            val larghezza = o.getInt(AppWidgetManager.OPTION_APPWIDGET_MIN_WIDTH).takeIf { it > 0 }?.toFloat() ?: 351f
             // Un widget ridimensionato prende la forma che sta meglio nello spazio nuovo.
             val stretto = larghezza < 240
             val modello = if (stretto) 167f else 351f
             // Tutto cresce in proporzione alla larghezza; se il widget è più alto si vedono più film.
             val u = (larghezza / modello).coerceIn(0.7f, 1.5f)
             val largo = larghezza / u
-            val altezza = (o.getInt(AppWidgetManager.OPTION_APPWIDGET_MAX_HEIGHT).takeIf { it > 0 }?.toFloat()
-                ?: when (tipo) { WidgetAlto::class.java, WidgetGrande::class.java -> 347f; WidgetMedio::class.java -> 256f; else -> 165f }) / u
             val sala = sala(c, id)
             val ordine = ordine(c, id)
             val giorni = programma?.perGiorno(sala, ordine, adesso).orEmpty()
             val locandine = coroutineScope {
                 giorni.values.flatten().mapNotNull { it.locandina }.distinct().take(40)
-                    .map { url -> async { url to withTimeoutOrNull(6_000) { if (pila && altezza > 200) grande(c, url) else CinemaWidget.locandina(c, url) } } }.awaitAll().toMap()
+                    .map { url -> async { url to withTimeoutOrNull(6_000) { CinemaWidget.locandina(c, url) } } }.awaitAll().toMap()
             }
-            // Android rifiuta i widget con immagini oltre 1,5 volte lo schermo: se serve si disegna meno fitto.
+            val massimo = memoriaMassima(c)
             val schermo = c.resources.displayMetrics
-            val massimo = (schermo.widthPixels.toLong() * schermo.heightPixels * 4 * 1.5 * 0.8).toLong().coerceIn(6_000_000, 18_000_000)
             lateinit var v: RemoteViews
             for (passo in 0..5) {
                 val m = Matita(c, u, min(schermo.density, 3f) * (1 - passo * 0.12f), tinte)
@@ -182,12 +198,176 @@ abstract class WidgetFilm : AppWidgetProvider() {
                 v.setColorStateList(android.R.id.background, "setBackgroundTintList", ColorStateList.valueOf(tinte.chiaro.pannello), ColorStateList.valueOf(tinte.scuro.pannello))
                 v.testata(c, tipo, id, m, sala, ordine, stretto)
                 v.vuoto(m, programma, giorni.isEmpty())
-                if (pila) v.pila(c, id, m, largo, altezza, u, stretto, giorni, sala, locandine, adesso)
-                else if (tipo == WidgetGrande::class.java) v.indice(c, id, m, largo, u, giorni, sala, locandine, adesso)
+                if (tipo == WidgetGrande::class.java) v.indice(c, id, m, largo, u, giorni, sala, locandine, adesso)
                 else v.righe(c, id, m, largo, u, giorni, sala, locandine, adesso, oraAggiornamento(programma?.aggiornato))
                 if (m.memoria <= massimo) break
             }
             return v
+        }
+
+        /** Android rifiuta i widget con immagini oltre 1,5 volte lo schermo: se serve si disegna meno fitto. */
+        private fun memoriaMassima(c: Context) = c.resources.displayMetrics.let { (it.widthPixels.toLong() * it.heightPixels * 4 * 1.5 * 0.8).toLong().coerceIn(6_000_000, 18_000_000) }
+
+        /** Locandine e Strisce: un cinema e un giorno alla volta. La forma dipende dallo spazio, non dal widget scelto. */
+        private suspend fun visteNuove(c: Context, tipo: Class<*>, id: Int, o: Bundle, programma: Programma?, adesso: LocalDateTime): RemoteViews {
+            val piccolo = tipo.simpleName.endsWith("Piccolo")
+            val alto = tipo.simpleName.endsWith("Alto")
+            val larghezza = o.getInt(AppWidgetManager.OPTION_APPWIDGET_MIN_WIDTH).takeIf { it > 0 }?.toFloat() ?: if (piccolo || alto) 167f else 351f
+            val altezza = o.getInt(AppWidgetManager.OPTION_APPWIDGET_MAX_HEIGHT).takeIf { it > 0 }?.toFloat() ?: if (alto) 347f else if (piccolo) 165f else 256f
+            val stretto = larghezza < 225
+            val u = (larghezza / if (stretto) 167f else if (larghezza < 310) 260f else 351f).coerceIn(0.8f, 1.5f)
+            val sala = sala(c, id)
+            val oggi = adesso.toLocalDate()
+            val giorni = (0L..5L).map { oggi.plusDays(it) }
+            val aperti = programma?.giorni(adesso, listOf(sala)).orEmpty().filter { it in giorni }
+            // Se quel giorno il cinema non ha (ancora) film, si passa al primo che ne ha.
+            val giorno = giornoScelto(c, id, oggi).let { if (it in aperti) it else aperti.firstOrNull() ?: oggi }
+            val film = programma?.elenco(sala, giorno, ordine(c, id), adesso).orEmpty().take(40)
+            val locandine = coroutineScope {
+                film.mapNotNull { it.locandina }.distinct().map { url -> async { url to withTimeoutOrNull(6_000) { grande(c, url) } } }.awaitAll().toMap()
+            }
+            lateinit var v: RemoteViews
+            for (passo in 0..6) {
+                val m = Matita(c, u, min(c.resources.displayMetrics.density, 3f) * (1 - passo * 0.11f), Tinta.NEUTRA)
+                v = RemoteViews(c.packageName, pannello(tipo))
+                v.testa(c, tipo, id, m, larghezza / u, stretto, sala, giorno, giorni, aperti)
+                v.vuoto(m, programma, film.isEmpty())
+                val voci = film.map { Voce(it, it.futuri(giorno, adesso), it.locandina?.let(locandine::get), descrizione(it, it.futuri(giorno, adesso), nomeGiorno(giorno, oggi)), MainActivity.dati(it, sala, giorno)) }
+                val elenco = if (tipo in LOCANDINE) locandine(c, m, larghezza, altezza, u, voci, oggi) else strisce(c, m, larghezza, altezza, u, stretto, voci, oggi)
+                v.setRemoteAdapter(R.id.elenco, elenco.build())
+                v.setPendingIntentTemplate(R.id.elenco, apri(c, id))
+                if (m.memoria <= memoriaMassima(c)) break
+            }
+            return v
+        }
+
+        private class Voce(val film: Film, val orari: List<Spettacolo>, val locandina: Bitmap?, val descrizione: String, val apri: Intent)
+
+        /** In alto: il cinema (un tocco passa al prossimo) e i giorni, tutti se c'è posto, altrimenti uno solo che cambia a ogni tocco. */
+        private fun RemoteViews.testa(
+            c: Context, tipo: Class<*>, id: Int, m: Matita, largo: Float, stretto: Boolean, sala: Sala, giorno: LocalDate, giorni: List<LocalDate>, aperti: List<LocalDate>,
+        ) {
+            val oggi = giorni.first()
+            fun vaiA(g: LocalDate) = PendingIntent.getBroadcast(
+                c, 0, Intent(c, tipo).setAction(GIORNO).setData(Uri.parse("cinema:$id/$g")).putExtra("widget", id).putExtra("giorno", g.toString()),
+                PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE,
+            )
+            val dopo = Sala.entries[(sala.ordinal + 1) % Sala.entries.size]
+            val caselle = listOf(R.id.giorno0, R.id.giorno1, R.id.giorno2, R.id.giorno3, R.id.giorno4, R.id.giorno5)
+            val margine = 6 / m.unita + 2 // a destra, in layout/widget_testa.xml, più gli arrotondamenti
+            val spazio: Float
+            if (stretto) {
+                val b = m.due { giornoSolo(siglaBreve(giorno, oggi)) }
+                spazio = largo - m.larga(b.scuro) - margine
+                immagine(R.id.giorno, b, "Giorno: ${nomeGiorno(giorno, oggi)}. Tocca per cambiare")
+                if (aperti.isNotEmpty()) setOnClickPendingIntent(R.id.giorno, vaiA(aperti[(aperti.indexOf(giorno) + 1) % aperti.size]))
+            } else {
+                setViewVisibility(R.id.giorno, View.GONE)
+                val passo = ((largo - margine - 128) / 6).coerceIn(25f, 34f)
+                spazio = largo - margine - passo * 6
+                caselle.forEachIndexed { n, vista ->
+                    val g = giorni[n]
+                    setViewVisibility(vista, View.VISIBLE)
+                    val aperto = g in aperti
+                    immagine(vista, m.due { casella(g, passo, g == giorno, aperto) }, nomeGiorno(g, oggi) + if (g == giorno) ", selezionato" else if (aperto) "" else ", nessun film")
+                    if (aperto) setOnClickPendingIntent(vista, vaiA(g))
+                }
+            }
+            immagine(R.id.cinema, m.due { cinema(sala, spazio) }, "${sala.nome}. Tocca per passare a ${dopo.nome}")
+            setOnClickPendingIntent(R.id.cinema, tocco(c, tipo, id, SALA, dopo.ordinal))
+        }
+
+        private fun RemoteViews.alPosto(vista: Int, x: Float, y: Float) {
+            setViewLayoutMargin(vista, RemoteViews.MARGIN_START, x, TypedValue.COMPLEX_UNIT_DIP)
+            setViewLayoutMargin(vista, RemoteViews.MARGIN_TOP, y, TypedValue.COMPLEX_UNIT_DIP)
+        }
+
+        /** I testi arrivano divisi per colore: il colore lo mette Android secondo la modalità. */
+        private fun RemoteViews.strati(viste: List<Int>, strati: List<Strato?>) = viste.zip(strati).forEach { (vista, strato) ->
+            setViewVisibility(vista, if (strato == null) View.GONE else View.VISIBLE)
+            if (strato != null) {
+                setImageViewBitmap(vista, strato.disegno)
+                setColorStateList(vista, "setImageTintList", ColorStateList.valueOf(strato.chiaro), ColorStateList.valueOf(strato.scuro))
+            }
+        }
+
+        private class Cella(val radice: Int, val locandina: Int, val strati: List<Int>)
+        private val CELLE = listOf(
+            Cella(R.id.cella0, R.id.locandina0, listOf(R.id.testi0, R.id.tenui0, R.id.accento0, R.id.rosso0)),
+            Cella(R.id.cella1, R.id.locandina1, listOf(R.id.testi1, R.id.tenui1, R.id.accento1, R.id.rosso1)),
+            Cella(R.id.cella2, R.id.locandina2, listOf(R.id.testi2, R.id.tenui2, R.id.accento2, R.id.rosso2)),
+        )
+
+        /** Righe di copertine. Non è una GridView perché quella accavalla le celle di altezza diversa. */
+        private fun locandine(c: Context, m: Matita, larghezza: Float, altezza: Float, u: Float, voci: List<Voce>, oggi: LocalDate): RemoteViews.RemoteCollectionItems.Builder {
+            val elenco = RemoteViews.RemoteCollectionItems.Builder().setViewTypeCount(1).setHasStableIds(true)
+            if (voci.isEmpty()) return elenco
+            val colonne = min(if (larghezza < 310) 2 else 3, voci.size)
+            val l = (larghezza - 2 * MURO - (colonne - 1) * FUGA) / colonne / u
+            val orari = voci.map { m.orariSotto(it.orari, l - 2, if (l < 90) 11f else 12f) }
+            // La copertina è alta quanto si può, lasciando visibili gli orari della prima riga.
+            val sotto = orari.take(colonne).maxOf { it.alto }
+            val libera = (altezza - 6) / u - 42 - sotto - 10
+            val a = libera.coerceIn(if (colonne == 1) 60f else if (sotto > 50) l * 0.8f else l * 0.95f, l * 1.5f)
+            voci.indices.chunked(colonne).forEachIndexed { n, riga ->
+                elenco.addItem(n.toLong(), RemoteViews(c.packageName, R.layout.widget_muro).apply {
+                    CELLE.forEachIndexed { i, cella ->
+                        val quale = riga.getOrNull(i)
+                        setViewVisibility(cella.radice, if (quale != null) View.VISIBLE else if (i < colonne) View.INVISIBLE else View.GONE)
+                        if (quale == null) return@forEachIndexed
+                        val voce = voci[quale]
+                        immagine(cella.locandina, m.copertina(voce.film, voce.locandina, l, a, oggi))
+                        val s = m.soloOrari(orari[quale], voce.orari)
+                        strati(cella.strati, s)
+                        cella.strati.forEach { setViewLayoutMargin(it, RemoteViews.MARGIN_TOP, (a + 3) * u, TypedValue.COMPLEX_UNIT_DIP) }
+                        setContentDescription(cella.radice, voce.descrizione)
+                        setOnClickFillInIntent(cella.radice, voce.apri)
+                    }
+                })
+            }
+            return elenco
+        }
+
+        /** Un fotogramma per film: largo, con i testi a sinistra; stretto, con i testi sotto. */
+        private fun strisce(c: Context, m: Matita, larghezza: Float, altezza: Float, u: Float, stretto: Boolean, voci: List<Voce>, oggi: LocalDate): RemoteViews.RemoteCollectionItems.Builder {
+            val elenco = RemoteViews.RemoteCollectionItems.Builder().setViewTypeCount(1).setHasStableIds(true)
+            val l = larghezza / u
+            val spazio = altezza / u - 45 / u
+            val velo = m.velo(stretto)
+            voci.forEachIndexed { n, voce ->
+                val foto = voce.locandina != null // senza, i testi prendono tutta la striscia
+                val t = if (stretto) m.testiStriscia(voce.film, voce.orari, oggi, l - 26, 14f, 17f * 0.66f) else m.testiStriscia(voce.film, voce.orari, oggi, if (foto) l * 0.58f - 15 else l - 30, 17f, 13f)
+                val figura: RectF
+                val alta: Float
+                val y: Float
+                if (stretto) {
+                    // Nel 2x2 la striscia sta tutta nel widget e lascia spuntare quella dopo.
+                    val f = if (spazio < 180) (spazio - 9 - 10 - t.alto + 8).coerceIn(40f, 84f) else if (voci.size == 1) 150f else 92f
+                    figura = RectF(0f, 0f, l, f)
+                    y = if (foto) f - 6 else 13f
+                    alta = y + t.alto + 9
+                } else {
+                    alta = max(101f, t.alto + 22)
+                    y = (alta - t.alto) / 2
+                    figura = RectF(l * 0.44f, 0f, l, alta)
+                }
+                elenco.addItem(n.toLong(), RemoteViews(c.packageName, R.layout.widget_striscia).apply {
+                    setViewLayoutHeight(R.id.scheda, alta * u, TypedValue.COMPLEX_UNIT_DIP)
+                    setViewVisibility(R.id.locandina, if (foto) View.VISIBLE else View.GONE)
+                    setViewVisibility(R.id.velo, if (foto) View.VISIBLE else View.GONE)
+                    if (foto) immagine(R.id.locandina, m.figura(voce.locandina, figura.width(), figura.height()))
+                    alPosto(R.id.locandina, figura.left * u, 0f)
+                    setImageViewBitmap(R.id.velo, velo)
+                    setColorStateList(R.id.velo, "setImageTintList", ColorStateList.valueOf(Tinta.NEUTRA.chiaro.pannello), ColorStateList.valueOf(Tinta.NEUTRA.scuro.pannello))
+                    setViewLayoutHeight(R.id.velo, (figura.height() + 1) * u, TypedValue.COMPLEX_UNIT_DIP)
+                    val viste = listOf(R.id.testi, R.id.tenui, R.id.accento, R.id.rosso)
+                    strati(viste, t.strati)
+                    viste.forEach { alPosto(it, (if (stretto) 13f else 15f) * u, y * u) }
+                    setContentDescription(R.id.scheda, voce.descrizione)
+                    setOnClickFillInIntent(R.id.scheda, voce.apri)
+                })
+            }
+            return elenco
         }
 
         private fun RemoteViews.immagine(vista: Int, b: Bitmap, descrizione: String? = null) {
@@ -278,51 +458,6 @@ abstract class WidgetFilm : AppWidgetProvider() {
             (c.imageLoader.execute(ImageRequest.Builder(c).data(url.replace("/w185/", "/w342/")).allowHardware(false).size(342, 513).build()).drawable as? BitmapDrawable)?.bitmap
                 ?: CinemaWidget.locandina(c, url)
 
-        /**
-         * Una scheda per film, una sull'altra. È lo StackView di Android: la scheda segue il dito.
-         * StackView va avanti scorrendo in giù; con i film al contrario si va avanti scorrendo in su, come in ogni elenco.
-         */
-        private fun RemoteViews.pila(
-            c: Context, id: Int, m: Matita, largo: Float, altezza: Float, u: Float, stretto: Boolean, giorni: Map<LocalDate, List<Film>>, sala: Sala,
-            locandine: Map<String, Bitmap?>, adesso: LocalDateTime,
-        ) {
-            val oggi = adesso.toLocalDate()
-            val tutti = giorni.flatMap { (g, l) -> l.map { g to it } }
-            // StackView lascia alle schede dietro un decimo dello spazio, in alto e a destra, e 4 dp intorno a ogni scheda.
-            val l = (largo - 2 * LATO / u) * 0.9f - 8 / u
-            val a = (altezza - (if (stretto) 38 else 42) - LATO / u) * 0.9f - 8 / u
-            val elenco = RemoteViews.RemoteCollectionItems.Builder().setViewTypeCount(1).setHasStableIds(true)
-            for (n in tutti.indices.map { (tutti.size - it) % tutti.size }) {
-                val (giorno, f) = tutti[n]
-                val orari = f.futuri(giorno, adesso)
-                val locandina = f.locandina?.let(locandine::get)
-                val s = m.scheda(f, orari, oggi, l, a, stretto, "${n + 1}/${tutti.size}")
-                elenco.addItem((f.id + giorno).hashCode().toLong(), RemoteViews(c.packageName, R.layout.widget_carta).apply {
-                    val (chiara, scura) = tinteDi(locandina)
-                    setColorStateList(R.id.scheda, "setBackgroundTintList", ColorStateList.valueOf(chiara), ColorStateList.valueOf(scura))
-                    fun posto(vista: Int, x: Float, y: Float) {
-                        setViewLayoutMargin(vista, RemoteViews.MARGIN_START, x * u, TypedValue.COMPLEX_UNIT_DIP)
-                        setViewLayoutMargin(vista, RemoteViews.MARGIN_TOP, y * u, TypedValue.COMPLEX_UNIT_DIP)
-                    }
-                    immagine(R.id.locandina, m.figura(locandina, s.locandina.width(), s.locandina.height()))
-                    posto(R.id.locandina, s.locandina.left, s.locandina.top)
-                    for ((vista, strato) in listOf(R.id.testi, R.id.tenui, R.id.accento, R.id.rosso) zip s.strati) {
-                        setViewVisibility(vista, if (strato == null) View.GONE else View.VISIBLE)
-                        if (strato == null) continue
-                        setImageViewBitmap(vista, strato.disegno)
-                        setColorStateList(vista, "setImageTintList", ColorStateList.valueOf(strato.chiaro), ColorStateList.valueOf(strato.scuro))
-                        posto(vista, s.testi.x, s.testi.y)
-                    }
-                    setViewVisibility(R.id.giorno, if (giorno == oggi) View.GONE else View.VISIBLE)
-                    if (giorno != oggi) immagine(R.id.giorno, m.due { etichetta(siglaBreve(giorno, oggi)) })
-                    setContentDescription(R.id.scheda, descrizione(f, orari, nomeGiorno(giorno, oggi)))
-                    setOnClickFillInIntent(R.id.scheda, MainActivity.dati(f, sala, giorno))
-                })
-            }
-            setRemoteAdapter(R.id.elenco, elenco.build())
-            setPendingIntentTemplate(R.id.elenco, apri(c, id))
-        }
-
         private fun RemoteViews.indice(
             c: Context, id: Int, m: Matita, largo: Float, u: Float, giorni: Map<LocalDate, List<Film>>, sala: Sala,
             locandine: Map<String, Bitmap?>, adesso: LocalDateTime,
@@ -377,7 +512,8 @@ abstract class WidgetFilm : AppWidgetProvider() {
         // In dp, come in layout/widget_righe.xml e widget_film.xml.
         private const val BORDO = 8
         private const val DENTRO = 6
-        private const val LATO = 3 // in layout/widget_pila.xml
+        private const val MURO = 9 // in layout/widget_muro.xml
+        private const val FUGA = 8
     }
 }
 
@@ -389,6 +525,12 @@ internal class Colori(
 /** I colori per la modalità chiara e per quella scura, ricavati dallo sfondo del telefono. */
 internal class Tinta(val chiaro: Colori, val scuro: Colori) {
     companion object {
+        /** Per Locandine e Strisce: bianco, nero e un rosso, uguali con qualunque sfondo. */
+        val NEUTRA = Tinta(
+            Colori(0xFFF7F7F5.toInt(), 0, 0, 0xFF5D5D5A.toInt(), 0xFF141414.toInt(), 0xFF5D5D5A.toInt(), 0xFFC8161E.toInt(), 0, 0),
+            Colori(0xFF101010.toInt(), 0, 0, 0xFFB9B9B6.toInt(), 0xFFFFFFFF.toInt(), 0xFFB9B9B6.toInt(), 0xFFFF5B50.toInt(), 0, 0),
+        )
+
         fun di(c: Context): Tinta {
             val sfondo = runCatching { WallpaperManager.getInstance(c).getWallpaperColors(WallpaperManager.FLAG_SYSTEM) }.getOrNull()
             return da(listOfNotNull(sfondo?.primaryColor, sfondo?.secondaryColor, sfondo?.tertiaryColor).map { it.toArgb() })
@@ -426,35 +568,21 @@ internal class Tinta(val chiaro: Colori, val scuro: Colori) {
     }
 }
 
-/** Il colore della scheda in chiaro e in scuro: la tinta che si vede di più nella locandina, molto smorzata. */
-internal fun tinteDi(locandina: Bitmap?): Pair<Int, Int> {
-    val spicchi = FloatArray(24)
-    val v = FloatArray(3)
-    if (locandina != null) for (y in 0 until 20) for (x in 0 until 14) {
-        Color.colorToHSV(locandina.getPixel(x * locandina.width / 14, y * locandina.height / 20), v)
-        spicchi[(v[0] / 15).toInt().coerceIn(0, 23)] += v[1] * v[2]
-    }
-    val forte = spicchi.indices.maxBy { spicchi[it] }
-    val s = (spicchi[forte] / 28).coerceAtMost(1f) // una locandina quasi grigia dà una scheda quasi grigia
-    val tinta = forte * 15 + 7.5f
-    return Color.HSVToColor(floatArrayOf(tinta, 0.13f * s, 0.97f)) to Color.HSVToColor(floatArrayOf(tinta, 0.6f * s, 0.22f))
-}
-
 /** Una parte di un disegno, di un colore solo: basta la forma, e il colore lo mette Android secondo la modalità. */
 internal class Strato(val disegno: Bitmap, val chiaro: Int, val scuro: Int)
 
-/** Dove vanno la locandina e i testi in una scheda della pila, e i testi divisi per colore. */
-internal class Disposizione(val locandina: RectF, val testi: PointF, val strati: List<Strato?>)
+/** I testi di una striscia, divisi per colore, e quanto sono alti. */
+internal class Testi(val alto: Float, val strati: List<Strato?>)
 
 /** Lo stesso disegno per la modalità chiara e per quella scura. */
 internal class Doppio(val chiaro: Bitmap, val scuro: Bitmap)
 
-/** Disegna i pezzi dei widget: Android non ammette caratteri propri nei widget. Una unità vale [u] dp. */
-internal class Matita(c: Context, u: Float, fitto: Float, private val tinta: Tinta) {
+/** Disegna i pezzi dei widget: Android non ammette caratteri propri nei widget. Una unità vale [unita] dp. */
+internal class Matita(c: Context, val unita: Float, fitto: Float, private val tinta: Tinta) {
     private val punti = (160 * fitto).toInt() // Android vuole densità intere: arrotondata prima, le misure tornano
     private val nitidezza = punti / 160f
     private var tinte = tinta.scuro
-    private val k = nitidezza * u
+    private val k = nitidezza * unita
     private val serif = Tipi.di(c).testo
     private val medio: Typeface = c.resources.getFont(R.font.geist_medium)
     private val normale: Typeface = c.resources.getFont(R.font.geist_regular)
@@ -481,6 +609,7 @@ internal class Matita(c: Context, u: Float, fitto: Float, private val tinta: Tin
 
     /** L'altezza di un disegno, in unità. */
     fun alta(b: Bitmap) = b.height / k
+    fun larga(b: Bitmap) = b.width / k
 
     private fun pieno(colore: Int) = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = colore }
     private fun linea(colore: Int, spessore: Float) = pieno(colore).apply {
@@ -597,22 +726,43 @@ internal class Matita(c: Context, u: Float, fitto: Float, private val tinta: Tin
 
     /* --------------------------------------------------------------- orari -- */
 
-    /** Gli orari incolonnati, misurati prima di disegnarli: [largo] e [alto] sono lo spazio che occupano davvero. */
-    internal inner class Orari(private val voci: List<Spettacolo>, val alte: Float, private val colonne: Int) {
+    /**
+     * Gli orari, misurati prima di disegnarli: [largo] e [alto] sono lo spazio che occupano davvero.
+     * Di solito stanno in colonna; con [aCapo] si seguono come parole, e in poco spazio ne entrano di più.
+     */
+    internal inner class Orari(private val voci: List<Spettacolo>, val alte: Float, colonne: Int, fitti: Boolean = false, aCapo: Float? = null) {
         private val ora = cifre(alte, tinte.testo)
-        private val nota = penna(max(8.2f, alte * 0.72f), tinte.testo)
-        private fun misura(s: Spettacolo) = ora.measureText(s.ora) + (s.etichetta?.let { nota.measureText(it) + 2 } ?: 0f)
-        private val larghi = (0 until colonne).map { c -> voci.filterIndexed { i, _ -> i % colonne == c }.maxOfOrNull(::misura) ?: 0f }
-        val righe = (voci.size + colonne - 1) / colonne
+        private val nota = penna(max(if (fitti) 7.6f else 8.2f, alte * 0.72f), tinte.testo)
         val passo = alte * 1.58f
-        private val spazio = alte * 0.85f
-        val largo = larghi.sum() + spazio * (colonne - 1)
+        private val posti: List<Pair<Float, Int>> // la x e la riga di ogni orario
+        val righe: Int
+        val largo: Float
+
+        init {
+            val spazio = alte * if (fitti) 0.75f else 0.85f
+            val misure = voci.map { s -> ora.measureText(s.ora) + (s.etichetta?.let { nota.measureText(it) + 2 } ?: 0f) }
+            if (aCapo == null) {
+                val larghi = (0 until colonne).map { c -> misure.filterIndexed { i, _ -> i % colonne == c }.maxOrNull() ?: 0f }
+                posti = voci.indices.map { (larghi.take(it % colonne).sum() + spazio * (it % colonne)) to it / colonne }
+                largo = larghi.sum() + spazio * (colonne - 1)
+            } else {
+                var x = 0f
+                var y = 0
+                posti = misure.map { m ->
+                    if (x > 0 && x + m > aCapo) { x = 0f; y++ }
+                    (x to y).also { x += m + spazio }
+                }
+                largo = posti.zip(misure) { (x, _), m -> x + m }.maxOrNull() ?: 0f
+            }
+            righe = (posti.lastOrNull()?.second ?: -1) + 1
+        }
+
         val alto = righe * passo
 
         fun disegna(t: Canvas, x: Float, y: Float) = voci.forEachIndexed { i, s ->
-            ora.color = tinte.testo // la pila ridisegna gli stessi orari con altri colori
-            val cx = x + larghi.take(i % colonne).sum() + spazio * (i % colonne)
-            val cy = y + (i / colonne) * passo + alte * 1.27f
+            ora.color = tinte.testo // gli stessi orari si ridisegnano una volta per colore
+            val cx = x + posti[i].first
+            val cy = y + posti[i].second * passo + alte * 1.27f
             t.drawText(s.ora, cx, cy, ora)
             s.etichetta?.let {
                 nota.color = if (it == "VO") tinte.scritta else tinte.rosso
@@ -638,15 +788,7 @@ internal class Matita(c: Context, u: Float, fitto: Float, private val tinta: Tin
     /* --------------------------------------------------------------- film -- */
 
     /** Una locandina senza angoli tondi, che li mette la vista: così pesa la metà. */
-    fun figura(b: Bitmap?, l: Float, a: Float) = tela(l, a, Bitmap.Config.RGB_565) { immagine(b, RectF(0f, 0f, l, a), 0f) }
-
-    fun etichetta(s: String): Bitmap {
-        val t = penna(10.5f, tinte.suAccento)
-        return tela(t.measureText(s) + 10, 16f) {
-            drawRoundRect(0f, 0f, t.measureText(s) + 10, 16f, 8f, 8f, pieno(tinte.accento))
-            drawText(s, 5f, 11.7f, t)
-        }
-    }
+    fun figura(b: Bitmap?, l: Float, a: Float) = tela(l, a, Bitmap.Config.RGB_565) { immagine(b, RectF(0f, 0f, l + 1, a + 1), 0f) } // un punto in più: niente filo nero sul bordo
 
     /** Lo stesso disegno una volta per colore, tenendo ogni volta solo le parti di quel colore. */
     private fun strati(l: Float, a: Float, voci: List<Spettacolo>, disegno: Canvas.() -> Unit): List<Strato?> {
@@ -665,60 +807,132 @@ internal class Matita(c: Context, u: Float, fitto: Float, private val tinta: Tin
         )
     }
 
+    /* --------------------------------------------------------------- Locandine e Strisce -- */
+
+    /** Il corpo più grande, tra [corpo] e [minimo], con cui la scritta sta nello spazio dato. */
+    private fun entra(s: String, corpo: Float, minimo: Float, largo: Float, colore: Int): TextPaint {
+        var q = corpo
+        while (q > minimo && penna(q, colore).measureText(s) > largo) q -= 0.5f
+        return penna(q, colore)
+    }
+
+    /** Il nome del cinema: intero se ci sta, altrimenti corto; le due freccette dicono che si può cambiare. */
+    fun cinema(s: Sala, largo: Float): Bitmap {
+        val spazio = largo - 14 - 14 - 4
+        val nome = if (entra(s.nome, 16f, 14f, spazio, 0).measureText(s.nome) <= spazio) s.nome else s.nome.substringBefore(' ')
+        val t = entra(nome, 16f, 11f, spazio, tinte.testo)
+        val testo = TextUtils.ellipsize(nome, t, spazio, TextUtils.TruncateAt.END).toString()
+        val fine = 14 + t.measureText(testo)
+        return tela(min(largo, fine + 18), 42f) {
+            drawText(testo, 14f, 26.6f, t)
+            val p = linea(tinte.tenue, 1.3f)
+            for ((y, verso) in listOf(19.3f to -1, 22.9f to 1))
+                drawPath(Path().apply { moveTo(fine + 6, y); lineTo(fine + 8.8f, y + 2.8f * verso); lineTo(fine + 11.6f, y) }, p)
+        }
+    }
+
+    fun giornoSolo(s: String): Bitmap {
+        val t = penna(14.5f, tinte.rosso)
+        return tela(t.measureText(s) + 20, 42f) { drawText(s, 7f, 26.4f, t) }
+    }
+
+    /** Un giorno della fila: l'iniziale e il numero. Quello scelto è pieno, quelli senza film quasi spariscono. */
+    fun casella(g: LocalDate, largo: Float, scelto: Boolean, aperto: Boolean): Bitmap = tela(largo, 42f) {
+        val colore = if (scelto) tinte.testo else tinte.tenue
+        val forza = if (aperto) 255 else 90
+        val lettera = penna(9f, if (scelto) tinte.rosso else colore).apply { textAlign = Paint.Align.CENTER; alpha = forza }
+        val numero = cifre(12.5f, colore).apply { textAlign = Paint.Align.CENTER; alpha = forza }
+        drawText("LMMGVSD"[g.dayOfWeek.value - 1].toString(), largo / 2, 14.6f, lettera)
+        drawText(g.dayOfMonth.toString(), largo / 2, 31f, numero)
+    }
+
+    private fun eta(f: Film, oggi: LocalDate): String? = f.uscita?.let {
+        val g = ChronoUnit.DAYS.between(it, oggi)
+        if (g < 0) "Anteprima" else if (g == 0L) "Esce oggi" else if (g == 1L) "1 giorno" else if (g <= 99) "$g giorni" else it.year.toString()
+    }
+
     /**
-     * Una scheda della pila, grande [l] x [a]. Lo spazio si divide partendo dagli orari: la locandina prende quello che resta,
-     * così anche con tredici spettacoli si leggono tutti.
+     * Gli orari nei widget nuovi. Fino a tre righe si stringono un po' per occuparne meno; se sono di più restano piccoli
+     * e fitti, e quando le colonne sprecano spazio vanno a capo come parole. Mai sotto il leggibile: è l'elenco a scorrere.
      */
-    fun scheda(f: Film, voci: List<Spettacolo>, oggi: LocalDate, l: Float, a: Float, stretta: Boolean, conto: String): Disposizione {
-        val d = if (stretta) 7f else 8f
-        if (!stretta) {
-            val figura = RectF(d, d, d + min((a - 2 * d) * 0.68f, l * 0.42f), a - d)
-            val x = figura.right + 11
-            val largo = l - x - 13 // il bordo destro si vede anche quando la scheda è dietro: resta senza scritte
-            val t = impagina(f.titolo, 17f, largo, 2)
-            val sopra = t.height + 32f
-            val o = orari(voci, largo, a - d - 4 - sopra, 16f)
-            // Il conto dei film sta in basso a destra, se gli orari lo lasciano libero.
-            val c = penna(12f, 0)
-            val libero = sopra + o.alto + 15 < a - 2 * d
-            return Disposizione(figura, PointF(x, d + 2), strati(largo, if (libero) a - 2 * d - 2 else sopra + o.alto + 2, voci) {
-                t(f, largo, 17f, 2).draw(this)
-                voto(f, oggi, 0f, t.height + 18f, 14f)
-                o.disegna(this, 0f, sopra - 4)
-                if (libero) drawText(conto, largo - c.measureText(conto) - 2, a - 2 * d - 6, penna(12f, tinte.tenue))
-            })
+    fun orariSotto(voci: List<Spettacolo>, largo: Float, alte: Float): Orari {
+        fun colonne(a: Float) = (min(6, voci.size) downTo 1).map { Orari(voci, a, it, true) }.firstOrNull { it.largo <= largo }
+        val prove = generateSequence(alte) { it - 0.5f }.takeWhile { it >= 9f }.mapNotNull(::colonne).toList()
+        val poche = prove.firstOrNull { it.righe == 1 && it.alte >= alte - 1 } ?: prove.firstOrNull { it.righe <= 2 && it.alte >= alte - 1.5f } ?: prove.firstOrNull { it.righe <= 3 }
+        val o = poche ?: run {
+            val fitte = listOf(10f, 9.5f, 9f)
+            val incolonnati = fitte.mapNotNull(::colonne).minByOrNull { it.righe }
+            val seguiti = fitte.map { Orari(voci, it, 1, true, largo) }.minBy { it.righe }
+            if (incolonnati == null || seguiti.righe <= incolonnati.righe * 0.8f) return seguiti
+            incolonnati
         }
-        val largo = l - 2 * d
-        if (a > l * 1.35f) {
-            val t = impagina(f.titolo, 15f, largo, 2)
-            val sopra = t.height + 26f
-            val o = orari(voci, largo, a * 0.42f - 26, 14f)
-            // La locandina arriva ai bordi: dietro si vedono spuntare le altre.
-            val figura = RectF(0f, 0f, l, (a - d - 6 - sopra - o.alto).coerceAtMost(l * 1.5f))
-            return Disposizione(figura, PointF(d, figura.bottom + 8), strati(largo, sopra + o.alto + 2, voci) {
-                t(f, largo, 15f, 2).draw(this)
-                voto(f, oggi, 0f, t.height + 16f, 13f)
-                o.disegna(this, 0f, sopra - 3)
-            })
+        // A parità di righe le colonne si pareggiano: 3 e 2, non 4 e 1.
+        return (1..voci.size).map { Orari(voci, o.alte, it, true) }.firstOrNull { it.righe == o.righe && it.largo <= largo } ?: o
+    }
+
+    fun soloOrari(o: Orari, voci: List<Spettacolo>) = strati(o.largo + 1.5f, o.alto + 2, voci) { o.disegna(this, 1f, 0f) }
+
+    /** La copertina con il voto, in alto perché in basso di solito c'è il titolo. Senza immagine ci sta scritto il titolo: è l'unico modo per riconoscere il film. */
+    fun copertina(f: Film, b: Bitmap?, l: Float, a: Float, oggi: LocalDate) = tela(l, a, Bitmap.Config.RGB_565) {
+        val prima = tinte
+        tinte = Tinta.NEUTRA.scuro // sulla copertina i colori sono gli stessi in chiaro e in scuro
+        if (b != null) immagine(b, RectF(0f, 0f, l + 1, a + 1), 0f) else {
+            drawColor(0xFF2B2B2B.toInt())
+            val t = titolo(f.titolo, if (l < 90) 14f else 16f, 8.5f, l - 14, ((a - 32) / 11).toInt().coerceIn(1, 5), a - 32)
+            save(); translate(8f, 28f); t.draw(this); restore()
         }
-        // 2x2: più orari ci sono, più la locandina si stringe.
-        val basso = d - 1
-        var alta = 62f
-        var o = orari(voci, largo, a - 2 * basso - alta - 2, 12f)
-        while (o.alte < 9.4f && alta > 36) { alta -= 4; o = orari(voci, largo, a - 2 * basso - alta - 2, 12f) }
-        val figura = RectF(d, d, d + alta * 0.69f, d + alta)
-        val x = figura.width() + 8
-        val righe = if (alta >= 52) 2 else 1
-        val t = impagina(f.titolo, 13f, largo - x, righe)
-        val y = max(0f, (alta - t.height - 18) / 2)
-        return Disposizione(figura, PointF(d, d), strati(largo, alta + 2 + o.alto, voci) {
-            save(); translate(x, y); t(f, largo - x, 13f, righe).draw(this); restore()
-            voto(f, oggi, x, y + t.height + 15, 12f, corto = true)
-            o.disegna(this, 0f, alta + 2)
+        val t = penna(11.5f, Color.WHITE)
+        val voto = f.voto.voto()
+        val quanto = quando(f, oggi, corto = l < 90)
+        val g = penna(10.5f, 0xFFD5D5D2.toInt(), normale)
+        val base = 5 + 10.5f + t.measureText(voto) + 6
+        val conEta = quanto != null && 10 + base + 5 + g.measureText(quanto) <= l
+        val largo = base + if (conEta) 5 + g.measureText(quanto) else 0f
+        drawRoundRect(5f, 5f, 5 + largo, 22.5f, 8.75f, 8.75f, pieno(0xC2000000.toInt()))
+        stella(10f, 8.9f, 9.6f)
+        drawText(voto, 21f, 17.7f, t)
+        if (conEta) drawText(quanto!!, base + 4, 17.6f, g)
+        tinte = prima
+    }
+
+    /** Un titolo lungo prima va a capo, poi si stringe, e solo alla fine si taglia. */
+    private fun titolo(s: String, corpo: Float, minimo: Float, largo: Float, righe: Int, alto: Float = Float.MAX_VALUE): StaticLayout {
+        var q = corpo
+        while (true) {
+            val t = impagina(s, q, largo, righe)
+            // Una parola più larga dello spazio verrebbe spezzata: anche allora si stringe.
+            val intera = s.split(' ').all { penna(q, 0).measureText(it) <= largo }
+            if (q <= minimo || intera && t.getEllipsisCount(t.lineCount - 1) == 0 && t.height <= alto) return t
+            q -= 0.5f
+        }
+    }
+
+    fun testiStriscia(f: Film, voci: List<Spettacolo>, oggi: LocalDate, largo: Float, corpo: Float, alte: Float): Testi {
+        val righe = if (corpo > 15) 3 else 2
+        val alto = titolo(f.titolo, corpo, corpo * 0.8f, largo, righe).height.toFloat()
+        val o = orariSotto(voci, largo, alte)
+        val totale = alto + 22 + o.alto
+        val corpoVoto = if (corpo > 15) 13f else 12.5f
+        return Testi(totale, strati(largo + 2, totale + 2, voci) {
+            titolo(f.titolo, corpo, corpo * 0.8f, largo, righe).draw(this)
+            val y = alto + 14.5f
+            val t = penna(corpoVoto, tinte.testo)
+            stella(0f, y - corpoVoto * 0.8f, corpoVoto * 0.9f)
+            drawText(f.voto.voto(), corpoVoto * 1.1f, y, t)
+            eta(f, oggi)?.let { drawText(it, corpoVoto * 1.1f + t.measureText(f.voto.voto()) + 9, y, penna(corpoVoto, tinte.tenue, normale)) }
+            o.disegna(this, 0f, alto + 21)
         })
     }
 
-    private fun t(f: Film, largo: Float, corpo: Float, righe: Int) = impagina(f.titolo, corpo, largo, righe)
+    /** La sfumatura che porta la locandina nel colore della striscia: solo la forma, il colore lo mette Android. */
+    fun velo(inGiu: Boolean): Bitmap = Bitmap.createBitmap(if (inGiu) 1 else 128, if (inGiu) 128 else 1, Bitmap.Config.ARGB_8888).apply {
+        for (i in 0 until 128) {
+            val x = (i + 0.5f) / 128
+            val q = ((if (inGiu) x - 0.42f else 0.86f - x) / if (inGiu) 0.5f else 0.36f).coerceIn(0f, 1f)
+            setPixel(if (inGiu) 0 else i, if (inGiu) i else 0, Color.argb((255 * q * q * (3 - 2 * q)).toInt(), 255, 255, 255))
+        }
+        memoria += byteCount
+    }
 
     /** 4x2: titolo e voto sulla prima riga, sotto tutti gli orari. */
     fun testiConOrari(f: Film, l: List<Spettacolo>, oggi: LocalDate, largo: Float): Bitmap {

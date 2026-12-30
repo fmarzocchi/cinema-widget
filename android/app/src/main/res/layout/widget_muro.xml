@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Una riga di copertine: due o tre, secondo lo spazio. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:baselineAligned="false"
+    android:orientation="horizontal"
+    android:paddingHorizontal="9dp"
+    android:paddingBottom="7dp">
+    <FrameLayout android:id="@+id/cella0" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1">
+        <ImageView android:id="@+id/locandina0" android:layout_width="wrap_content" android:layout_height="wrap_content" android:background="@drawable/widget_copertina" android:clipToOutline="true" android:foreground="?android:attr/selectableItemBackground" />
+        <ImageView android:id="@+id/testi0" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+        <ImageView android:id="@+id/tenui0" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+        <ImageView android:id="@+id/accento0" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+        <ImageView android:id="@+id/rosso0" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+    </FrameLayout>
+    <FrameLayout android:id="@+id/cella1" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:layout_marginStart="8dp">
+        <ImageView android:id="@+id/locandina1" android:layout_width="wrap_content" android:layout_height="wrap_content" android:background="@drawable/widget_copertina" android:clipToOutline="true" android:foreground="?android:attr/selectableItemBackground" />
+        <ImageView android:id="@+id/testi1" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+        <ImageView android:id="@+id/tenui1" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+        <ImageView android:id="@+id/accento1" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+        <ImageView android:id="@+id/rosso1" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+    </FrameLayout>
+    <FrameLayout android:id="@+id/cella2" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:layout_marginStart="8dp">
+        <ImageView android:id="@+id/locandina2" android:layout_width="wrap_content" android:layout_height="wrap_content" android:background="@drawable/widget_copertina" android:clipToOutline="true" android:foreground="?android:attr/selectableItemBackground" />
+        <ImageView android:id="@+id/testi2" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+        <ImageView android:id="@+id/tenui2" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+        <ImageView android:id="@+id/accento2" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+        <ImageView android:id="@+id/rosso2" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+    </FrameLayout>
+</LinearLayout>

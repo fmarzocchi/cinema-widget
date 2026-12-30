@@ -42,6 +42,24 @@
             </intent-filter>
             <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_info_medio" />
         </receiver>
+        <receiver android:name=".WidgetStriscePiccolo" android:exported="false" android:label="@string/widget_strisce_piccolo">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_info_strisce_piccolo" />
+        </receiver>
+        <receiver android:name=".WidgetStrisceAlto" android:exported="false" android:label="@string/widget_strisce_alto">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_info_strisce_alto" />
+        </receiver>
+        <receiver android:name=".WidgetStrisceMedio" android:exported="false" android:label="@string/widget_strisce_medio">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_info_strisce_medio" />
+        </receiver>
         <receiver android:name=".WidgetLargo" android:exported="false" android:label="@string/widget_largo">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
