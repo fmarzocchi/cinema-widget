@@ -27,5 +27,6 @@
         <item name="android:scrollbars">none</item>
     </style>
     <color name="widget_sfondo">#FDFBFF</color>
+    <color name="widget_film">#12000000</color>
     <color name="widget_scheda">#EFEDF2</color>
 </resources>

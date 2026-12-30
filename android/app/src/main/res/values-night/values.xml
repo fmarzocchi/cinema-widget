@@ -1,4 +1,5 @@
 <resources>
     <color name="widget_sfondo">#1C1C1D</color>
+    <color name="widget_film">#17FFFFFF</color>
     <color name="widget_scheda">#252528</color>
 </resources>

@@ -18,6 +18,7 @@ import android.graphics.Rect
 import android.graphics.RectF
 import android.graphics.Shader
 import android.graphics.Typeface
+import android.graphics.drawable.Icon
 import android.net.Uri
 import android.os.Bundle
 import android.text.StaticLayout
@@ -124,7 +125,7 @@ abstract class WidgetFilm : AppWidgetProvider() {
 
         private fun pannello(tipo: Class<*>) = if (tipo == WidgetGrande::class.java) R.layout.widget_indice else R.layout.widget_righe
 
-        internal suspend fun viste(c: Context, tipo: Class<*>, id: Int, o: Bundle, programma: Programma?, adesso: LocalDateTime = adessoRoma(), tinte: Colori = Colori.di(c)): RemoteViews {
+        internal suspend fun viste(c: Context, tipo: Class<*>, id: Int, o: Bundle, programma: Programma?, adesso: LocalDateTime = adessoRoma(), tinte: Tinta = Tinta.di(c)): RemoteViews {
             val piccolo = tipo == WidgetPiccolo::class.java
             val modello = if (piccolo) 167f else 351f
             val larghezza = o.getInt(AppWidgetManager.OPTION_APPWIDGET_MIN_WIDTH).takeIf { it > 0 }?.toFloat() ?: modello
@@ -148,7 +149,7 @@ abstract class WidgetFilm : AppWidgetProvider() {
             for (passo in 0..5) {
                 val m = Matita(c, u, min(schermo.density, 3f) * (1 - passo * 0.12f), tinte)
                 v = RemoteViews(c.packageName, pannello(tipo))
-                v.setColorStateList(android.R.id.background, "setBackgroundTintList", ColorStateList.valueOf(tinte.pannello))
+                v.setColorStateList(android.R.id.background, "setBackgroundTintList", ColorStateList.valueOf(tinte.chiaro.pannello), ColorStateList.valueOf(tinte.scuro.pannello))
                 v.testata(c, tipo, id, m, sala, ordine, piccolo)
                 v.vuoto(m, programma, giorni.isEmpty())
                 if (tipo == WidgetGrande::class.java) v.indice(c, id, m, largo, u, giorni, sala, locandine, adesso)
@@ -163,6 +164,12 @@ abstract class WidgetFilm : AppWidgetProvider() {
             setContentDescription(vista, descrizione ?: "")
         }
 
+        /** Android sceglie da solo tra i due disegni quando il telefono passa da chiaro a scuro. */
+        private fun RemoteViews.immagine(vista: Int, d: Doppio, descrizione: String? = null) {
+            setIcon(vista, "setImageIcon", Icon.createWithBitmap(d.chiaro), Icon.createWithBitmap(d.scuro))
+            setContentDescription(vista, descrizione ?: "")
+        }
+
         private fun tocco(c: Context, tipo: Class<*>, id: Int, azione: String, n: Int = 0) = PendingIntent.getBroadcast(
             c, 0, Intent(c, tipo).setAction(azione).setData(Uri.parse("cinema:$id/$n")).putExtra("widget", id).putExtra("n", n),
             PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE,
@@ -171,16 +178,16 @@ abstract class WidgetFilm : AppWidgetProvider() {
         private fun RemoteViews.testata(c: Context, tipo: Class<*>, id: Int, m: Matita, sala: Sala, ordine: Ordine, piccolo: Boolean) {
             listOf(R.id.tasto0, R.id.tasto1, R.id.tasto2).forEachIndexed { n, vista ->
                 val s = Sala.entries[n]
-                immagine(vista, m.linguetta(s, s == sala, piccolo), if (s == sala) "${s.nome}, selezionato" else s.nome)
+                immagine(vista, m.due { linguetta(s, s == sala, piccolo) }, if (s == sala) "${s.nome}, selezionato" else s.nome)
                 setOnClickPendingIntent(vista, tocco(c, tipo, id, SALA, n))
             }
             if (piccolo) {
                 setViewVisibility(R.id.ordine, View.GONE)
                 setViewVisibility(R.id.aggiorna, View.GONE)
             } else {
-                immagine(R.id.ordine, m.ordine(ordine), "Ordina: ${ordine.nome}")
+                immagine(R.id.ordine, m.due { ordine(ordine) }, "Ordina: ${ordine.nome}")
                 setOnClickPendingIntent(R.id.ordine, tocco(c, tipo, id, ORDINE))
-                immagine(R.id.aggiorna, m.giro(), "Aggiorna")
+                immagine(R.id.aggiorna, m.due { giro() }, "Aggiorna")
                 setOnClickPendingIntent(R.id.aggiorna, tocco(c, tipo, id, AGGIORNA))
             }
         }
@@ -188,7 +195,7 @@ abstract class WidgetFilm : AppWidgetProvider() {
         private fun RemoteViews.vuoto(m: Matita, programma: Programma?, vuoto: Boolean) {
             setViewVisibility(R.id.vuoto, if (vuoto) View.VISIBLE else View.GONE)
             val testo = if (programma == null) "Sto scaricando i film" else "Nessun film in programma"
-            if (vuoto) immagine(R.id.vuoto, m.nota(testo), testo)
+            if (vuoto) immagine(R.id.vuoto, m.due { nota(testo) }, testo)
         }
 
         private fun apri(c: Context, id: Int) = PendingIntent.getActivity(
@@ -207,7 +214,7 @@ abstract class WidgetFilm : AppWidgetProvider() {
             val elenco = RemoteViews.RemoteCollectionItems.Builder().setViewTypeCount(1).setHasStableIds(true)
             var n = 0L
             fun voce(fai: RemoteViews.() -> Unit) = elenco.addItem(n++, RemoteViews(c.packageName, R.layout.widget_film).apply(fai))
-            fun scritta(b: Bitmap, testo: String) = voce {
+            fun scritta(b: Doppio, testo: String) = voce {
                 setInt(R.id.scheda, "setBackgroundResource", 0)
                 setViewVisibility(R.id.locandina, View.GONE)
                 setViewVisibility(R.id.orari, View.GONE)
@@ -215,7 +222,7 @@ abstract class WidgetFilm : AppWidgetProvider() {
             }
             for ((giorno, film) in giorni) {
                 val nome = nomeGiorno(giorno, adesso.toLocalDate())
-                if (giorno != adesso.toLocalDate()) scritta(m.giorno(nome), nome)
+                if (giorno != adesso.toLocalDate()) scritta(m.due { giorno(nome) }, nome)
                 for (f in film) {
                     val orari = f.futuri(giorno, adesso)
                     // Il bordo dell'elenco e quello della scheda, a sinistra e a destra.
@@ -223,14 +230,14 @@ abstract class WidgetFilm : AppWidgetProvider() {
                     voce {
                         val locandina = f.locandina?.let(locandine::get)
                         if (spazio != null) {
-                            val sotto = m.soloOrari(orari, interno)
-                            val alta = (spazio - m.alta(sotto)).coerceIn(50f, 76f)
+                            val sotto = m.due { soloOrari(orari, interno) }
+                            val alta = (spazio - m.alta(sotto.scuro)).coerceIn(50f, 76f)
                             immagine(R.id.locandina, m.locandina(locandina, alta * 0.7f, alta))
-                            immagine(R.id.testi, m.testi(f, adesso.toLocalDate(), interno - alta * 0.7f, alta))
+                            immagine(R.id.testi, m.due { testi(f, adesso.toLocalDate(), interno - alta * 0.7f, alta) })
                             immagine(R.id.orari, sotto)
                         } else {
                             immagine(R.id.locandina, m.locandina(locandina, 39f, 54f))
-                            immagine(R.id.testi, m.testiConOrari(f, orari, adesso.toLocalDate(), interno - 39))
+                            immagine(R.id.testi, m.due { testiConOrari(f, orari, adesso.toLocalDate(), interno - 39) })
                             setViewVisibility(R.id.orari, View.GONE)
                         }
                         setContentDescription(R.id.scheda, descrizione(f, orari, nome))
@@ -238,7 +245,7 @@ abstract class WidgetFilm : AppWidgetProvider() {
                     }
                 }
             }
-            if (n > 0 && piede != null) scritta(m.nota(piede), piede)
+            if (n > 0 && piede != null) scritta(m.due { nota(piede) }, piede)
             setRemoteAdapter(R.id.elenco, elenco.build())
             setPendingIntentTemplate(R.id.elenco, apri(c, id))
         }
@@ -258,7 +265,7 @@ abstract class WidgetFilm : AppWidgetProvider() {
             val orari = film.futuri(giorno, adesso)
             setViewVisibility(R.id.dettaglio, View.VISIBLE)
             immagine(
-                R.id.dettaglio, m.dettaglio(film, orari, giorno, oggi, film.locandina?.let(locandine::get), largo - 24 / u),
+                R.id.dettaglio, m.due { dettaglio(film, orari, giorno, oggi, film.locandina?.let(locandine::get), largo - 24 / u) },
                 descrizione(film, orari, nomeGiorno(giorno, oggi)),
             )
             setOnClickPendingIntent(
@@ -274,7 +281,7 @@ abstract class WidgetFilm : AppWidgetProvider() {
                 elenco.addItem(n.toLong(), RemoteViews(c.packageName, R.layout.widget_locandina).apply {
                     val quando = if (g == oggi) null else nomeGiorno(g, oggi)
                     immagine(
-                        R.id.locandina, m.tessera(f, f.locandina?.let(locandine::get), (largo - 18 / u) / 5, if (g == oggi) null else siglaBreve(g, oggi), f === film),
+                        R.id.locandina, m.due(uguali = g == oggi && f !== film) { tessera(f, f.locandina?.let(locandine::get), (largo - 18 / u) / 5, if (g == oggi) null else siglaBreve(g, oggi), f === film) },
                         listOfNotNull(f.titolo, quando, if (f === film) "selezionato" else null).joinToString(", "),
                     )
                     setOnClickFillInIntent(R.id.locandina, Intent().putExtra("film", f.id))
@@ -301,34 +308,59 @@ abstract class WidgetFilm : AppWidgetProvider() {
     }
 }
 
-/** I colori del widget, ricavati dallo sfondo del telefono. */
-internal class Colori(val pannello: Int, val accento: Int, val suAccento: Int) {
-    val testo = 0xFFFFFFFF.toInt()
-    val tenue = 0xFFCDC9BE.toInt()
-    val rosso = 0xFFFF6A5F.toInt()
-    val velo = 0x24FFFFFF
+/** I colori di un widget. [scritta] è l'accento quando deve leggersi sul pannello. */
+internal class Colori(
+    val pannello: Int, val accento: Int, val suAccento: Int, val scritta: Int, val testo: Int, val tenue: Int, val rosso: Int, val velo: Int, val bordo: Int,
+)
 
+/** I colori per la modalità chiara e per quella scura, ricavati dallo sfondo del telefono. */
+internal class Tinta(val chiaro: Colori, val scuro: Colori) {
     companion object {
-        fun di(c: Context): Colori {
+        fun di(c: Context): Tinta {
             val sfondo = runCatching { WallpaperManager.getInstance(c).getWallpaperColors(WallpaperManager.FLAG_SYSTEM) }.getOrNull()
             return da(listOfNotNull(sfondo?.primaryColor, sfondo?.secondaryColor, sfondo?.tertiaryColor).map { it.toArgb() })
         }
 
-        /** Il colore più vivo tra quelli dello sfondo; se lo sfondo è grigio l'accento è bianco. */
-        fun da(sfondo: List<Int>): Colori {
+        private fun chiaro(pannello: Int, accento: Int, suAccento: Int, scritta: Int) =
+            Colori(pannello, accento, suAccento, scritta, 0xFF16140E.toInt(), 0xFF5C584E.toInt(), 0xFFC4231A.toInt(), 0x17000000, 0x66000000)
+
+        private fun scuro(pannello: Int, accento: Int, suAccento: Int) =
+            Colori(pannello, accento, suAccento, accento, 0xFFFFFFFF.toInt(), 0xFFCDC9BE.toInt(), 0xFFFF6A5F.toInt(), 0x24FFFFFF, 0x6BFFFFFF)
+
+        /** Il colore più vivo tra quelli dello sfondo; se lo sfondo è grigio l'accento è bianco o nero. */
+        fun da(sfondo: List<Int>): Tinta {
             val vivo = sfondo.map { FloatArray(3).also { v -> Color.colorToHSV(it, v) } }.filter { it[1] >= 0.25f && it[2] >= 0.25f }.maxByOrNull { it[1] * it[2] }
-                ?: return Colori(0xC2141414.toInt(), 0xFFF2F2F2.toInt(), 0xFF141414.toInt())
-            var accento = Color.HSVToColor(floatArrayOf(vivo[0], vivo[1].coerceAtMost(0.88f), 1f))
+                ?: return Tinta(
+                    chiaro(0xE0F7F7F7.toInt(), 0xFF141414.toInt(), 0xFFF7F7F7.toInt(), 0xFF141414.toInt()),
+                    scuro(0xC2141414.toInt(), 0xFFF2F2F2.toInt(), 0xFF141414.toInt()),
+                )
             // Le scritte sull'accento sono scure: blu e viola vanno schiariti finché si leggono.
             var s = vivo[1].coerceAtMost(0.88f)
+            var accento = Color.HSVToColor(floatArrayOf(vivo[0], s, 1f))
             while (Color.luminance(accento) < 0.35f && s > 0.1f) { s -= 0.05f; accento = Color.HSVToColor(floatArrayOf(vivo[0], s, 1f)) }
-            return Colori(Color.HSVToColor(0xC2, floatArrayOf(vivo[0], 0.7f, 0.09f)), accento, Color.HSVToColor(floatArrayOf(vivo[0], 0.5f, 0.09f)))
+            val suAccento = Color.HSVToColor(floatArrayOf(vivo[0], 0.5f, 0.09f))
+            // Sul pannello chiaro l'accento si scurisce finché una scritta piccola si legge.
+            val carta = floatArrayOf(vivo[0], 0.05f, 0.98f)
+            val luce = Color.luminance(Color.HSVToColor(carta))
+            var v = 1f
+            var scritta = accento
+            while ((luce + 0.05f) / (Color.luminance(scritta) + 0.05f) < 5.5f && v > 0.1f) { v -= 0.03f; scritta = Color.HSVToColor(floatArrayOf(vivo[0], 0.95f, v)) }
+            return Tinta(
+                chiaro(Color.HSVToColor(0xE0, carta), accento, suAccento, scritta),
+                scuro(Color.HSVToColor(0xC2, floatArrayOf(vivo[0], 0.7f, 0.09f)), accento, suAccento),
+            )
         }
     }
 }
 
+/** Lo stesso disegno per la modalità chiara e per quella scura. */
+internal class Doppio(val chiaro: Bitmap, val scuro: Bitmap)
+
 /** Disegna i pezzi dei widget: Android non ammette caratteri propri nei widget. Una unità vale [u] dp. */
-internal class Matita(c: Context, u: Float, private val nitidezza: Float, private val tinte: Colori) {
+internal class Matita(c: Context, u: Float, fitto: Float, private val tinta: Tinta) {
+    private val punti = (160 * fitto).toInt() // Android vuole densità intere: arrotondata prima, le misure tornano
+    private val nitidezza = punti / 160f
+    private var tinte = tinta.scuro
     private val k = nitidezza * u
     private val serif = Tipi.di(c).testo
     private val medio: Typeface = c.resources.getFont(R.font.geist_medium)
@@ -341,9 +373,17 @@ internal class Matita(c: Context, u: Float, private val nitidezza: Float, privat
     private fun tela(l: Float, a: Float, disegno: Canvas.() -> Unit): Bitmap {
         val b = Bitmap.createBitmap(ceil(l * k).toInt().coerceAtLeast(1), ceil(a * k).toInt().coerceAtLeast(1), Bitmap.Config.ARGB_8888)
         Canvas(b).apply { density = Bitmap.DENSITY_NONE; scale(k, k); disegno() }
-        b.density = (160 * nitidezza).toInt() // dopo il disegno: la tela azzera la densità dell'immagine
+        b.density = punti // dopo il disegno: la tela azzera la densità dell'immagine
         memoria += b.byteCount
         return b
+    }
+
+    /** [uguali]: nel disegno non c'è niente che cambi tra chiaro e scuro, ne basta uno. */
+    fun due(uguali: Boolean = false, disegno: Matita.() -> Bitmap): Doppio {
+        val scuro = disegno()
+        if (uguali) return Doppio(scuro, scuro)
+        tinte = tinta.chiaro
+        return try { Doppio(disegno(), scuro) } finally { tinte = tinta.scuro }
     }
 
     /** L'altezza di un disegno, in unità. */
@@ -399,7 +439,7 @@ internal class Matita(c: Context, u: Float, private val nitidezza: Float, privat
     }
 
     fun giorno(s: String): Bitmap {
-        val t = penna(14f, tinte.accento)
+        val t = penna(14f, tinte.scritta)
         return tela(t.measureText(s) + 6, 26f) { drawText(s, 1f, 19f, t) }
     }
 
@@ -446,7 +486,7 @@ internal class Matita(c: Context, u: Float, private val nitidezza: Float, privat
         quando(f, oggi, corto)?.let {
             val g = penna(corpo - 2, tinte.tenue, normale)
             val l = g.measureText(it) + 8
-            drawRoundRect(fine + 6.5f, y - corpo * 0.95f, fine + 6.5f + l, y + corpo * 0.3f, 4.5f, 4.5f, linea(0x6BFFFFFF, 0.9f))
+            drawRoundRect(fine + 6.5f, y - corpo * 0.95f, fine + 6.5f + l, y + corpo * 0.3f, 4.5f, 4.5f, linea(tinte.bordo, 0.9f))
             drawText(it, fine + 10.5f, y - 0.5f, g)
             fine += 6.5f + l
         }
@@ -481,7 +521,7 @@ internal class Matita(c: Context, u: Float, private val nitidezza: Float, privat
             val cy = y + (i / colonne) * passo + alte * 1.27f
             t.drawText(s.ora, cx, cy, ora)
             s.etichetta?.let {
-                nota.color = if (it == "VO") tinte.accento else tinte.rosso
+                nota.color = if (it == "VO") tinte.scritta else tinte.rosso
                 t.drawText(it, cx + ora.measureText(s.ora) + 2, cy - alte + nota.textSize * 0.71f, nota)
             }
         }
@@ -514,7 +554,7 @@ internal class Matita(c: Context, u: Float, private val nitidezza: Float, privat
 
     /** 2x2, sotto la locandina: tutti gli orari. */
     fun soloOrari(l: List<Spettacolo>, largo: Float): Bitmap = orari(l, largo - 2, Float.MAX_VALUE, 12.3f).let { o ->
-        tela(largo, o.alto + 2) { o.disegna(this, 1f, 1.5f) }
+        tela(min(largo, o.largo + 3), o.alto + 2) { o.disegna(this, 1f, 1.5f) }
     }
 
     /** 4x2: titolo e voto sulla prima riga, sotto tutti gli orari. */
@@ -524,7 +564,9 @@ internal class Matita(c: Context, u: Float, private val nitidezza: Float, privat
         val t = impagina(f.titolo, 15f, largo - x - v - 10, 1)
         val o = orari(l, largo - x - 2, Float.MAX_VALUE, 13f)
         val alto = max(54f, 20 + o.alto)
-        return tela(largo, alto) {
+        // Largo solo quanto serve: la parte vuota occuperebbe memoria.
+        val fine = max(t.getLineWidth(0) + 9 + v, o.largo)
+        return tela(min(largo, x + fine + 3), alto) {
             val y = max(0f, (alto - 20 - o.alto) / 2 - 1)
             save(); translate(x, y + 1); t.draw(this); restore()
             voto(f, oggi, x + t.getLineWidth(0) + 9, y + 1 + t.getLineBaseline(0), 13f)
@@ -544,7 +586,7 @@ internal class Matita(c: Context, u: Float, private val nitidezza: Float, privat
         save(); translate(x, 1f); t.draw(this); restore()
         val y = t.height + 18f
         val fine = voto(f, oggi, x, y, 14f)
-        if (giorno != oggi) drawText(nomeGiorno(giorno, oggi), fine + 9, y, penna(14f, tinte.accento))
+        if (giorno != oggi) drawText(nomeGiorno(giorno, oggi), fine + 9, y, penna(14f, tinte.scritta))
         val alto = DETTAGLIO - y - 9
         val o = orari(l, spazio, alto, 16.5f)
         o.disegna(this, x, y + 9)
@@ -557,13 +599,13 @@ internal class Matita(c: Context, u: Float, private val nitidezza: Float, privat
         val velo = pieno(Color.BLACK)
         velo.shader = LinearGradient(0f, 40f, 0f, 74f, 0, 0xD9080602.toInt(), Shader.TileMode.CLAMP)
         drawRoundRect(r, 11f, 11f, velo)
-        drawText(f.voto.voto(), 10f, 68.5f, cifre(10.5f, tinte.testo))
+        drawText(f.voto.voto(), 10f, 68.5f, cifre(10.5f, Color.WHITE))
         if (giorno != null) {
             val t = penna(10.5f, tinte.suAccento)
             drawRoundRect(7f, 7f, 15f + t.measureText(giorno), 22f, 7.5f, 7.5f, pieno(tinte.accento))
             drawText(giorno, 11f, 18.2f, t)
         }
-        if (scelta) drawRoundRect(1.2f, 1.2f, largo - 1.2f, 76.8f, 13.2f, 13.2f, linea(tinte.accento, 2f))
+        if (scelta) drawRoundRect(1.2f, 1.2f, largo - 1.2f, 76.8f, 13.2f, 13.2f, linea(tinte.scritta, 2f))
     }
 
     private companion object {
