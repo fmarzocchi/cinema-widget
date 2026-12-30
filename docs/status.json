@@ -1,14 +1,14 @@
 {
-  "updatedAt": "2026-12-30T11:33:42.635Z",
+  "updatedAt": "2026-12-30T21:48:16.533Z",
   "today": "2026-12-30",
   "ratingScale": 10,
   "ratingSources": {
-    "film": 26,
-    "letterboxd": 5,
-    "imdb": 24,
+    "film": 24,
+    "letterboxd": 3,
+    "imdb": 22,
     "metacritic": 15,
-    "mubi": 18,
-    "media": 25
+    "mubi": 16,
+    "media": 23
   },
   "widgetUrl": "https://fmarzocchi.github.io/cinema-widget/cinema.json",
   "feeds": [
@@ -16,7 +16,7 @@
       "key": "porta",
       "label": "PORTA",
       "cinema": "UCI Cinemas Porta di Roma",
-      "count": 14,
+      "count": 13,
       "state": "ok",
       "url": "https://fmarzocchi.github.io/cinema-widget/porta.json"
     },
@@ -32,7 +32,7 @@
       "key": "andromeda",
       "label": "ANDROMEDA",
       "cinema": "Multisala Andromeda",
-      "count": 10,
+      "count": 9,
       "state": "ok",
       "url": "https://fmarzocchi.github.io/cinema-widget/andromeda.json"
     }
@@ -42,13 +42,13 @@
     "Nessuna chiave Anthropic: le schede nuove hanno trama ufficiale e voti, senza recensioni"
   ],
   "sheets": {
-    "film": 26,
+    "film": 24,
     "persone": {
-      "persone": 475,
+      "persone": 434,
       "scaricate": 0,
-      "tolte": 0
+      "tolte": 41
     },
-    "conTrailer": 23,
+    "conTrailer": 21,
     "conCritica": 1,
     "conRecensioni": 1,
     "nuoveOggi": 0
