@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Una scheda della pila. La misura minima enorme le fa riempire tutto lo spazio che StackView concede. -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/scheda"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/widget_carta"
+    android:clipToOutline="true"
+    android:foreground="@drawable/widget_carta_bordo"
+    android:minWidth="2000dp"
+    android:minHeight="2000dp">
+    <ImageView android:id="@+id/locandina" android:layout_width="wrap_content" android:layout_height="wrap_content" android:background="@drawable/widget_figura" android:clipToOutline="true" />
+    <ImageView android:id="@+id/testi" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+    <ImageView android:id="@+id/tenui" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+    <ImageView android:id="@+id/accento" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+    <ImageView android:id="@+id/rosso" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+    <ImageView android:id="@+id/giorno" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="11dp" android:layout_marginTop="11dp" />
+</FrameLayout>

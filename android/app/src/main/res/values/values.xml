@@ -2,9 +2,11 @@
 <resources>
     <string name="app">Cinema</string>
     <string name="widget_piccolo">Cinema 2x2</string>
+    <string name="widget_alto">Cinema 2x4</string>
+    <string name="widget_medio">Cinema 4x3</string>
     <string name="widget_largo">Cinema 4x2</string>
     <string name="widget_grande">Cinema 4x4</string>
-    <string name="widget_piccolo_descrizione">I film di un cinema, con tutti gli orari. Scorri in su e in giù.</string>
+    <string name="widget_piccolo_descrizione">I film di un cinema in una pila di schede. Scorri in su per il film dopo.</string>
     <string name="widget_largo_descrizione">I film uno sotto l\'altro, con tutti gli orari. Scorri in su e in giù.</string>
     <string name="widget_grande_descrizione">Tutte le locandine del cinema: toccane una per vedere i suoi orari.</string>
     <string name="widget_verticale">Cinema in verticale</string>
@@ -27,6 +29,10 @@
         <item name="android:scrollbars">none</item>
     </style>
     <color name="widget_sfondo">#FDFBFF</color>
+    <color name="widget_bordo">#26000000</color>
     <color name="widget_film">#12000000</color>
     <color name="widget_scheda">#EFEDF2</color>
+    <!-- Toglie l'alone azzurro che StackView mette di suo intorno alle schede mentre si muovono. -->
+    <style name="Pila"><item name="android:stackViewStyle">@style/PilaVuota</item></style>
+    <style name="PilaVuota" />
 </resources>

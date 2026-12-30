@@ -30,6 +30,18 @@
             </intent-filter>
             <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_info_piccolo" />
         </receiver>
+        <receiver android:name=".WidgetAlto" android:exported="false" android:label="@string/widget_alto">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_info_alto" />
+        </receiver>
+        <receiver android:name=".WidgetMedio" android:exported="false" android:label="@string/widget_medio">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_info_medio" />
+        </receiver>
         <receiver android:name=".WidgetLargo" android:exported="false" android:label="@string/widget_largo">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />

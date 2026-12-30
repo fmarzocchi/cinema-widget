@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 2x2, 2x4 e 4x3: i film in una pila di schede. Le immagini arrivano già disegnate da WidgetFilm. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@android:id/background"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/widget_pannello"
+    android:backgroundTint="#C2141414"
+    android:clipToOutline="true"
+    android:orientation="vertical">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:paddingStart="8dp" android:paddingEnd="4dp">
+        <ImageView android:id="@+id/tasto0" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+        <ImageView android:id="@+id/tasto1" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+        <ImageView android:id="@+id/tasto2" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+        <FrameLayout android:layout_width="0dp" android:layout_height="1dp" android:layout_weight="1" />
+        <ImageView android:id="@+id/ordine" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+        <ImageView android:id="@+id/aggiorna" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+    </LinearLayout>
+
+    <FrameLayout android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1">
+        <StackView android:id="@+id/elenco" android:theme="@style/Pila" android:layout_width="match_parent" android:layout_height="match_parent" android:layout_marginStart="3dp" android:layout_marginEnd="3dp" android:layout_marginBottom="3dp" android:loopViews="true" />
+        <ImageView android:id="@+id/vuoto" android:layout_width="match_parent" android:layout_height="match_parent" android:scaleType="center" android:visibility="gone" />
+    </FrameLayout>
+</LinearLayout>

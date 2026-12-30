@@ -8,7 +8,7 @@
     android:targetCellHeight="2"
     android:resizeMode="horizontal|vertical"
     android:updatePeriodMillis="0"
-    android:initialLayout="@layout/widget_righe"
-    android:previewLayout="@layout/widget_righe"
+    android:initialLayout="@layout/widget_pila"
+    android:previewLayout="@layout/widget_pila"
     android:description="@string/widget_piccolo_descrizione"
     android:widgetCategory="home_screen" />

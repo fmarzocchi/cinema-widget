@@ -19,8 +19,8 @@ android {
         applicationId = "it.fmarzocchi.cinemaroma"
         minSdk = 31
         targetSdk = 36
-        versionCode = 13
-        versionName = "1.9"
+        versionCode = 14
+        versionName = "2.0"
         buildConfigField("String", "FEED", "\"${project.findProperty("feed") ?: "https://fmarzocchi.github.io/cinema-widget"}\"")
     }
     signingConfigs {
