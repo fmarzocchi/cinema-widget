@@ -33,7 +33,7 @@
     "vo": false,
     "url": "https://roma.andromeda.18tickets.it/film/101069",
     "smart": {
-      "2027-01-01": 87
+      "2027-01-01": 63
     },
     "rankUscita": 0,
     "rankVoto": 0
@@ -51,20 +51,20 @@
     },
     "releaseDate": "2026-12-16",
     "showtimes": [
-      "17:00"
+      "16:00"
     ],
-    "showtimesDate": "2026-12-31",
+    "showtimesDate": "2027-01-01",
     "days": {
-      "2026-12-31": [
-        "17:00"
+      "2027-01-01": [
+        "16:00"
       ]
     },
     "shows": {
-      "2026-12-31": [
+      "2027-01-01": [
         {
-          "time": "17:00",
+          "time": "16:00",
           "tags": [],
-          "url": "https://roma.andromeda.18tickets.it/film/76088/36051c67-e978-4d0c-a147-3d6887851b3f"
+          "url": "https://roma.andromeda.18tickets.it/film/76088/a96969a6-641f-41d4-ba74-b1b8e54240c7"
         }
       ]
     },
@@ -72,7 +72,7 @@
     "vo": false,
     "url": "https://roma.andromeda.18tickets.it/film/76088",
     "smart": {
-      "2026-12-31": 56
+      "2027-01-01": 52
     },
     "rankUscita": 7,
     "rankVoto": 1
@@ -90,41 +90,44 @@
     },
     "releaseDate": "2026-12-31",
     "showtimes": [
-      "17:00"
+      "16:45",
+      "21:15",
+      "21:30"
     ],
-    "showtimesDate": "2026-12-31",
+    "showtimesDate": "2027-01-01",
     "days": {
-      "2026-12-31": [
-        "17:00"
-      ],
       "2027-01-01": [
-        "21:15"
+        "16:45",
+        "21:15",
+        "21:30"
       ]
     },
     "shows": {
-      "2026-12-31": [
-        {
-          "time": "17:00",
-          "tags": [],
-          "url": "https://roma.andromeda.18tickets.it/film/103181/4adb5481-9f46-4617-9fc9-e613e60f04a1"
-        }
-      ],
       "2027-01-01": [
+        {
+          "time": "16:45",
+          "tags": [],
+          "url": "https://roma.andromeda.18tickets.it/film/103181/d9ca7852-b1c0-41cf-a0d9-c01f1c0003cb"
+        },
         {
           "time": "21:15",
           "tags": [
             "VO"
           ],
           "url": "https://roma.andromeda.18tickets.it/film/103247/ad7a7313-3e29-414a-9da5-8d6b967fbd32"
+        },
+        {
+          "time": "21:30",
+          "tags": [],
+          "url": "https://roma.andromeda.18tickets.it/film/103181/c6c2accc-0978-48e8-bd6e-4aac147276ff"
         }
       ]
     },
-    "room": null,
+    "room": "Sala 5",
     "vo": false,
     "url": "https://roma.andromeda.18tickets.it/film/103181",
     "smart": {
-      "2026-12-31": 66,
-      "2027-01-01": 85
+      "2027-01-01": 71
     },
     "rankUscita": 2,
     "rankVoto": 2
@@ -142,23 +145,37 @@
     },
     "releaseDate": "2026-12-25",
     "showtimes": [
-      "17:30"
+      "17:30",
+      "19:30",
+      "21:30"
     ],
-    "showtimesDate": "2026-12-31",
+    "showtimesDate": "2027-01-01",
     "days": {
-      "2026-12-31": [
-        "17:30"
+      "2027-01-01": [
+        "17:30",
+        "19:30",
+        "21:30"
       ],
       "2027-01-04": [
         "18:30"
       ]
     },
     "shows": {
-      "2026-12-31": [
+      "2027-01-01": [
         {
           "time": "17:30",
           "tags": [],
-          "url": "https://roma.andromeda.18tickets.it/film/101102/73d08771-18ab-494b-a470-a1bf319c5945"
+          "url": "https://roma.andromeda.18tickets.it/film/101102/c7539d89-231c-4301-8514-29efdeea2d18"
+        },
+        {
+          "time": "19:30",
+          "tags": [],
+          "url": "https://roma.andromeda.18tickets.it/film/101102/4069c9c0-baeb-4fe7-8c51-ec9a599a8006"
+        },
+        {
+          "time": "21:30",
+          "tags": [],
+          "url": "https://roma.andromeda.18tickets.it/film/101102/9ab5540a-1299-48d2-afc0-8e0c2fb57d25"
         }
       ],
       "2027-01-04": [
@@ -169,11 +186,11 @@
         }
       ]
     },
-    "room": null,
+    "room": "Sala 4",
     "vo": false,
     "url": "https://roma.andromeda.18tickets.it/film/101102",
     "smart": {
-      "2026-12-31": 57,
+      "2027-01-01": 62,
       "2027-01-04": 76
     },
     "rankUscita": 3,
@@ -192,28 +209,35 @@
     },
     "releaseDate": "2026-12-17",
     "showtimes": [
-      "16:00"
+      "16:00",
+      "18:45"
     ],
-    "showtimesDate": "2026-12-31",
+    "showtimesDate": "2027-01-01",
     "days": {
-      "2026-12-31": [
-        "16:00"
+      "2027-01-01": [
+        "16:00",
+        "18:45"
       ]
     },
     "shows": {
-      "2026-12-31": [
+      "2027-01-01": [
         {
           "time": "16:00",
           "tags": [],
-          "url": "https://roma.andromeda.18tickets.it/film/98759/4d3eba16-2d55-48bf-87b4-aab2af9f03fe"
+          "url": "https://roma.andromeda.18tickets.it/film/98759/49ee22ac-c683-45ae-8013-061270edb796"
+        },
+        {
+          "time": "18:45",
+          "tags": [],
+          "url": "https://roma.andromeda.18tickets.it/film/98759/9350d994-aef9-4d00-825c-14957a52105b"
         }
       ]
     },
-    "room": null,
+    "room": "Sala 7",
     "vo": false,
     "url": "https://roma.andromeda.18tickets.it/film/98759",
     "smart": {
-      "2026-12-31": 47
+      "2027-01-01": 47
     },
     "rankUscita": 6,
     "rankVoto": 4
@@ -233,32 +257,53 @@
     "showtimes": [
       "15:30",
       "16:30",
-      "17:30"
+      "18:45",
+      "19:20",
+      "20:45",
+      "21:20"
     ],
-    "showtimesDate": "2026-12-31",
+    "showtimesDate": "2027-01-01",
     "days": {
-      "2026-12-31": [
+      "2027-01-01": [
         "15:30",
         "16:30",
-        "17:30"
+        "18:45",
+        "19:20",
+        "20:45",
+        "21:20"
       ]
     },
     "shows": {
-      "2026-12-31": [
+      "2027-01-01": [
         {
           "time": "15:30",
           "tags": [],
-          "url": "https://roma.andromeda.18tickets.it/film/99023/17c5dd2a-f13c-4aee-8bfb-8b4f1c962d2a"
+          "url": "https://roma.andromeda.18tickets.it/film/99023/bf61234e-c959-4152-9359-bd6e2208ed53"
         },
         {
           "time": "16:30",
           "tags": [],
-          "url": "https://roma.andromeda.18tickets.it/film/99023/74a83a30-626e-475a-ba78-1510bd05e712"
+          "url": "https://roma.andromeda.18tickets.it/film/99023/cf96e46a-8319-4d4a-80f4-b04fd9daecf3"
         },
         {
-          "time": "17:30",
+          "time": "18:45",
           "tags": [],
-          "url": "https://roma.andromeda.18tickets.it/film/99023/9b082a80-594a-43f9-826d-ce8eeb6e9297"
+          "url": "https://roma.andromeda.18tickets.it/film/99023/2c59128c-17aa-48ae-9d02-acce77d3dbed"
+        },
+        {
+          "time": "19:20",
+          "tags": [],
+          "url": "https://roma.andromeda.18tickets.it/film/99023/0039d4f5-6729-4997-94bb-34fbbb6d6d28"
+        },
+        {
+          "time": "20:45",
+          "tags": [],
+          "url": "https://roma.andromeda.18tickets.it/film/99023/596b3de0-f608-4f00-83b5-5fb9f672339a"
+        },
+        {
+          "time": "21:20",
+          "tags": [],
+          "url": "https://roma.andromeda.18tickets.it/film/99023/46f7a74b-4e2c-46c7-b6a7-b07d5fc01abc"
         }
       ]
     },
@@ -266,7 +311,7 @@
     "vo": false,
     "url": "https://roma.andromeda.18tickets.it/film/99023",
     "smart": {
-      "2026-12-31": 56
+      "2027-01-01": 56
     },
     "rankUscita": 4,
     "rankVoto": 5
@@ -284,28 +329,42 @@
     },
     "releaseDate": "2026-12-25",
     "showtimes": [
-      "16:15"
+      "16:30",
+      "19:00",
+      "21:30"
     ],
-    "showtimesDate": "2026-12-31",
+    "showtimesDate": "2027-01-01",
     "days": {
-      "2026-12-31": [
-        "16:15"
+      "2027-01-01": [
+        "16:30",
+        "19:00",
+        "21:30"
       ]
     },
     "shows": {
-      "2026-12-31": [
+      "2027-01-01": [
         {
-          "time": "16:15",
+          "time": "16:30",
           "tags": [],
-          "url": "https://roma.andromeda.18tickets.it/film/100772/d6f1d271-7526-42c8-a104-142fdbb49a4d"
+          "url": "https://roma.andromeda.18tickets.it/film/100772/687a14ac-bc43-4248-a2d3-c7356f6b8136"
+        },
+        {
+          "time": "19:00",
+          "tags": [],
+          "url": "https://roma.andromeda.18tickets.it/film/100772/f39c0fa5-258a-4503-be87-1d31ee23526a"
+        },
+        {
+          "time": "21:30",
+          "tags": [],
+          "url": "https://roma.andromeda.18tickets.it/film/100772/b9706eb7-672f-429f-a377-042d3043807b"
         }
       ]
     },
-    "room": null,
+    "room": "Sala 3",
     "vo": false,
     "url": "https://roma.andromeda.18tickets.it/film/100772",
     "smart": {
-      "2026-12-31": 37
+      "2027-01-01": 41
     },
     "rankUscita": 5,
     "rankVoto": 6
@@ -323,28 +382,35 @@
     },
     "releaseDate": "2026-12-16",
     "showtimes": [
-      "16:30"
+      "18:30",
+      "21:20"
     ],
-    "showtimesDate": "2026-12-31",
+    "showtimesDate": "2027-01-01",
     "days": {
-      "2026-12-31": [
-        "16:30"
+      "2027-01-01": [
+        "18:30",
+        "21:20"
       ]
     },
     "shows": {
-      "2026-12-31": [
+      "2027-01-01": [
         {
-          "time": "16:30",
+          "time": "18:30",
           "tags": [],
-          "url": "https://roma.andromeda.18tickets.it/film/81401/405de082-ae5e-4558-8637-e2aad4c4c071"
+          "url": "https://roma.andromeda.18tickets.it/film/81401/3a559c9a-7a65-471a-995f-f82f34bcc83e"
+        },
+        {
+          "time": "21:20",
+          "tags": [],
+          "url": "https://roma.andromeda.18tickets.it/film/81401/0f0b9ff1-c9f5-4cee-b5c1-1a41d4a0ae1a"
         }
       ]
     },
-    "room": null,
+    "room": "Sala 6",
     "vo": false,
     "url": "https://roma.andromeda.18tickets.it/film/81401",
     "smart": {
-      "2026-12-31": 27
+      "2027-01-01": 27
     },
     "rankUscita": 8,
     "rankVoto": 7
@@ -362,28 +428,42 @@
     },
     "releaseDate": "2027-01-01",
     "showtimes": [
-      "15:30"
+      "15:30",
+      "16:20",
+      "17:30"
     ],
-    "showtimesDate": "2026-12-31",
+    "showtimesDate": "2027-01-01",
     "days": {
-      "2026-12-31": [
-        "15:30"
+      "2027-01-01": [
+        "15:30",
+        "16:20",
+        "17:30"
       ]
     },
     "shows": {
-      "2026-12-31": [
+      "2027-01-01": [
         {
           "time": "15:30",
           "tags": [],
-          "url": "https://roma.andromeda.18tickets.it/film/103214/31494f64-5205-4601-b8a8-8b8ba8be0888"
+          "url": "https://roma.andromeda.18tickets.it/film/103214/c7b5f690-37c9-4a68-829c-277c99ffa4c9"
+        },
+        {
+          "time": "16:20",
+          "tags": [],
+          "url": "https://roma.andromeda.18tickets.it/film/103214/6f023769-734d-4dad-ba27-00071cba5408"
+        },
+        {
+          "time": "17:30",
+          "tags": [],
+          "url": "https://roma.andromeda.18tickets.it/film/103214/bb1b77da-5895-4300-8016-5e991fe9f899"
         }
       ]
     },
-    "room": null,
+    "room": "Sala 6",
     "vo": false,
     "url": "https://roma.andromeda.18tickets.it/film/103214",
     "smart": {
-      "2026-12-31": 38
+      "2027-01-01": 43
     },
     "rankUscita": 1,
     "rankVoto": 8
