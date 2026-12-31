@@ -133,10 +133,10 @@
     "id": "tmdb-1698043",
     "title": "Salute!",
     "poster": "https://image.tmdb.org/t/p/w185/8pyA3EYw0peYDI64l53SvRkUb4G.jpg",
-    "rating": 7.1,
+    "rating": 7,
     "ratings": {
       "letterboxd": null,
-      "imdb": 7.1,
+      "imdb": 7,
       "metacritic": null,
       "mubi": null
     },
@@ -173,8 +173,8 @@
     "vo": false,
     "url": "https://roma.andromeda.18tickets.it/film/101102",
     "smart": {
-      "2026-12-31": 59,
-      "2027-01-04": 78
+      "2026-12-31": 57,
+      "2027-01-04": 76
     },
     "rankUscita": 3,
     "rankVoto": 3
@@ -319,7 +319,7 @@
       "letterboxd": null,
       "imdb": 6.6,
       "metacritic": 3.8,
-      "mubi": 4.3
+      "mubi": 4.2
     },
     "releaseDate": "2026-12-16",
     "showtimes": [
