@@ -72,7 +72,7 @@
     "vo": false,
     "url": "https://roma.andromeda.18tickets.it/film/76088",
     "smart": {
-      "2026-12-31": 57
+      "2026-12-31": 56
     },
     "rankUscita": 7,
     "rankVoto": 1
@@ -174,7 +174,7 @@
     "url": "https://roma.andromeda.18tickets.it/film/101102",
     "smart": {
       "2026-12-31": 59,
-      "2027-01-04": 79
+      "2027-01-04": 78
     },
     "rankUscita": 3,
     "rankVoto": 3
@@ -213,7 +213,7 @@
     "vo": false,
     "url": "https://roma.andromeda.18tickets.it/film/98759",
     "smart": {
-      "2026-12-31": 48
+      "2026-12-31": 47
     },
     "rankUscita": 6,
     "rankVoto": 4
@@ -344,7 +344,7 @@
     "vo": false,
     "url": "https://roma.andromeda.18tickets.it/film/81401",
     "smart": {
-      "2026-12-31": 28
+      "2026-12-31": 27
     },
     "rankUscita": 8,
     "rankVoto": 7

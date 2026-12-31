@@ -1,14 +1,14 @@
 {
-  "updatedAt": "2026-12-30T21:48:16.533Z",
-  "today": "2026-12-30",
+  "updatedAt": "2026-12-31T02:09:45.465Z",
+  "today": "2026-12-31",
   "ratingScale": 10,
   "ratingSources": {
-    "film": 24,
-    "letterboxd": 3,
-    "imdb": 22,
-    "metacritic": 15,
-    "mubi": 16,
-    "media": 23
+    "film": 20,
+    "letterboxd": 2,
+    "imdb": 18,
+    "metacritic": 12,
+    "mubi": 13,
+    "media": 19
   },
   "widgetUrl": "https://fmarzocchi.github.io/cinema-widget/cinema.json",
   "feeds": [
@@ -17,7 +17,7 @@
       "label": "PORTA",
       "cinema": "UCI Cinemas Porta di Roma",
       "count": 13,
-      "state": "ok",
+      "state": "stale",
       "url": "https://fmarzocchi.github.io/cinema-widget/porta.json"
     },
     {
@@ -39,6 +39,14 @@
   ],
   "warnings": [
     "Letterboxd: 3 richieste fallite (HTTP 403), sospesa per questo giro",
+    "Porta 2026-12-31: HTTP 404",
+    "Porta 2027-01-01: HTTP 404",
+    "Porta 2027-01-02: HTTP 404",
+    "Porta 2027-01-03: HTTP 404",
+    "Porta 2027-01-04: HTTP 404",
+    "Porta 2027-01-05: HTTP 404",
+    "Porta 2027-01-06: HTTP 404",
+    "PORTA: nessun dato nuovo, resta pubblicato il precedente (13 film)",
     "Nessuna chiave Anthropic: le schede nuove hanno trama ufficiale e voti, senza recensioni"
   ],
   "sheets": {
@@ -46,7 +54,7 @@
     "persone": {
       "persone": 434,
       "scaricate": 0,
-      "tolte": 41
+      "tolte": 0
     },
     "conTrailer": 21,
     "conCritica": 1,

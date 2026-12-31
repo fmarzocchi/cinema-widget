@@ -102,6 +102,10 @@
       "2027-01-05": [
         "11:00",
         "21:00"
+      ],
+      "2027-01-06": [
+        "13:30",
+        "18:45"
       ]
     },
     "shows": {
@@ -120,13 +124,30 @@
           ],
           "url": "https://www.liveticket.it/evento.aspx?Id=725103&InstantBuy=1"
         }
+      ],
+      "2027-01-06": [
+        {
+          "time": "13:30",
+          "tags": [
+            "VO"
+          ],
+          "url": "https://www.liveticket.it/evento.aspx?Id=725104&InstantBuy=1"
+        },
+        {
+          "time": "18:45",
+          "tags": [
+            "VO"
+          ],
+          "url": "https://www.liveticket.it/evento.aspx?Id=726677&InstantBuy=1"
+        }
       ]
     },
     "room": null,
     "vo": true,
     "url": "https://www.liveticket.it/opera.aspx?Id=725102",
     "smart": {
-      "2027-01-05": 59
+      "2027-01-05": 59,
+      "2027-01-06": 50
     },
     "rankUscita": 4,
     "rankVoto": 2
@@ -280,6 +301,11 @@
       "2027-01-05": [
         "15:30",
         "18:00"
+      ],
+      "2027-01-06": [
+        "11:00",
+        "16:00",
+        "21:15"
       ]
     },
     "shows": {
@@ -383,6 +409,29 @@
           ],
           "url": "https://www.liveticket.it/evento.aspx?Id=725098&InstantBuy=1"
         }
+      ],
+      "2027-01-06": [
+        {
+          "time": "11:00",
+          "tags": [
+            "VO"
+          ],
+          "url": "https://www.liveticket.it/evento.aspx?Id=725297&InstantBuy=1"
+        },
+        {
+          "time": "16:00",
+          "tags": [
+            "VO"
+          ],
+          "url": "https://www.liveticket.it/evento.aspx?Id=725298&InstantBuy=1"
+        },
+        {
+          "time": "21:15",
+          "tags": [
+            "VO"
+          ],
+          "url": "https://www.liveticket.it/evento.aspx?Id=725299&InstantBuy=1"
+        }
       ]
     },
     "room": null,
@@ -393,7 +442,8 @@
       "2027-01-02": 87,
       "2027-01-03": 87,
       "2027-01-04": 87,
-      "2027-01-05": 87
+      "2027-01-05": 87,
+      "2027-01-06": 87
     },
     "rankUscita": 0,
     "rankVoto": 5
@@ -412,16 +462,10 @@
     "releaseDate": "2026-12-16",
     "showtimes": [
       "11:00",
-      "13:45",
       "18:30"
     ],
-    "showtimesDate": "2026-12-30",
+    "showtimesDate": "2026-12-31",
     "days": {
-      "2026-12-30": [
-        "11:00",
-        "13:45",
-        "18:30"
-      ],
       "2026-12-31": [
         "11:00",
         "18:30"
@@ -443,29 +487,6 @@
       ]
     },
     "shows": {
-      "2026-12-30": [
-        {
-          "time": "11:00",
-          "tags": [
-            "VO"
-          ],
-          "url": "https://www.liveticket.it/evento.aspx?Id=724744&InstantBuy=1"
-        },
-        {
-          "time": "13:45",
-          "tags": [
-            "VO"
-          ],
-          "url": "https://www.liveticket.it/evento.aspx?Id=724745&InstantBuy=1"
-        },
-        {
-          "time": "18:30",
-          "tags": [
-            "VO"
-          ],
-          "url": "https://www.liveticket.it/evento.aspx?Id=724746&InstantBuy=1"
-        }
-      ],
       "2026-12-31": [
         {
           "time": "11:00",
@@ -532,13 +553,12 @@
     "vo": true,
     "url": "https://www.liveticket.it/opera.aspx?Id=713252",
     "smart": {
-      "2026-12-30": 76,
-      "2026-12-31": 76,
-      "2027-01-01": 57,
-      "2027-01-02": 57,
-      "2027-01-03": 62,
-      "2027-01-04": 57,
-      "2027-01-05": 62
+      "2026-12-31": 75,
+      "2027-01-01": 56,
+      "2027-01-02": 56,
+      "2027-01-03": 61,
+      "2027-01-04": 56,
+      "2027-01-05": 61
     },
     "rankUscita": 1,
     "rankVoto": 6
@@ -638,11 +658,8 @@
     "showtimes": [
       "09:00"
     ],
-    "showtimesDate": "2026-12-30",
+    "showtimesDate": "2026-12-31",
     "days": {
-      "2026-12-30": [
-        "09:00"
-      ],
       "2026-12-31": [
         "09:00"
       ],
@@ -657,16 +674,12 @@
       ],
       "2027-01-05": [
         "09:00"
+      ],
+      "2027-01-06": [
+        "09:00"
       ]
     },
     "shows": {
-      "2026-12-30": [
-        {
-          "time": "09:00",
-          "tags": [],
-          "url": "https://www.liveticket.it/evento.aspx?Id=724733&InstantBuy=1"
-        }
-      ],
       "2026-12-31": [
         {
           "time": "09:00",
@@ -701,18 +714,25 @@
           "tags": [],
           "url": "https://www.liveticket.it/evento.aspx?Id=725290&InstantBuy=1"
         }
+      ],
+      "2027-01-06": [
+        {
+          "time": "09:00",
+          "tags": [],
+          "url": "https://www.liveticket.it/evento.aspx?Id=725291&InstantBuy=1"
+        }
       ]
     },
     "room": null,
     "vo": false,
     "url": "https://www.liveticket.it/opera.aspx?Id=715083",
     "smart": {
-      "2026-12-30": 40,
-      "2026-12-31": 45,
+      "2026-12-31": 44,
       "2027-01-02": 40,
-      "2027-01-03": 45,
+      "2027-01-03": 44,
       "2027-01-04": 40,
-      "2027-01-05": 45
+      "2027-01-05": 44,
+      "2027-01-06": 40
     },
     "rankUscita": 2,
     "rankVoto": 9
@@ -810,15 +830,10 @@
     },
     "releaseDate": null,
     "showtimes": [
-      "16:30",
-      "21:15"
+      "16:30"
     ],
-    "showtimesDate": "2026-12-30",
+    "showtimesDate": "2026-12-31",
     "days": {
-      "2026-12-30": [
-        "16:30",
-        "21:15"
-      ],
       "2026-12-31": [
         "16:30"
       ],
@@ -833,22 +848,6 @@
       ]
     },
     "shows": {
-      "2026-12-30": [
-        {
-          "time": "16:30",
-          "tags": [
-            "VO"
-          ],
-          "url": "https://www.liveticket.it/evento.aspx?Id=724755&InstantBuy=1"
-        },
-        {
-          "time": "21:15",
-          "tags": [
-            "VO"
-          ],
-          "url": "https://www.liveticket.it/evento.aspx?Id=724756&InstantBuy=1"
-        }
-      ],
       "2026-12-31": [
         {
           "time": "16:30",
@@ -890,7 +889,6 @@
     "vo": true,
     "url": "https://www.liveticket.it/opera.aspx?Id=724754",
     "smart": {
-      "2026-12-30": 55,
       "2026-12-31": 50,
       "2027-01-01": 45,
       "2027-01-04": 45,
