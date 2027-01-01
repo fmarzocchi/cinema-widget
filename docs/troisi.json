@@ -1,46 +1,5 @@
 [
   {
-    "id": "tmdb-680",
-    "title": "Pulp Fiction",
-    "poster": "https://image.tmdb.org/t/p/w185/hOpN58hkQGZph5LHhyRrryy1hzF.jpg",
-    "rating": 9,
-    "ratings": {
-      "letterboxd": null,
-      "imdb": 8.8,
-      "metacritic": 9.5,
-      "mubi": 8.8
-    },
-    "releaseDate": "1994-10-28",
-    "showtimes": [
-      "21:15"
-    ],
-    "showtimesDate": "2026-12-31",
-    "days": {
-      "2026-12-31": [
-        "21:15"
-      ]
-    },
-    "shows": {
-      "2026-12-31": [
-        {
-          "time": "21:15",
-          "tags": [
-            "VO"
-          ],
-          "url": "https://www.liveticket.it/evento.aspx?Id=723188&InstantBuy=1"
-        }
-      ]
-    },
-    "room": null,
-    "vo": true,
-    "url": "https://www.liveticket.it/opera.aspx?Id=723189",
-    "smart": {
-      "2026-12-31": 57
-    },
-    "rankUscita": 8,
-    "rankVoto": 0
-  },
-  {
     "id": "tmdb-144",
     "title": "Il cielo sopra Berlino",
     "poster": "https://image.tmdb.org/t/p/w185/lP5RCnonnc7jq7bq6NHRSfBgSvB.jpg",
@@ -78,8 +37,8 @@
     "smart": {
       "2027-01-04": 50
     },
-    "rankUscita": 9,
-    "rankVoto": 1
+    "rankUscita": 6,
+    "rankVoto": 0
   },
   {
     "id": "tmdb-1408589",
@@ -149,49 +108,8 @@
       "2027-01-05": 59,
       "2027-01-06": 50
     },
-    "rankUscita": 4,
-    "rankVoto": 2
-  },
-  {
-    "id": "tmdb-243",
-    "title": "Alta Fedeltà",
-    "poster": "https://image.tmdb.org/t/p/w185/o2N5fRIUXllDzoWeVJvexfd4LdZ.jpg",
-    "rating": 7.5,
-    "ratings": {
-      "letterboxd": null,
-      "imdb": 7.4,
-      "metacritic": 7.9,
-      "mubi": 7.1
-    },
-    "releaseDate": "2000-07-07",
-    "showtimes": [
-      "23:58"
-    ],
-    "showtimesDate": "2026-12-31",
-    "days": {
-      "2026-12-31": [
-        "23:58"
-      ]
-    },
-    "shows": {
-      "2026-12-31": [
-        {
-          "time": "23:58",
-          "tags": [
-            "VO"
-          ],
-          "url": "https://www.liveticket.it/evento.aspx?Id=723615&InstantBuy=1"
-        }
-      ]
-    },
-    "room": null,
-    "vo": true,
-    "url": "https://www.liveticket.it/opera.aspx?Id=723620",
-    "smart": {
-      "2026-12-31": 45
-    },
-    "rankUscita": 5,
-    "rankVoto": 3
+    "rankUscita": 3,
+    "rankVoto": 1
   },
   {
     "id": "tmdb-10102",
@@ -257,8 +175,8 @@
       "2027-01-03": 45,
       "2027-01-04": 40
     },
-    "rankUscita": 10,
-    "rankVoto": 4
+    "rankUscita": 7,
+    "rankVoto": 2
   },
   {
     "id": "tmdb-1421903",
@@ -446,7 +364,7 @@
       "2027-01-06": 87
     },
     "rankUscita": 0,
-    "rankVoto": 5
+    "rankVoto": 3
   },
   {
     "id": "tmdb-1170608",
@@ -461,15 +379,10 @@
     },
     "releaseDate": "2026-12-16",
     "showtimes": [
-      "11:00",
-      "18:30"
+      "16:00"
     ],
-    "showtimesDate": "2026-12-31",
+    "showtimesDate": "2027-01-01",
     "days": {
-      "2026-12-31": [
-        "11:00",
-        "18:30"
-      ],
       "2027-01-01": [
         "16:00"
       ],
@@ -487,22 +400,6 @@
       ]
     },
     "shows": {
-      "2026-12-31": [
-        {
-          "time": "11:00",
-          "tags": [
-            "VO"
-          ],
-          "url": "https://www.liveticket.it/evento.aspx?Id=725224&InstantBuy=1"
-        },
-        {
-          "time": "18:30",
-          "tags": [
-            "VO"
-          ],
-          "url": "https://www.liveticket.it/evento.aspx?Id=725225&InstantBuy=1"
-        }
-      ],
       "2027-01-01": [
         {
           "time": "16:00",
@@ -553,7 +450,6 @@
     "vo": true,
     "url": "https://www.liveticket.it/opera.aspx?Id=713252",
     "smart": {
-      "2026-12-31": 75,
       "2027-01-01": 56,
       "2027-01-02": 56,
       "2027-01-03": 61,
@@ -561,48 +457,7 @@
       "2027-01-05": 61
     },
     "rankUscita": 1,
-    "rankVoto": 6
-  },
-  {
-    "id": "tmdb-24349",
-    "title": "Minnie e Moskowitz",
-    "poster": "https://image.tmdb.org/t/p/w185/pufOqUEeEzbUma3WfnLS0AHiMl5.jpg",
-    "rating": 7.3,
-    "ratings": {
-      "letterboxd": null,
-      "imdb": 7.2,
-      "metacritic": 6.7,
-      "mubi": 7.9
-    },
-    "releaseDate": "2026-09-03",
-    "showtimes": [
-      "14:00"
-    ],
-    "showtimesDate": "2026-12-31",
-    "days": {
-      "2026-12-31": [
-        "14:00"
-      ]
-    },
-    "shows": {
-      "2026-12-31": [
-        {
-          "time": "14:00",
-          "tags": [
-            "VO"
-          ],
-          "url": "https://www.liveticket.it/evento.aspx?Id=725253&InstantBuy=1"
-        }
-      ]
-    },
-    "room": null,
-    "vo": true,
-    "url": "https://www.liveticket.it/opera.aspx?Id=724761",
-    "smart": {
-      "2026-12-31": 43
-    },
-    "rankUscita": 3,
-    "rankVoto": 7
+    "rankVoto": 4
   },
   {
     "id": "tmdb-2292",
@@ -640,8 +495,8 @@
     "smart": {
       "2027-01-03": 42
     },
-    "rankUscita": 7,
-    "rankVoto": 8
+    "rankUscita": 5,
+    "rankVoto": 5
   },
   {
     "id": "tmdb-1583853",
@@ -658,11 +513,8 @@
     "showtimes": [
       "09:00"
     ],
-    "showtimesDate": "2026-12-31",
+    "showtimesDate": "2027-01-02",
     "days": {
-      "2026-12-31": [
-        "09:00"
-      ],
       "2027-01-02": [
         "09:00"
       ],
@@ -680,13 +532,6 @@
       ]
     },
     "shows": {
-      "2026-12-31": [
-        {
-          "time": "09:00",
-          "tags": [],
-          "url": "https://www.liveticket.it/evento.aspx?Id=725254&InstantBuy=1"
-        }
-      ],
       "2027-01-02": [
         {
           "time": "09:00",
@@ -727,7 +572,6 @@
     "vo": false,
     "url": "https://www.liveticket.it/opera.aspx?Id=715083",
     "smart": {
-      "2026-12-31": 44,
       "2027-01-02": 40,
       "2027-01-03": 44,
       "2027-01-04": 40,
@@ -735,7 +579,7 @@
       "2027-01-06": 40
     },
     "rankUscita": 2,
-    "rankVoto": 9
+    "rankVoto": 6
   },
   {
     "id": "tmdb-49992",
@@ -773,8 +617,8 @@
     "smart": {
       "2027-01-03": 39
     },
-    "rankUscita": 6,
-    "rankVoto": 10
+    "rankUscita": 4,
+    "rankVoto": 7
   },
   {
     "id": "baciami stupido kiss me stupid",
@@ -814,8 +658,8 @@
     "smart": {
       "2027-01-02": 33
     },
-    "rankUscita": 11,
-    "rankVoto": 11
+    "rankUscita": 8,
+    "rankVoto": 8
   },
   {
     "id": "l impero dei sensi",
@@ -830,13 +674,10 @@
     },
     "releaseDate": null,
     "showtimes": [
-      "16:30"
+      "14:00"
     ],
-    "showtimesDate": "2026-12-31",
+    "showtimesDate": "2027-01-01",
     "days": {
-      "2026-12-31": [
-        "16:30"
-      ],
       "2027-01-01": [
         "14:00"
       ],
@@ -848,15 +689,6 @@
       ]
     },
     "shows": {
-      "2026-12-31": [
-        {
-          "time": "16:30",
-          "tags": [
-            "VO"
-          ],
-          "url": "https://www.liveticket.it/evento.aspx?Id=725249&InstantBuy=1"
-        }
-      ],
       "2027-01-01": [
         {
           "time": "14:00",
@@ -889,12 +721,11 @@
     "vo": true,
     "url": "https://www.liveticket.it/opera.aspx?Id=724754",
     "smart": {
-      "2026-12-31": 50,
       "2027-01-01": 45,
       "2027-01-04": 45,
       "2027-01-05": 50
     },
-    "rankUscita": 12,
-    "rankVoto": 12
+    "rankUscita": 9,
+    "rankVoto": 9
   }
 ]

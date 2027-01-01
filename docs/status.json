@@ -1,14 +1,14 @@
 {
-  "updatedAt": "2026-12-31T21:43:31.110Z",
-  "today": "2026-12-31",
+  "updatedAt": "2027-01-01T02:27:41.540Z",
+  "today": "2027-01-01",
   "ratingScale": 10,
   "ratingSources": {
-    "film": 20,
+    "film": 17,
     "letterboxd": 2,
-    "imdb": 18,
-    "metacritic": 12,
-    "mubi": 13,
-    "media": 19
+    "imdb": 15,
+    "metacritic": 9,
+    "mubi": 10,
+    "media": 16
   },
   "widgetUrl": "https://fmarzocchi.github.io/cinema-widget/cinema.json",
   "feeds": [
@@ -24,7 +24,7 @@
       "key": "troisi",
       "label": "TROISI",
       "cinema": "Cinema Troisi",
-      "count": 13,
+      "count": 10,
       "state": "ok",
       "url": "https://fmarzocchi.github.io/cinema-widget/troisi.json"
     },
@@ -39,24 +39,24 @@
   ],
   "warnings": [
     "Letterboxd: 3 richieste fallite (HTTP 403), sospesa per questo giro",
-    "Porta 2026-12-31: HTTP 404",
     "Porta 2027-01-01: HTTP 404",
     "Porta 2027-01-02: HTTP 404",
     "Porta 2027-01-03: HTTP 404",
     "Porta 2027-01-04: HTTP 404",
     "Porta 2027-01-05: HTTP 404",
     "Porta 2027-01-06: HTTP 404",
+    "Porta 2027-01-07: HTTP 404",
     "PORTA: nessun dato nuovo, resta pubblicato il precedente (13 film)",
     "Nessuna chiave Anthropic: le schede nuove hanno trama ufficiale e voti, senza recensioni"
   ],
   "sheets": {
-    "film": 24,
+    "film": 21,
     "persone": {
-      "persone": 434,
+      "persone": 376,
       "scaricate": 0,
-      "tolte": 0
+      "tolte": 58
     },
-    "conTrailer": 21,
+    "conTrailer": 18,
     "conCritica": 1,
     "conRecensioni": 1,
     "nuoveOggi": 0
