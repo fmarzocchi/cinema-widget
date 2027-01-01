@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2027-01-01T02:27:41.540Z",
+  "updatedAt": "2027-01-01T12:11:11.692Z",
   "today": "2027-01-01",
   "ratingScale": 10,
   "ratingSources": {
@@ -54,7 +54,7 @@
     "persone": {
       "persone": 376,
       "scaricate": 0,
-      "tolte": 58
+      "tolte": 0
     },
     "conTrailer": 18,
     "conCritica": 1,

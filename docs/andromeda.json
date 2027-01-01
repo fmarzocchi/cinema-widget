@@ -136,10 +136,10 @@
     "id": "tmdb-1698043",
     "title": "Salute!",
     "poster": "https://image.tmdb.org/t/p/w185/8pyA3EYw0peYDI64l53SvRkUb4G.jpg",
-    "rating": 7,
+    "rating": 6.9,
     "ratings": {
       "letterboxd": null,
-      "imdb": 7,
+      "imdb": 6.9,
       "metacritic": null,
       "mubi": null
     },
@@ -190,8 +190,8 @@
     "vo": false,
     "url": "https://roma.andromeda.18tickets.it/film/101102",
     "smart": {
-      "2027-01-01": 61,
-      "2027-01-04": 76
+      "2027-01-01": 60,
+      "2027-01-04": 75
     },
     "rankUscita": 3,
     "rankVoto": 3
@@ -373,10 +373,10 @@
     "id": "tmdb-1003596",
     "title": "Avengers: Doomsday",
     "poster": "https://image.tmdb.org/t/p/w185/9JbcQUGcuBUEccaPuPyd2TZN7mn.jpg",
-    "rating": 4.9,
+    "rating": 4.8,
     "ratings": {
       "letterboxd": null,
-      "imdb": 6.6,
+      "imdb": 6.5,
       "metacritic": 3.8,
       "mubi": 4.2
     },
