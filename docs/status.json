@@ -1,14 +1,14 @@
 {
-  "updatedAt": "2027-01-02T12:46:23.244Z",
+  "updatedAt": "2027-01-02T15:21:00.058Z",
   "today": "2027-01-02",
   "ratingScale": 10,
   "ratingSources": {
-    "film": 24,
+    "film": 27,
     "letterboxd": 3,
-    "imdb": 18,
+    "imdb": 21,
     "metacritic": 12,
     "mubi": 14,
-    "media": 19
+    "media": 22
   },
   "widgetUrl": "https://fmarzocchi.github.io/cinema-widget/cinema.json",
   "feeds": [
@@ -16,7 +16,7 @@
       "key": "porta",
       "label": "PORTA",
       "cinema": "UCI Cinemas Porta di Roma",
-      "count": 12,
+      "count": 16,
       "state": "ok",
       "url": "https://fmarzocchi.github.io/cinema-widget/porta.json"
     },
@@ -47,24 +47,16 @@
   ],
   "warnings": [
     "Letterboxd: 3 richieste fallite (HTTP 403), sospesa per questo giro",
-    "Porta 2027-01-02: HTTP 404",
-    "Porta 2027-01-03: HTTP 404",
-    "Porta 2027-01-04: HTTP 404",
-    "Porta 2027-01-05: HTTP 404",
-    "Porta 2027-01-06: HTTP 404",
-    "Porta 2027-01-07: HTTP 404",
-    "Porta 2027-01-08: HTTP 404",
-    "Porta: UCI non risponde, orari di oggi da MYmovies",
     "Nessuna chiave Anthropic: le schede nuove hanno trama ufficiale e voti, senza recensioni"
   ],
   "sheets": {
-    "film": 21,
+    "film": 24,
     "persone": {
-      "persone": 358,
-      "scaricate": 0,
-      "tolte": 23
+      "persone": 422,
+      "scaricate": 64,
+      "tolte": 0
     },
-    "conTrailer": 18,
+    "conTrailer": 21,
     "conCritica": 1,
     "conRecensioni": 1,
     "nuoveOggi": 0

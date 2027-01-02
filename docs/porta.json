@@ -12,38 +12,133 @@
     },
     "releaseDate": "2027-01-01",
     "showtimes": [
-      "13:00",
       "19:30"
     ],
     "showtimesDate": "2027-01-02",
     "days": {
       "2027-01-02": [
-        "13:00",
         "19:30"
+      ],
+      "2027-01-03": [
+        "15:40",
+        "19:00"
+      ],
+      "2027-01-04": [
+        "19:00"
+      ],
+      "2027-01-05": [
+        "19:00"
       ]
     },
     "shows": {
       "2027-01-02": [
         {
-          "time": "13:00",
-          "tags": [],
-          "url": null
-        },
-        {
           "time": "19:30",
           "tags": [],
-          "url": null
+          "url": "https://ucicinemas.it/movies/the-debut/acquista/5119/9019/1279871"
+        }
+      ],
+      "2027-01-03": [
+        {
+          "time": "15:40",
+          "tags": [],
+          "url": "https://ucicinemas.it/movies/the-debut/acquista/5119/9019/1280521"
+        },
+        {
+          "time": "19:00",
+          "tags": [],
+          "url": "https://ucicinemas.it/movies/the-debut/acquista/5119/9019/1280481"
+        }
+      ],
+      "2027-01-04": [
+        {
+          "time": "19:00",
+          "tags": [],
+          "url": "https://ucicinemas.it/movies/the-debut/acquista/5119/9019/1280473"
+        }
+      ],
+      "2027-01-05": [
+        {
+          "time": "19:00",
+          "tags": [],
+          "url": "https://ucicinemas.it/movies/the-debut/acquista/5119/9019/1280574"
         }
       ]
     },
-    "room": null,
+    "room": "Sala 8",
     "vo": false,
     "url": "https://ucicinemas.it/cinema/uci-cinemas-porta-di-roma-roma",
     "smart": {
-      "2027-01-02": 66
+      "2027-01-02": 64,
+      "2027-01-03": 65,
+      "2027-01-04": 63,
+      "2027-01-05": 63
     },
-    "rankUscita": 0,
+    "rankUscita": 4,
     "rankVoto": 0
+  },
+  {
+    "id": "tmdb-1421967",
+    "title": "Cambiare l'acqua ai fiori",
+    "poster": "https://image.tmdb.org/t/p/w185/25eenKeAqHEMwwrvigDUfgnMqko.jpg",
+    "rating": 7.4,
+    "ratings": {
+      "letterboxd": null,
+      "imdb": 7.4,
+      "metacritic": null,
+      "mubi": null
+    },
+    "releaseDate": "2027-01-05",
+    "showtimes": [
+      "14:50",
+      "21:10"
+    ],
+    "showtimesDate": "2027-01-05",
+    "days": {
+      "2027-01-05": [
+        "14:50",
+        "21:10"
+      ],
+      "2027-01-06": [
+        "14:50",
+        "21:10"
+      ]
+    },
+    "shows": {
+      "2027-01-05": [
+        {
+          "time": "14:50",
+          "tags": [],
+          "url": "https://ucicinemas.it/movies/cambiare-lacqua-ai-fiori/acquista/5119/9033/1280555"
+        },
+        {
+          "time": "21:10",
+          "tags": [],
+          "url": "https://ucicinemas.it/movies/cambiare-lacqua-ai-fiori/acquista/5119/9033/1280557"
+        }
+      ],
+      "2027-01-06": [
+        {
+          "time": "14:50",
+          "tags": [],
+          "url": "https://ucicinemas.it/movies/cambiare-lacqua-ai-fiori/acquista/5119/9033/1280606"
+        },
+        {
+          "time": "21:10",
+          "tags": [],
+          "url": "https://ucicinemas.it/movies/cambiare-lacqua-ai-fiori/acquista/5119/9033/1280609"
+        }
+      ]
+    },
+    "room": "Sala 6",
+    "vo": false,
+    "url": "https://ucicinemas.it/cinema/uci-cinemas-porta-di-roma-roma",
+    "smart": {
+      "2027-01-05": 63,
+      "2027-01-06": 63
+    },
+    "rankUscita": 3,
+    "rankVoto": 1
   },
   {
     "id": "tmdb-1170608",
@@ -58,9 +153,6 @@
     },
     "releaseDate": "2026-12-16",
     "showtimes": [
-      "10:00",
-      "12:00",
-      "13:20",
       "16:40",
       "20:00",
       "23:20"
@@ -68,37 +160,45 @@
     "showtimesDate": "2027-01-02",
     "days": {
       "2027-01-02": [
+        "16:40",
+        "20:00",
+        "23:20"
+      ],
+      "2027-01-03": [
         "10:00",
         "12:00",
         "13:20",
         "16:40",
         "20:00",
         "23:20"
+      ],
+      "2027-01-04": [
+        "10:00",
+        "12:00",
+        "13:20",
+        "16:40",
+        "20:00",
+        "23:20"
+      ],
+      "2027-01-05": [
+        "10:00",
+        "12:00",
+        "13:20",
+        "15:30",
+        "16:40",
+        "20:00",
+        "23:20"
+      ],
+      "2027-01-06": [
+        "10:00",
+        "13:20",
+        "15:30",
+        "16:40",
+        "20:30"
       ]
     },
     "shows": {
       "2027-01-02": [
-        {
-          "time": "10:00",
-          "tags": [
-            "IMAX"
-          ],
-          "url": "https://ucicinemas.it/movies/dune-parte-tre/acquista/5119/8647/1280226"
-        },
-        {
-          "time": "12:00",
-          "tags": [
-            "VO"
-          ],
-          "url": "https://ucicinemas.it/movies/dune-parte-tre/acquista/5119/8646/1280475"
-        },
-        {
-          "time": "13:20",
-          "tags": [
-            "IMAX"
-          ],
-          "url": "https://ucicinemas.it/movies/dune-parte-tre/acquista/5119/8647/1280227"
-        },
         {
           "time": "16:40",
           "tags": [
@@ -120,16 +220,192 @@
           ],
           "url": "https://ucicinemas.it/movies/dune-parte-tre/acquista/5119/8647/1280230"
         }
+      ],
+      "2027-01-03": [
+        {
+          "time": "10:00",
+          "tags": [
+            "IMAX"
+          ],
+          "url": "https://ucicinemas.it/movies/dune-parte-tre/acquista/5119/8647/1280231"
+        },
+        {
+          "time": "12:00",
+          "tags": [
+            "VO"
+          ],
+          "url": "https://ucicinemas.it/movies/dune-parte-tre/acquista/5119/8646/1280479"
+        },
+        {
+          "time": "13:20",
+          "tags": [
+            "IMAX"
+          ],
+          "url": "https://ucicinemas.it/movies/dune-parte-tre/acquista/5119/8647/1280232"
+        },
+        {
+          "time": "16:40",
+          "tags": [
+            "IMAX"
+          ],
+          "url": "https://ucicinemas.it/movies/dune-parte-tre/acquista/5119/8647/1280233"
+        },
+        {
+          "time": "20:00",
+          "tags": [
+            "IMAX"
+          ],
+          "url": "https://ucicinemas.it/movies/dune-parte-tre/acquista/5119/8647/1280234"
+        },
+        {
+          "time": "23:20",
+          "tags": [
+            "IMAX"
+          ],
+          "url": "https://ucicinemas.it/movies/dune-parte-tre/acquista/5119/8647/1280235"
+        }
+      ],
+      "2027-01-04": [
+        {
+          "time": "10:00",
+          "tags": [
+            "IMAX"
+          ],
+          "url": "https://ucicinemas.it/movies/dune-parte-tre/acquista/5119/8647/1280236"
+        },
+        {
+          "time": "12:00",
+          "tags": [
+            "VO"
+          ],
+          "url": "https://ucicinemas.it/movies/dune-parte-tre/acquista/5119/8646/1280471"
+        },
+        {
+          "time": "13:20",
+          "tags": [
+            "IMAX"
+          ],
+          "url": "https://ucicinemas.it/movies/dune-parte-tre/acquista/5119/8647/1280237"
+        },
+        {
+          "time": "16:40",
+          "tags": [
+            "IMAX"
+          ],
+          "url": "https://ucicinemas.it/movies/dune-parte-tre/acquista/5119/8647/1280238"
+        },
+        {
+          "time": "20:00",
+          "tags": [
+            "IMAX"
+          ],
+          "url": "https://ucicinemas.it/movies/dune-parte-tre/acquista/5119/8647/1280239"
+        },
+        {
+          "time": "23:20",
+          "tags": [
+            "IMAX"
+          ],
+          "url": "https://ucicinemas.it/movies/dune-parte-tre/acquista/5119/8647/1280240"
+        }
+      ],
+      "2027-01-05": [
+        {
+          "time": "10:00",
+          "tags": [
+            "IMAX"
+          ],
+          "url": "https://ucicinemas.it/movies/dune-parte-tre/acquista/5119/8647/1280241"
+        },
+        {
+          "time": "12:00",
+          "tags": [
+            "VO"
+          ],
+          "url": "https://ucicinemas.it/movies/dune-parte-tre/acquista/5119/8646/1280572"
+        },
+        {
+          "time": "13:20",
+          "tags": [
+            "IMAX"
+          ],
+          "url": "https://ucicinemas.it/movies/dune-parte-tre/acquista/5119/8647/1280242"
+        },
+        {
+          "time": "15:30",
+          "tags": [],
+          "url": "https://ucicinemas.it/movies/dune-parte-tre/acquista/5119/8650/1280573"
+        },
+        {
+          "time": "16:40",
+          "tags": [
+            "IMAX"
+          ],
+          "url": "https://ucicinemas.it/movies/dune-parte-tre/acquista/5119/8647/1280243"
+        },
+        {
+          "time": "20:00",
+          "tags": [
+            "IMAX"
+          ],
+          "url": "https://ucicinemas.it/movies/dune-parte-tre/acquista/5119/8647/1280244"
+        },
+        {
+          "time": "23:20",
+          "tags": [
+            "IMAX"
+          ],
+          "url": "https://ucicinemas.it/movies/dune-parte-tre/acquista/5119/8647/1280245"
+        }
+      ],
+      "2027-01-06": [
+        {
+          "time": "10:00",
+          "tags": [
+            "IMAX"
+          ],
+          "url": "https://ucicinemas.it/movies/dune-parte-tre/acquista/5119/8647/1280246"
+        },
+        {
+          "time": "13:20",
+          "tags": [
+            "IMAX"
+          ],
+          "url": "https://ucicinemas.it/movies/dune-parte-tre/acquista/5119/8647/1280247"
+        },
+        {
+          "time": "15:30",
+          "tags": [],
+          "url": "https://ucicinemas.it/movies/dune-parte-tre/acquista/5119/8650/1280632"
+        },
+        {
+          "time": "16:40",
+          "tags": [
+            "IMAX"
+          ],
+          "url": "https://ucicinemas.it/movies/dune-parte-tre/acquista/5119/8647/1280248"
+        },
+        {
+          "time": "20:30",
+          "tags": [
+            "IMAX"
+          ],
+          "url": "https://ucicinemas.it/movies/dune-parte-tre/acquista/5119/8647/1280665"
+        }
       ]
     },
-    "room": null,
+    "room": "Sala IMAX",
     "vo": false,
     "url": "https://ucicinemas.it/cinema/uci-cinemas-porta-di-roma-roma",
     "smart": {
-      "2027-01-02": 61
+      "2027-01-02": 54,
+      "2027-01-03": 59,
+      "2027-01-04": 60,
+      "2027-01-05": 62,
+      "2027-01-06": 59
     },
-    "rankUscita": 8,
-    "rankVoto": 1
+    "rankUscita": 12,
+    "rankVoto": 2
   },
   {
     "id": "tmdb-1286656",
@@ -144,8 +420,7 @@
     },
     "releaseDate": "2026-12-31",
     "showtimes": [
-      "11:10",
-      "15:10",
+      "00:30",
       "16:10",
       "19:20",
       "21:10",
@@ -154,25 +429,54 @@
     "showtimesDate": "2027-01-02",
     "days": {
       "2027-01-02": [
+        "00:30",
+        "16:10",
+        "19:20",
+        "21:10",
+        "22:30"
+      ],
+      "2027-01-03": [
+        "00:30",
+        "10:10",
         "11:10",
         "15:10",
         "16:10",
         "19:20",
         "21:10",
         "22:30"
+      ],
+      "2027-01-04": [
+        "00:30",
+        "10:10",
+        "11:10",
+        "15:10",
+        "16:10",
+        "19:20",
+        "22:30"
+      ],
+      "2027-01-05": [
+        "00:40",
+        "10:10",
+        "11:10",
+        "15:10",
+        "16:10",
+        "19:20",
+        "22:30"
+      ],
+      "2027-01-06": [
+        "11:00",
+        "12:20",
+        "15:10",
+        "19:20",
+        "22:30"
       ]
     },
     "shows": {
       "2027-01-02": [
         {
-          "time": "11:10",
+          "time": "00:30",
           "tags": [],
-          "url": "https://ucicinemas.it/movies/rocky-sono-io/acquista/5119/9004/1280515"
-        },
-        {
-          "time": "15:10",
-          "tags": [],
-          "url": "https://ucicinemas.it/movies/rocky-sono-io/acquista/5119/9004/1280444"
+          "url": "https://ucicinemas.it/movies/rocky-sono-io/acquista/5119/9004/1280630"
         },
         {
           "time": "16:10",
@@ -194,16 +498,171 @@
           "tags": [],
           "url": "https://ucicinemas.it/movies/rocky-sono-io/acquista/5119/9004/1279603"
         }
+      ],
+      "2027-01-03": [
+        {
+          "time": "00:30",
+          "tags": [],
+          "url": "https://ucicinemas.it/movies/rocky-sono-io/acquista/5119/9004/1280642"
+        },
+        {
+          "time": "10:10",
+          "tags": [
+            "VO"
+          ],
+          "url": "https://ucicinemas.it/movies/rocky-sono-io/acquista/5119/9002/1280491"
+        },
+        {
+          "time": "11:10",
+          "tags": [],
+          "url": "https://ucicinemas.it/movies/rocky-sono-io/acquista/5119/9004/1280520"
+        },
+        {
+          "time": "15:10",
+          "tags": [],
+          "url": "https://ucicinemas.it/movies/rocky-sono-io/acquista/5119/9004/1280448"
+        },
+        {
+          "time": "16:10",
+          "tags": [],
+          "url": "https://ucicinemas.it/movies/rocky-sono-io/acquista/5119/9004/1280398"
+        },
+        {
+          "time": "19:20",
+          "tags": [],
+          "url": "https://ucicinemas.it/movies/rocky-sono-io/acquista/5119/9004/1279604"
+        },
+        {
+          "time": "21:10",
+          "tags": [],
+          "url": "https://ucicinemas.it/movies/rocky-sono-io/acquista/5119/9004/1280435"
+        },
+        {
+          "time": "22:30",
+          "tags": [],
+          "url": "https://ucicinemas.it/movies/rocky-sono-io/acquista/5119/9004/1279605"
+        }
+      ],
+      "2027-01-04": [
+        {
+          "time": "00:30",
+          "tags": [],
+          "url": "https://ucicinemas.it/movies/rocky-sono-io/acquista/5119/9004/1280660"
+        },
+        {
+          "time": "10:10",
+          "tags": [
+            "VO"
+          ],
+          "url": "https://ucicinemas.it/movies/rocky-sono-io/acquista/5119/9002/1280483"
+        },
+        {
+          "time": "11:10",
+          "tags": [],
+          "url": "https://ucicinemas.it/movies/rocky-sono-io/acquista/5119/9004/1280510"
+        },
+        {
+          "time": "15:10",
+          "tags": [],
+          "url": "https://ucicinemas.it/movies/rocky-sono-io/acquista/5119/9004/1280452"
+        },
+        {
+          "time": "16:10",
+          "tags": [],
+          "url": "https://ucicinemas.it/movies/rocky-sono-io/acquista/5119/9004/1280402"
+        },
+        {
+          "time": "19:20",
+          "tags": [],
+          "url": "https://ucicinemas.it/movies/rocky-sono-io/acquista/5119/9004/1279606"
+        },
+        {
+          "time": "22:30",
+          "tags": [],
+          "url": "https://ucicinemas.it/movies/rocky-sono-io/acquista/5119/9004/1279607"
+        }
+      ],
+      "2027-01-05": [
+        {
+          "time": "00:40",
+          "tags": [],
+          "url": "https://ucicinemas.it/movies/rocky-sono-io/acquista/5119/9004/1280664"
+        },
+        {
+          "time": "10:10",
+          "tags": [
+            "VO"
+          ],
+          "url": "https://ucicinemas.it/movies/rocky-sono-io/acquista/5119/9002/1280576"
+        },
+        {
+          "time": "11:10",
+          "tags": [],
+          "url": "https://ucicinemas.it/movies/rocky-sono-io/acquista/5119/9004/1280585"
+        },
+        {
+          "time": "15:10",
+          "tags": [],
+          "url": "https://ucicinemas.it/movies/rocky-sono-io/acquista/5119/9004/1280559"
+        },
+        {
+          "time": "16:10",
+          "tags": [],
+          "url": "https://ucicinemas.it/movies/rocky-sono-io/acquista/5119/9004/1280543"
+        },
+        {
+          "time": "19:20",
+          "tags": [],
+          "url": "https://ucicinemas.it/movies/rocky-sono-io/acquista/5119/9004/1280540"
+        },
+        {
+          "time": "22:30",
+          "tags": [],
+          "url": "https://ucicinemas.it/movies/rocky-sono-io/acquista/5119/9004/1280541"
+        }
+      ],
+      "2027-01-06": [
+        {
+          "time": "11:00",
+          "tags": [],
+          "url": "https://ucicinemas.it/movies/rocky-sono-io/acquista/5119/9004/1280647"
+        },
+        {
+          "time": "12:20",
+          "tags": [
+            "VO"
+          ],
+          "url": "https://ucicinemas.it/movies/rocky-sono-io/acquista/5119/9002/1280602"
+        },
+        {
+          "time": "15:10",
+          "tags": [],
+          "url": "https://ucicinemas.it/movies/rocky-sono-io/acquista/5119/9004/1280612"
+        },
+        {
+          "time": "19:20",
+          "tags": [],
+          "url": "https://ucicinemas.it/movies/rocky-sono-io/acquista/5119/9004/1280595"
+        },
+        {
+          "time": "22:30",
+          "tags": [],
+          "url": "https://ucicinemas.it/movies/rocky-sono-io/acquista/5119/9004/1280596"
+        }
       ]
     },
-    "room": null,
+    "room": "Sala 2",
     "vo": false,
     "url": "https://ucicinemas.it/cinema/uci-cinemas-porta-di-roma-roma",
     "smart": {
-      "2027-01-02": 70
+      "2027-01-02": 69,
+      "2027-01-03": 72,
+      "2027-01-04": 72,
+      "2027-01-05": 72,
+      "2027-01-06": 68
     },
-    "rankUscita": 3,
-    "rankVoto": 2
+    "rankUscita": 7,
+    "rankVoto": 3
   },
   {
     "id": "tmdb-1421903",
@@ -218,8 +677,7 @@
     },
     "releaseDate": "2027-01-01",
     "showtimes": [
-      "10:50",
-      "15:00",
+      "00:05",
       "16:10",
       "17:40",
       "18:30",
@@ -233,8 +691,7 @@
     "showtimesDate": "2027-01-02",
     "days": {
       "2027-01-02": [
-        "10:50",
-        "15:00",
+        "00:05",
         "16:10",
         "17:40",
         "18:30",
@@ -244,24 +701,72 @@
         "22:20",
         "22:40",
         "23:30"
+      ],
+      "2027-01-03": [
+        "00:05",
+        "10:10",
+        "13:00",
+        "15:50",
+        "16:20",
+        "17:40",
+        "18:30",
+        "19:40",
+        "20:30",
+        "21:30",
+        "22:00",
+        "22:40",
+        "23:30"
+      ],
+      "2027-01-04": [
+        "00:05",
+        "10:50",
+        "13:00",
+        "15:50",
+        "17:40",
+        "18:30",
+        "19:40",
+        "20:30",
+        "21:30",
+        "22:00",
+        "22:40",
+        "23:30"
+      ],
+      "2027-01-05": [
+        "00:05",
+        "10:50",
+        "13:00",
+        "15:50",
+        "17:40",
+        "18:30",
+        "19:40",
+        "20:30",
+        "21:30",
+        "22:00",
+        "22:40",
+        "23:30"
+      ],
+      "2027-01-06": [
+        "10:30",
+        "13:00",
+        "15:40",
+        "18:40",
+        "21:30",
+        "22:40"
       ]
     },
     "shows": {
       "2027-01-02": [
         {
-          "time": "10:50",
-          "tags": [],
-          "url": null
-        },
-        {
-          "time": "15:00",
-          "tags": [],
-          "url": null
+          "time": "00:05",
+          "tags": [
+            "XL"
+          ],
+          "url": "https://ucicinemas.it/movies/werwulf/acquista/5119/8950/1280624"
         },
         {
           "time": "16:10",
           "tags": [],
-          "url": null
+          "url": "https://ucicinemas.it/movies/werwulf/acquista/5119/8953/1280476"
         },
         {
           "time": "17:40",
@@ -273,7 +778,7 @@
           "tags": [
             "VO"
           ],
-          "url": null
+          "url": "https://ucicinemas.it/movies/werwulf/acquista/5119/8952/1280445"
         },
         {
           "time": "19:40",
@@ -283,7 +788,7 @@
         {
           "time": "20:30",
           "tags": [],
-          "url": null
+          "url": "https://ucicinemas.it/movies/werwulf/acquista/5119/8953/1280503"
         },
         {
           "time": "21:30",
@@ -293,7 +798,7 @@
         {
           "time": "22:20",
           "tags": [],
-          "url": null
+          "url": "https://ucicinemas.it/movies/werwulf/acquista/5119/8953/1280396"
         },
         {
           "time": "22:40",
@@ -305,21 +810,268 @@
           "tags": [],
           "url": "https://ucicinemas.it/movies/werwulf/acquista/5119/8953/1280504"
         }
+      ],
+      "2027-01-03": [
+        {
+          "time": "00:05",
+          "tags": [
+            "XL"
+          ],
+          "url": "https://ucicinemas.it/movies/werwulf/acquista/5119/8950/1280640"
+        },
+        {
+          "time": "10:10",
+          "tags": [],
+          "url": "https://ucicinemas.it/movies/werwulf/acquista/5119/8953/1280697"
+        },
+        {
+          "time": "13:00",
+          "tags": [
+            "VO"
+          ],
+          "url": "https://ucicinemas.it/movies/werwulf/acquista/5119/8952/1280690"
+        },
+        {
+          "time": "15:50",
+          "tags": [],
+          "url": "https://ucicinemas.it/movies/werwulf/acquista/5119/8953/1280492"
+        },
+        {
+          "time": "16:20",
+          "tags": [],
+          "url": "https://ucicinemas.it/movies/werwulf/acquista/5119/8953/1280480"
+        },
+        {
+          "time": "17:40",
+          "tags": [],
+          "url": "https://ucicinemas.it/movies/werwulf/acquista/5119/8953/1280507"
+        },
+        {
+          "time": "18:30",
+          "tags": [
+            "VO"
+          ],
+          "url": "https://ucicinemas.it/movies/werwulf/acquista/5119/8952/1280449"
+        },
+        {
+          "time": "19:40",
+          "tags": [],
+          "url": "https://ucicinemas.it/movies/werwulf/acquista/5119/8953/1280399"
+        },
+        {
+          "time": "20:30",
+          "tags": [],
+          "url": "https://ucicinemas.it/movies/werwulf/acquista/5119/8953/1280508"
+        },
+        {
+          "time": "21:30",
+          "tags": [],
+          "url": "https://ucicinemas.it/movies/werwulf/acquista/5119/8953/1280450"
+        },
+        {
+          "time": "22:00",
+          "tags": [],
+          "url": "https://ucicinemas.it/movies/werwulf/acquista/5119/8953/1280494"
+        },
+        {
+          "time": "22:40",
+          "tags": [],
+          "url": "https://ucicinemas.it/movies/werwulf/acquista/5119/8953/1278758"
+        },
+        {
+          "time": "23:30",
+          "tags": [],
+          "url": "https://ucicinemas.it/movies/werwulf/acquista/5119/8953/1280509"
+        }
+      ],
+      "2027-01-04": [
+        {
+          "time": "00:05",
+          "tags": [
+            "XL"
+          ],
+          "url": "https://ucicinemas.it/movies/werwulf/acquista/5119/8950/1280658"
+        },
+        {
+          "time": "10:50",
+          "tags": [],
+          "url": "https://ucicinemas.it/movies/werwulf/acquista/5119/8953/1280390"
+        },
+        {
+          "time": "13:00",
+          "tags": [
+            "VO"
+          ],
+          "url": "https://ucicinemas.it/movies/werwulf/acquista/5119/8952/1280691"
+        },
+        {
+          "time": "15:50",
+          "tags": [],
+          "url": "https://ucicinemas.it/movies/werwulf/acquista/5119/8953/1280484"
+        },
+        {
+          "time": "17:40",
+          "tags": [],
+          "url": "https://ucicinemas.it/movies/werwulf/acquista/5119/8953/1280497"
+        },
+        {
+          "time": "18:30",
+          "tags": [
+            "VO"
+          ],
+          "url": "https://ucicinemas.it/movies/werwulf/acquista/5119/8952/1280453"
+        },
+        {
+          "time": "19:40",
+          "tags": [],
+          "url": "https://ucicinemas.it/movies/werwulf/acquista/5119/8953/1280403"
+        },
+        {
+          "time": "20:30",
+          "tags": [],
+          "url": "https://ucicinemas.it/movies/werwulf/acquista/5119/8953/1280498"
+        },
+        {
+          "time": "21:30",
+          "tags": [],
+          "url": "https://ucicinemas.it/movies/werwulf/acquista/5119/8953/1280454"
+        },
+        {
+          "time": "22:00",
+          "tags": [],
+          "url": "https://ucicinemas.it/movies/werwulf/acquista/5119/8953/1280486"
+        },
+        {
+          "time": "22:40",
+          "tags": [],
+          "url": "https://ucicinemas.it/movies/werwulf/acquista/5119/8953/1278759"
+        },
+        {
+          "time": "23:30",
+          "tags": [],
+          "url": "https://ucicinemas.it/movies/werwulf/acquista/5119/8953/1280499"
+        }
+      ],
+      "2027-01-05": [
+        {
+          "time": "00:05",
+          "tags": [
+            "XL"
+          ],
+          "url": "https://ucicinemas.it/movies/werwulf/acquista/5119/8950/1280662"
+        },
+        {
+          "time": "10:50",
+          "tags": [],
+          "url": "https://ucicinemas.it/movies/werwulf/acquista/5119/8953/1280537"
+        },
+        {
+          "time": "13:00",
+          "tags": [
+            "VO"
+          ],
+          "url": "https://ucicinemas.it/movies/werwulf/acquista/5119/8952/1280692"
+        },
+        {
+          "time": "15:50",
+          "tags": [],
+          "url": "https://ucicinemas.it/movies/werwulf/acquista/5119/8953/1280577"
+        },
+        {
+          "time": "17:40",
+          "tags": [],
+          "url": "https://ucicinemas.it/movies/werwulf/acquista/5119/8953/1280582"
+        },
+        {
+          "time": "18:30",
+          "tags": [
+            "VO"
+          ],
+          "url": "https://ucicinemas.it/movies/werwulf/acquista/5119/8952/1280560"
+        },
+        {
+          "time": "19:40",
+          "tags": [],
+          "url": "https://ucicinemas.it/movies/werwulf/acquista/5119/8953/1280544"
+        },
+        {
+          "time": "20:30",
+          "tags": [],
+          "url": "https://ucicinemas.it/movies/werwulf/acquista/5119/8953/1280583"
+        },
+        {
+          "time": "21:30",
+          "tags": [],
+          "url": "https://ucicinemas.it/movies/werwulf/acquista/5119/8953/1280561"
+        },
+        {
+          "time": "22:00",
+          "tags": [],
+          "url": "https://ucicinemas.it/movies/werwulf/acquista/5119/8953/1280579"
+        },
+        {
+          "time": "22:40",
+          "tags": [],
+          "url": "https://ucicinemas.it/movies/werwulf/acquista/5119/8953/1280594"
+        },
+        {
+          "time": "23:30",
+          "tags": [],
+          "url": "https://ucicinemas.it/movies/werwulf/acquista/5119/8953/1280584"
+        }
+      ],
+      "2027-01-06": [
+        {
+          "time": "10:30",
+          "tags": [],
+          "url": "https://ucicinemas.it/movies/werwulf/acquista/5119/8953/1280636"
+        },
+        {
+          "time": "13:00",
+          "tags": [],
+          "url": "https://ucicinemas.it/movies/werwulf/acquista/5119/8953/1280693"
+        },
+        {
+          "time": "15:40",
+          "tags": [],
+          "url": "https://ucicinemas.it/movies/werwulf/acquista/5119/8953/1280637"
+        },
+        {
+          "time": "18:40",
+          "tags": [
+            "VO"
+          ],
+          "url": "https://ucicinemas.it/movies/werwulf/acquista/5119/8952/1280613"
+        },
+        {
+          "time": "21:30",
+          "tags": [],
+          "url": "https://ucicinemas.it/movies/werwulf/acquista/5119/8953/1280614"
+        },
+        {
+          "time": "22:40",
+          "tags": [],
+          "url": "https://ucicinemas.it/movies/werwulf/acquista/5119/8953/1280656"
+        }
       ]
     },
-    "room": null,
+    "room": "Sala 5 XL",
     "vo": false,
     "url": "https://ucicinemas.it/cinema/uci-cinemas-porta-di-roma-roma",
     "smart": {
-      "2027-01-02": 83
+      "2027-01-02": 83,
+      "2027-01-03": 83,
+      "2027-01-04": 83,
+      "2027-01-05": 83,
+      "2027-01-06": 70
     },
-    "rankUscita": 1,
-    "rankVoto": 3
+    "rankUscita": 5,
+    "rankVoto": 4
   },
   {
     "id": "king",
     "title": "King",
-    "poster": "https://image.tmdb.org/t/p/w185/3YoB2B7JMn8mJ8IsZDn80Zuyocq.jpg",
+    "poster": "https://storage.googleapis.com/uci-infrastructure-bucket/Common/Movies/Posters/KiwzZucrhNgcCtiBeZbFZaTcduQdtbkol9hOUw3V_resized_at_20261222154512.jpg",
     "rating": 7,
     "ratings": {
       "letterboxd": null,
@@ -331,31 +1083,70 @@
     "showtimes": [
       "11:50"
     ],
-    "showtimesDate": "2027-01-02",
+    "showtimesDate": "2027-01-03",
     "days": {
-      "2027-01-02": [
+      "2027-01-03": [
+        "11:50"
+      ],
+      "2027-01-04": [
+        "11:50"
+      ],
+      "2027-01-05": [
+        "11:50"
+      ],
+      "2027-01-06": [
         "11:50"
       ]
     },
     "shows": {
-      "2027-01-02": [
+      "2027-01-03": [
         {
           "time": "11:50",
           "tags": [
             "VO"
           ],
-          "url": "https://ucicinemas.it/movies/king/acquista/5119/9020/1280409"
+          "url": "https://ucicinemas.it/movies/king/acquista/5119/9020/1280413"
+        }
+      ],
+      "2027-01-04": [
+        {
+          "time": "11:50",
+          "tags": [
+            "VO"
+          ],
+          "url": "https://ucicinemas.it/movies/king/acquista/5119/9020/1280405"
+        }
+      ],
+      "2027-01-05": [
+        {
+          "time": "11:50",
+          "tags": [
+            "VO"
+          ],
+          "url": "https://ucicinemas.it/movies/king/acquista/5119/9020/1280546"
+        }
+      ],
+      "2027-01-06": [
+        {
+          "time": "11:50",
+          "tags": [
+            "VO"
+          ],
+          "url": "https://ucicinemas.it/movies/king/acquista/5119/9020/1280643"
         }
       ]
     },
-    "room": null,
+    "room": "Sala 3",
     "vo": true,
     "url": "https://ucicinemas.it/cinema/uci-cinemas-porta-di-roma-roma",
     "smart": {
-      "2027-01-02": 27
+      "2027-01-03": 27,
+      "2027-01-04": 27,
+      "2027-01-05": 27,
+      "2027-01-06": 27
     },
-    "rankUscita": 11,
-    "rankVoto": 4
+    "rankUscita": 15,
+    "rankVoto": 5
   },
   {
     "id": "tmdb-1698043",
@@ -370,8 +1161,6 @@
     },
     "releaseDate": "2026-12-25",
     "showtimes": [
-      "10:00",
-      "13:40",
       "16:20",
       "19:00",
       "21:50"
@@ -379,25 +1168,32 @@
     "showtimesDate": "2027-01-02",
     "days": {
       "2027-01-02": [
-        "10:00",
-        "13:40",
         "16:20",
         "19:00",
         "21:50"
+      ],
+      "2027-01-03": [
+        "11:00",
+        "13:40",
+        "16:20",
+        "18:10",
+        "21:50"
+      ],
+      "2027-01-04": [
+        "10:10",
+        "13:40",
+        "16:20",
+        "18:10"
+      ],
+      "2027-01-05": [
+        "10:10",
+        "13:40",
+        "16:20",
+        "18:10"
       ]
     },
     "shows": {
       "2027-01-02": [
-        {
-          "time": "10:00",
-          "tags": [],
-          "url": null
-        },
-        {
-          "time": "13:40",
-          "tags": [],
-          "url": "https://ucicinemas.it/movies/salute/acquista/5119/9000/1280385"
-        },
         {
           "time": "16:20",
           "tags": [],
@@ -406,23 +1202,196 @@
         {
           "time": "19:00",
           "tags": [],
-          "url": null
+          "url": "https://ucicinemas.it/movies/salute/acquista/5119/9000/1280477"
         },
         {
           "time": "21:50",
           "tags": [],
           "url": "https://ucicinemas.it/movies/salute/acquista/5119/9000/1280478"
         }
+      ],
+      "2027-01-03": [
+        {
+          "time": "11:00",
+          "tags": [],
+          "url": "https://ucicinemas.it/movies/salute/acquista/5119/9000/1280387"
+        },
+        {
+          "time": "13:40",
+          "tags": [],
+          "url": "https://ucicinemas.it/movies/salute/acquista/5119/9000/1280388"
+        },
+        {
+          "time": "16:20",
+          "tags": [],
+          "url": "https://ucicinemas.it/movies/salute/acquista/5119/9000/1280389"
+        },
+        {
+          "time": "18:10",
+          "tags": [],
+          "url": "https://ucicinemas.it/movies/salute/acquista/5119/9000/1280522"
+        },
+        {
+          "time": "21:50",
+          "tags": [],
+          "url": "https://ucicinemas.it/movies/salute/acquista/5119/9000/1280482"
+        }
+      ],
+      "2027-01-04": [
+        {
+          "time": "10:10",
+          "tags": [],
+          "url": "https://ucicinemas.it/movies/salute/acquista/5119/9000/1280698"
+        },
+        {
+          "time": "13:40",
+          "tags": [],
+          "url": "https://ucicinemas.it/movies/salute/acquista/5119/9000/1280391"
+        },
+        {
+          "time": "16:20",
+          "tags": [],
+          "url": "https://ucicinemas.it/movies/salute/acquista/5119/9000/1280392"
+        },
+        {
+          "time": "18:10",
+          "tags": [],
+          "url": "https://ucicinemas.it/movies/salute/acquista/5119/9000/1280512"
+        }
+      ],
+      "2027-01-05": [
+        {
+          "time": "10:10",
+          "tags": [],
+          "url": "https://ucicinemas.it/movies/salute/acquista/5119/9000/1280699"
+        },
+        {
+          "time": "13:40",
+          "tags": [],
+          "url": "https://ucicinemas.it/movies/salute/acquista/5119/9000/1280538"
+        },
+        {
+          "time": "16:20",
+          "tags": [],
+          "url": "https://ucicinemas.it/movies/salute/acquista/5119/9000/1280539"
+        },
+        {
+          "time": "18:10",
+          "tags": [],
+          "url": "https://ucicinemas.it/movies/salute/acquista/5119/9000/1280587"
+        }
       ]
     },
-    "room": null,
+    "room": "Sala 1",
     "vo": false,
     "url": "https://ucicinemas.it/cinema/uci-cinemas-porta-di-roma-roma",
     "smart": {
-      "2027-01-02": 58
+      "2027-01-02": 54,
+      "2027-01-03": 56,
+      "2027-01-04": 55,
+      "2027-01-05": 55
     },
-    "rankUscita": 4,
-    "rankVoto": 5
+    "rankUscita": 8,
+    "rankVoto": 6
+  },
+  {
+    "id": "tmdb-1606776",
+    "title": "Scherzetto",
+    "poster": "https://image.tmdb.org/t/p/w185/cfEh2dtTd8t8V0VQrtrvbm6aqrH.jpg",
+    "rating": 6.6,
+    "ratings": {
+      "letterboxd": null,
+      "imdb": 6.6,
+      "metacritic": null,
+      "mubi": null
+    },
+    "releaseDate": "2027-01-28",
+    "showtimes": [
+      "10:45"
+    ],
+    "showtimesDate": "2027-01-06",
+    "days": {
+      "2027-01-06": [
+        "10:45"
+      ]
+    },
+    "shows": {
+      "2027-01-06": [
+        {
+          "time": "10:45",
+          "tags": [],
+          "url": "https://ucicinemas.it/movies/scherzetto/acquista/5119/9023/1279908"
+        }
+      ]
+    },
+    "room": "Sala 6",
+    "vo": false,
+    "url": "https://ucicinemas.it/cinema/uci-cinemas-porta-di-roma-roma",
+    "smart": {
+      "2027-01-06": 51
+    },
+    "rankUscita": 0,
+    "rankVoto": 7
+  },
+  {
+    "id": "tmdb-1084728",
+    "title": "Asterix e il Regno di Nubia",
+    "poster": "https://image.tmdb.org/t/p/w185/wYlslVIdHrXV83GXxYSUAGGbrw7.jpg",
+    "rating": 6.5,
+    "ratings": {
+      "letterboxd": null,
+      "imdb": 6.5,
+      "metacritic": null,
+      "mubi": null
+    },
+    "releaseDate": "2027-01-13",
+    "showtimes": [
+      "11:20",
+      "14:00",
+      "16:30",
+      "18:20"
+    ],
+    "showtimesDate": "2027-01-06",
+    "days": {
+      "2027-01-06": [
+        "11:20",
+        "14:00",
+        "16:30",
+        "18:20"
+      ]
+    },
+    "shows": {
+      "2027-01-06": [
+        {
+          "time": "11:20",
+          "tags": [],
+          "url": "https://ucicinemas.it/movies/asterix-e-il-regno-di-nubia/acquista/5119/9028/1280260"
+        },
+        {
+          "time": "14:00",
+          "tags": [],
+          "url": "https://ucicinemas.it/movies/asterix-e-il-regno-di-nubia/acquista/5119/9028/1280261"
+        },
+        {
+          "time": "16:30",
+          "tags": [],
+          "url": "https://ucicinemas.it/movies/asterix-e-il-regno-di-nubia/acquista/5119/9028/1280262"
+        },
+        {
+          "time": "18:20",
+          "tags": [],
+          "url": "https://ucicinemas.it/movies/asterix-e-il-regno-di-nubia/acquista/5119/9028/1280645"
+        }
+      ]
+    },
+    "room": "Sala 1",
+    "vo": false,
+    "url": "https://ucicinemas.it/cinema/uci-cinemas-porta-di-roma-roma",
+    "smart": {
+      "2027-01-06": 57
+    },
+    "rankUscita": 1,
+    "rankVoto": 8
   },
   {
     "id": "tmdb-1538497",
@@ -437,12 +1406,22 @@
     },
     "releaseDate": "2026-11-26",
     "showtimes": [
-      "10:40",
       "16:00"
     ],
     "showtimesDate": "2027-01-02",
     "days": {
       "2027-01-02": [
+        "16:00"
+      ],
+      "2027-01-03": [
+        "10:40",
+        "16:00"
+      ],
+      "2027-01-04": [
+        "10:40",
+        "16:00"
+      ],
+      "2027-01-05": [
         "10:40",
         "16:00"
       ]
@@ -450,25 +1429,59 @@
     "shows": {
       "2027-01-02": [
         {
-          "time": "10:40",
-          "tags": [],
-          "url": "https://ucicinemas.it/movies/hexe-il-regno-delle-streghe/acquista/5119/8903/1280500"
-        },
-        {
           "time": "16:00",
           "tags": [],
           "url": "https://ucicinemas.it/movies/hexe-il-regno-delle-streghe/acquista/5119/8903/1280410"
         }
+      ],
+      "2027-01-03": [
+        {
+          "time": "10:40",
+          "tags": [],
+          "url": "https://ucicinemas.it/movies/hexe-il-regno-delle-streghe/acquista/5119/8903/1280505"
+        },
+        {
+          "time": "16:00",
+          "tags": [],
+          "url": "https://ucicinemas.it/movies/hexe-il-regno-delle-streghe/acquista/5119/8903/1280414"
+        }
+      ],
+      "2027-01-04": [
+        {
+          "time": "10:40",
+          "tags": [],
+          "url": "https://ucicinemas.it/movies/hexe-il-regno-delle-streghe/acquista/5119/8903/1280495"
+        },
+        {
+          "time": "16:00",
+          "tags": [],
+          "url": "https://ucicinemas.it/movies/hexe-il-regno-delle-streghe/acquista/5119/8903/1280406"
+        }
+      ],
+      "2027-01-05": [
+        {
+          "time": "10:40",
+          "tags": [],
+          "url": "https://ucicinemas.it/movies/hexe-il-regno-delle-streghe/acquista/5119/8903/1280580"
+        },
+        {
+          "time": "16:00",
+          "tags": [],
+          "url": "https://ucicinemas.it/movies/hexe-il-regno-delle-streghe/acquista/5119/8903/1280547"
+        }
       ]
     },
-    "room": null,
+    "room": "Sala 3",
     "vo": false,
     "url": "https://ucicinemas.it/cinema/uci-cinemas-porta-di-roma-roma",
     "smart": {
-      "2027-01-02": 26
+      "2027-01-02": 24,
+      "2027-01-03": 25,
+      "2027-01-04": 25,
+      "2027-01-05": 25
     },
-    "rankUscita": 10,
-    "rankVoto": 6
+    "rankUscita": 14,
+    "rankVoto": 9
   },
   {
     "id": "tmdb-1260649",
@@ -483,8 +1496,7 @@
     },
     "releaseDate": "2026-12-25",
     "showtimes": [
-      "10:50",
-      "14:00",
+      "00:20",
       "17:00",
       "19:10",
       "22:10"
@@ -492,24 +1504,48 @@
     "showtimesDate": "2027-01-02",
     "days": {
       "2027-01-02": [
+        "00:20",
+        "17:00",
+        "19:10",
+        "22:10"
+      ],
+      "2027-01-03": [
+        "00:20",
         "10:50",
         "14:00",
         "17:00",
         "19:10",
+        "22:10"
+      ],
+      "2027-01-04": [
+        "00:20",
+        "10:50",
+        "14:00",
+        "17:00",
+        "19:10",
+        "22:10"
+      ],
+      "2027-01-05": [
+        "00:20",
+        "10:50",
+        "14:00",
+        "17:00",
+        "19:10",
+        "22:10"
+      ],
+      "2027-01-06": [
+        "10:40",
+        "13:50",
+        "17:00",
         "22:10"
       ]
     },
     "shows": {
       "2027-01-02": [
         {
-          "time": "10:50",
+          "time": "00:20",
           "tags": [],
-          "url": "https://ucicinemas.it/movies/jumanji-open-world/acquista/5119/8972/1280525"
-        },
-        {
-          "time": "14:00",
-          "tags": [],
-          "url": "https://ucicinemas.it/movies/jumanji-open-world/acquista/5119/8972/1280526"
+          "url": "https://ucicinemas.it/movies/jumanji-open-world/acquista/5119/8972/1280629"
         },
         {
           "time": "17:00",
@@ -526,16 +1562,138 @@
           "tags": [],
           "url": "https://ucicinemas.it/movies/jumanji-open-world/acquista/5119/8972/1280460"
         }
+      ],
+      "2027-01-03": [
+        {
+          "time": "00:20",
+          "tags": [],
+          "url": "https://ucicinemas.it/movies/jumanji-open-world/acquista/5119/8972/1280641"
+        },
+        {
+          "time": "10:50",
+          "tags": [],
+          "url": "https://ucicinemas.it/movies/jumanji-open-world/acquista/5119/8972/1280529"
+        },
+        {
+          "time": "14:00",
+          "tags": [],
+          "url": "https://ucicinemas.it/movies/jumanji-open-world/acquista/5119/8972/1280530"
+        },
+        {
+          "time": "17:00",
+          "tags": [],
+          "url": "https://ucicinemas.it/movies/jumanji-open-world/acquista/5119/8972/1280531"
+        },
+        {
+          "time": "19:10",
+          "tags": [],
+          "url": "https://ucicinemas.it/movies/jumanji-open-world/acquista/5119/8972/1280464"
+        },
+        {
+          "time": "22:10",
+          "tags": [],
+          "url": "https://ucicinemas.it/movies/jumanji-open-world/acquista/5119/8972/1280465"
+        }
+      ],
+      "2027-01-04": [
+        {
+          "time": "00:20",
+          "tags": [],
+          "url": "https://ucicinemas.it/movies/jumanji-open-world/acquista/5119/8972/1280659"
+        },
+        {
+          "time": "10:50",
+          "tags": [],
+          "url": "https://ucicinemas.it/movies/jumanji-open-world/acquista/5119/8972/1280533"
+        },
+        {
+          "time": "14:00",
+          "tags": [],
+          "url": "https://ucicinemas.it/movies/jumanji-open-world/acquista/5119/8972/1280534"
+        },
+        {
+          "time": "17:00",
+          "tags": [],
+          "url": "https://ucicinemas.it/movies/jumanji-open-world/acquista/5119/8972/1280535"
+        },
+        {
+          "time": "19:10",
+          "tags": [],
+          "url": "https://ucicinemas.it/movies/jumanji-open-world/acquista/5119/8972/1280469"
+        },
+        {
+          "time": "22:10",
+          "tags": [],
+          "url": "https://ucicinemas.it/movies/jumanji-open-world/acquista/5119/8972/1280470"
+        }
+      ],
+      "2027-01-05": [
+        {
+          "time": "00:20",
+          "tags": [],
+          "url": "https://ucicinemas.it/movies/jumanji-open-world/acquista/5119/8972/1280663"
+        },
+        {
+          "time": "10:50",
+          "tags": [],
+          "url": "https://ucicinemas.it/movies/jumanji-open-world/acquista/5119/8972/1280590"
+        },
+        {
+          "time": "14:00",
+          "tags": [],
+          "url": "https://ucicinemas.it/movies/jumanji-open-world/acquista/5119/8972/1280591"
+        },
+        {
+          "time": "17:00",
+          "tags": [],
+          "url": "https://ucicinemas.it/movies/jumanji-open-world/acquista/5119/8972/1280592"
+        },
+        {
+          "time": "19:10",
+          "tags": [],
+          "url": "https://ucicinemas.it/movies/jumanji-open-world/acquista/5119/8972/1280570"
+        },
+        {
+          "time": "22:10",
+          "tags": [],
+          "url": "https://ucicinemas.it/movies/jumanji-open-world/acquista/5119/8972/1280571"
+        }
+      ],
+      "2027-01-06": [
+        {
+          "time": "10:40",
+          "tags": [],
+          "url": "https://ucicinemas.it/movies/jumanji-open-world/acquista/5119/8972/1280652"
+        },
+        {
+          "time": "13:50",
+          "tags": [],
+          "url": "https://ucicinemas.it/movies/jumanji-open-world/acquista/5119/8972/1280653"
+        },
+        {
+          "time": "17:00",
+          "tags": [],
+          "url": "https://ucicinemas.it/movies/jumanji-open-world/acquista/5119/8972/1280654"
+        },
+        {
+          "time": "22:10",
+          "tags": [],
+          "url": "https://ucicinemas.it/movies/jumanji-open-world/acquista/5119/8972/1280601"
+        }
       ]
     },
-    "room": null,
+    "room": "Sala 14",
     "vo": false,
     "url": "https://ucicinemas.it/cinema/uci-cinemas-porta-di-roma-roma",
     "smart": {
-      "2027-01-02": 39
+      "2027-01-02": 37,
+      "2027-01-03": 39,
+      "2027-01-04": 40,
+      "2027-01-05": 40,
+      "2027-01-06": 36
     },
-    "rankUscita": 5,
-    "rankVoto": 7
+    "rankUscita": 9,
+    "rankVoto": 10
   },
   {
     "id": "tmdb-1632174",
@@ -550,45 +1708,99 @@
     },
     "releaseDate": "2026-12-17",
     "showtimes": [
-      "11:40",
-      "15:00",
       "18:00"
     ],
     "showtimesDate": "2027-01-02",
     "days": {
       "2027-01-02": [
+        "18:00"
+      ],
+      "2027-01-03": [
         "11:40",
         "15:00",
         "18:00"
+      ],
+      "2027-01-04": [
+        "11:40",
+        "18:00"
+      ],
+      "2027-01-05": [
+        "11:40"
+      ],
+      "2027-01-06": [
+        "11:40",
+        "15:50"
       ]
     },
     "shows": {
       "2027-01-02": [
         {
-          "time": "11:40",
-          "tags": [],
-          "url": "https://ucicinemas.it/movies/nella-gioia-e-nel-dolore/acquista/5119/8997/1280443"
-        },
-        {
-          "time": "15:00",
-          "tags": [],
-          "url": "https://ucicinemas.it/movies/nella-gioia-e-nel-dolore/acquista/5119/8997/1280428"
-        },
-        {
           "time": "18:00",
           "tags": [],
           "url": "https://ucicinemas.it/movies/nella-gioia-e-nel-dolore/acquista/5119/8997/1280429"
         }
+      ],
+      "2027-01-03": [
+        {
+          "time": "11:40",
+          "tags": [],
+          "url": "https://ucicinemas.it/movies/nella-gioia-e-nel-dolore/acquista/5119/8997/1280447"
+        },
+        {
+          "time": "15:00",
+          "tags": [],
+          "url": "https://ucicinemas.it/movies/nella-gioia-e-nel-dolore/acquista/5119/8997/1280433"
+        },
+        {
+          "time": "18:00",
+          "tags": [],
+          "url": "https://ucicinemas.it/movies/nella-gioia-e-nel-dolore/acquista/5119/8997/1280434"
+        }
+      ],
+      "2027-01-04": [
+        {
+          "time": "11:40",
+          "tags": [],
+          "url": "https://ucicinemas.it/movies/nella-gioia-e-nel-dolore/acquista/5119/8997/1280451"
+        },
+        {
+          "time": "18:00",
+          "tags": [],
+          "url": "https://ucicinemas.it/movies/nella-gioia-e-nel-dolore/acquista/5119/8997/1280441"
+        }
+      ],
+      "2027-01-05": [
+        {
+          "time": "11:40",
+          "tags": [],
+          "url": "https://ucicinemas.it/movies/nella-gioia-e-nel-dolore/acquista/5119/8997/1280558"
+        }
+      ],
+      "2027-01-06": [
+        {
+          "time": "11:40",
+          "tags": [],
+          "url": "https://ucicinemas.it/movies/nella-gioia-e-nel-dolore/acquista/5119/8997/1280611"
+        },
+        {
+          "time": "15:50",
+          "tags": [],
+          "url": "https://ucicinemas.it/movies/nella-gioia-e-nel-dolore/acquista/5119/8997/1280603"
+        }
       ]
     },
-    "room": null,
+    "room": "Sala 6",
     "vo": false,
     "url": "https://ucicinemas.it/cinema/uci-cinemas-porta-di-roma-roma",
     "smart": {
-      "2027-01-02": 28
+      "2027-01-02": 23,
+      "2027-01-03": 27,
+      "2027-01-04": 25,
+      "2027-01-05": 23,
+      "2027-01-06": 26
     },
-    "rankUscita": 7,
-    "rankVoto": 8
+    "rankUscita": 11,
+    "rankVoto": 11
   },
   {
     "id": "tmdb-1493004",
@@ -603,9 +1815,6 @@
     },
     "releaseDate": "2026-12-25",
     "showtimes": [
-      "10:30",
-      "13:30",
-      "14:40",
       "16:30",
       "18:50",
       "19:50",
@@ -617,6 +1826,15 @@
     "showtimesDate": "2027-01-02",
     "days": {
       "2027-01-02": [
+        "16:30",
+        "18:50",
+        "19:50",
+        "20:50",
+        "21:40",
+        "22:20",
+        "23:40"
+      ],
+      "2027-01-03": [
         "10:30",
         "13:30",
         "14:40",
@@ -627,25 +1845,34 @@
         "21:40",
         "22:20",
         "23:40"
+      ],
+      "2027-01-04": [
+        "10:30",
+        "13:30",
+        "14:40",
+        "16:30",
+        "21:40",
+        "22:20",
+        "23:40"
+      ],
+      "2027-01-05": [
+        "10:30",
+        "13:30",
+        "14:40",
+        "16:30",
+        "19:50",
+        "21:40",
+        "22:20",
+        "23:40"
+      ],
+      "2027-01-06": [
+        "10:50",
+        "16:20",
+        "22:00"
       ]
     },
     "shows": {
       "2027-01-02": [
-        {
-          "time": "10:30",
-          "tags": [],
-          "url": "https://ucicinemas.it/movies/bentornati-al-sud/acquista/5119/8985/1280456"
-        },
-        {
-          "time": "13:30",
-          "tags": [],
-          "url": "https://ucicinemas.it/movies/bentornati-al-sud/acquista/5119/8985/1280457"
-        },
-        {
-          "time": "14:40",
-          "tags": [],
-          "url": "https://ucicinemas.it/movies/bentornati-al-sud/acquista/5119/8985/1280501"
-        },
         {
           "time": "16:30",
           "tags": [],
@@ -681,16 +1908,168 @@
           "tags": [],
           "url": "https://ucicinemas.it/movies/bentornati-al-sud/acquista/5119/8985/1280519"
         }
+      ],
+      "2027-01-03": [
+        {
+          "time": "10:30",
+          "tags": [],
+          "url": "https://ucicinemas.it/movies/bentornati-al-sud/acquista/5119/8985/1280461"
+        },
+        {
+          "time": "13:30",
+          "tags": [],
+          "url": "https://ucicinemas.it/movies/bentornati-al-sud/acquista/5119/8985/1280462"
+        },
+        {
+          "time": "14:40",
+          "tags": [],
+          "url": "https://ucicinemas.it/movies/bentornati-al-sud/acquista/5119/8985/1280506"
+        },
+        {
+          "time": "16:30",
+          "tags": [],
+          "url": "https://ucicinemas.it/movies/bentornati-al-sud/acquista/5119/8985/1280463"
+        },
+        {
+          "time": "18:50",
+          "tags": [],
+          "url": "https://ucicinemas.it/movies/bentornati-al-sud/acquista/5119/8985/1280415"
+        },
+        {
+          "time": "19:50",
+          "tags": [],
+          "url": "https://ucicinemas.it/movies/bentornati-al-sud/acquista/5119/8985/1280532"
+        },
+        {
+          "time": "20:50",
+          "tags": [],
+          "url": "https://ucicinemas.it/movies/bentornati-al-sud/acquista/5119/8985/1280523"
+        },
+        {
+          "time": "21:40",
+          "tags": [],
+          "url": "https://ucicinemas.it/movies/bentornati-al-sud/acquista/5119/8985/1280416"
+        },
+        {
+          "time": "22:20",
+          "tags": [],
+          "url": "https://ucicinemas.it/movies/bentornati-al-sud/acquista/5119/8985/1280426"
+        },
+        {
+          "time": "23:40",
+          "tags": [],
+          "url": "https://ucicinemas.it/movies/bentornati-al-sud/acquista/5119/8985/1280524"
+        }
+      ],
+      "2027-01-04": [
+        {
+          "time": "10:30",
+          "tags": [],
+          "url": "https://ucicinemas.it/movies/bentornati-al-sud/acquista/5119/8985/1280466"
+        },
+        {
+          "time": "13:30",
+          "tags": [],
+          "url": "https://ucicinemas.it/movies/bentornati-al-sud/acquista/5119/8985/1280467"
+        },
+        {
+          "time": "14:40",
+          "tags": [],
+          "url": "https://ucicinemas.it/movies/bentornati-al-sud/acquista/5119/8985/1280496"
+        },
+        {
+          "time": "16:30",
+          "tags": [],
+          "url": "https://ucicinemas.it/movies/bentornati-al-sud/acquista/5119/8985/1280468"
+        },
+        {
+          "time": "21:40",
+          "tags": [],
+          "url": "https://ucicinemas.it/movies/bentornati-al-sud/acquista/5119/8985/1280408"
+        },
+        {
+          "time": "22:20",
+          "tags": [],
+          "url": "https://ucicinemas.it/movies/bentornati-al-sud/acquista/5119/8985/1280455"
+        },
+        {
+          "time": "23:40",
+          "tags": [],
+          "url": "https://ucicinemas.it/movies/bentornati-al-sud/acquista/5119/8985/1280514"
+        }
+      ],
+      "2027-01-05": [
+        {
+          "time": "10:30",
+          "tags": [],
+          "url": "https://ucicinemas.it/movies/bentornati-al-sud/acquista/5119/8985/1280567"
+        },
+        {
+          "time": "13:30",
+          "tags": [],
+          "url": "https://ucicinemas.it/movies/bentornati-al-sud/acquista/5119/8985/1280568"
+        },
+        {
+          "time": "14:40",
+          "tags": [],
+          "url": "https://ucicinemas.it/movies/bentornati-al-sud/acquista/5119/8985/1280581"
+        },
+        {
+          "time": "16:30",
+          "tags": [],
+          "url": "https://ucicinemas.it/movies/bentornati-al-sud/acquista/5119/8985/1280569"
+        },
+        {
+          "time": "19:50",
+          "tags": [],
+          "url": "https://ucicinemas.it/movies/bentornati-al-sud/acquista/5119/8985/1280593"
+        },
+        {
+          "time": "21:40",
+          "tags": [],
+          "url": "https://ucicinemas.it/movies/bentornati-al-sud/acquista/5119/8985/1280549"
+        },
+        {
+          "time": "22:20",
+          "tags": [],
+          "url": "https://ucicinemas.it/movies/bentornati-al-sud/acquista/5119/8985/1280566"
+        },
+        {
+          "time": "23:40",
+          "tags": [],
+          "url": "https://ucicinemas.it/movies/bentornati-al-sud/acquista/5119/8985/1280589"
+        }
+      ],
+      "2027-01-06": [
+        {
+          "time": "10:50",
+          "tags": [],
+          "url": "https://ucicinemas.it/movies/bentornati-al-sud/acquista/5119/8985/1280597"
+        },
+        {
+          "time": "16:20",
+          "tags": [],
+          "url": "https://ucicinemas.it/movies/bentornati-al-sud/acquista/5119/8985/1280599"
+        },
+        {
+          "time": "22:00",
+          "tags": [],
+          "url": "https://ucicinemas.it/movies/bentornati-al-sud/acquista/5119/8985/1280620"
+        }
       ]
     },
-    "room": null,
+    "room": "Sala 9",
     "vo": false,
     "url": "https://ucicinemas.it/cinema/uci-cinemas-porta-di-roma-roma",
     "smart": {
-      "2027-01-02": 49
+      "2027-01-02": 43,
+      "2027-01-03": 45,
+      "2027-01-04": 40,
+      "2027-01-05": 42,
+      "2027-01-06": 31
     },
-    "rankUscita": 6,
-    "rankVoto": 9
+    "rankUscita": 10,
+    "rankVoto": 12
   },
   {
     "id": "tmdb-1003596",
@@ -705,9 +2084,6 @@
     },
     "releaseDate": "2026-12-16",
     "showtimes": [
-      "10:20",
-      "11:20",
-      "13:50",
       "17:20",
       "18:40",
       "20:40",
@@ -716,38 +2092,48 @@
     "showtimesDate": "2027-01-02",
     "days": {
       "2027-01-02": [
+        "17:20",
+        "18:40",
+        "20:40",
+        "22:00"
+      ],
+      "2027-01-03": [
         "10:20",
         "11:20",
         "13:50",
         "17:20",
         "18:40",
         "20:40",
-        "22:00"
+        "22:50"
+      ],
+      "2027-01-04": [
+        "10:20",
+        "11:20",
+        "13:50",
+        "17:20",
+        "18:40",
+        "20:40",
+        "22:50"
+      ],
+      "2027-01-05": [
+        "10:20",
+        "11:20",
+        "13:50",
+        "17:20",
+        "18:40",
+        "20:40",
+        "22:50"
+      ],
+      "2027-01-06": [
+        "10:10",
+        "12:00",
+        "13:40",
+        "17:20",
+        "18:30"
       ]
     },
     "shows": {
       "2027-01-02": [
-        {
-          "time": "10:20",
-          "tags": [
-            "XL"
-          ],
-          "url": "https://ucicinemas.it/movies/avengers-doomsday/acquista/5119/8744/1280417"
-        },
-        {
-          "time": "11:20",
-          "tags": [
-            "VO"
-          ],
-          "url": "https://ucicinemas.it/movies/avengers-doomsday/acquista/5119/8743/1280427"
-        },
-        {
-          "time": "13:50",
-          "tags": [
-            "XL"
-          ],
-          "url": "https://ucicinemas.it/movies/avengers-doomsday/acquista/5119/8744/1280418"
-        },
         {
           "time": "17:20",
           "tags": [
@@ -772,16 +2158,190 @@
           "tags": [],
           "url": "https://ucicinemas.it/movies/avengers-doomsday/acquista/5119/8745/1280490"
         }
+      ],
+      "2027-01-03": [
+        {
+          "time": "10:20",
+          "tags": [
+            "XL"
+          ],
+          "url": "https://ucicinemas.it/movies/avengers-doomsday/acquista/5119/8744/1280421"
+        },
+        {
+          "time": "11:20",
+          "tags": [
+            "VO"
+          ],
+          "url": "https://ucicinemas.it/movies/avengers-doomsday/acquista/5119/8743/1280432"
+        },
+        {
+          "time": "13:50",
+          "tags": [
+            "XL"
+          ],
+          "url": "https://ucicinemas.it/movies/avengers-doomsday/acquista/5119/8744/1280422"
+        },
+        {
+          "time": "17:20",
+          "tags": [
+            "XL"
+          ],
+          "url": "https://ucicinemas.it/movies/avengers-doomsday/acquista/5119/8744/1280423"
+        },
+        {
+          "time": "18:40",
+          "tags": [],
+          "url": "https://ucicinemas.it/movies/avengers-doomsday/acquista/5119/8745/1280493"
+        },
+        {
+          "time": "20:40",
+          "tags": [
+            "XL"
+          ],
+          "url": "https://ucicinemas.it/movies/avengers-doomsday/acquista/5119/8744/1280424"
+        },
+        {
+          "time": "22:50",
+          "tags": [],
+          "url": "https://ucicinemas.it/movies/avengers-doomsday/acquista/5119/8745/1280400"
+        }
+      ],
+      "2027-01-04": [
+        {
+          "time": "10:20",
+          "tags": [
+            "XL"
+          ],
+          "url": "https://ucicinemas.it/movies/avengers-doomsday/acquista/5119/8734/1280430"
+        },
+        {
+          "time": "11:20",
+          "tags": [
+            "VO"
+          ],
+          "url": "https://ucicinemas.it/movies/avengers-doomsday/acquista/5119/8743/1280439"
+        },
+        {
+          "time": "13:50",
+          "tags": [
+            "XL"
+          ],
+          "url": "https://ucicinemas.it/movies/avengers-doomsday/acquista/5119/8734/1280436"
+        },
+        {
+          "time": "17:20",
+          "tags": [
+            "XL"
+          ],
+          "url": "https://ucicinemas.it/movies/avengers-doomsday/acquista/5119/8734/1280437"
+        },
+        {
+          "time": "18:40",
+          "tags": [],
+          "url": "https://ucicinemas.it/movies/avengers-doomsday/acquista/5119/8745/1280485"
+        },
+        {
+          "time": "20:40",
+          "tags": [
+            "XL"
+          ],
+          "url": "https://ucicinemas.it/movies/avengers-doomsday/acquista/5119/8734/1280438"
+        },
+        {
+          "time": "22:50",
+          "tags": [],
+          "url": "https://ucicinemas.it/movies/avengers-doomsday/acquista/5119/8745/1280404"
+        }
+      ],
+      "2027-01-05": [
+        {
+          "time": "10:20",
+          "tags": [
+            "XL"
+          ],
+          "url": "https://ucicinemas.it/movies/avengers-doomsday/acquista/5119/8734/1280550"
+        },
+        {
+          "time": "11:20",
+          "tags": [
+            "VO"
+          ],
+          "url": "https://ucicinemas.it/movies/avengers-doomsday/acquista/5119/8743/1280554"
+        },
+        {
+          "time": "13:50",
+          "tags": [
+            "XL"
+          ],
+          "url": "https://ucicinemas.it/movies/avengers-doomsday/acquista/5119/8734/1280551"
+        },
+        {
+          "time": "17:20",
+          "tags": [
+            "XL"
+          ],
+          "url": "https://ucicinemas.it/movies/avengers-doomsday/acquista/5119/8734/1280552"
+        },
+        {
+          "time": "18:40",
+          "tags": [],
+          "url": "https://ucicinemas.it/movies/avengers-doomsday/acquista/5119/8745/1280578"
+        },
+        {
+          "time": "20:40",
+          "tags": [
+            "XL"
+          ],
+          "url": "https://ucicinemas.it/movies/avengers-doomsday/acquista/5119/8734/1280553"
+        },
+        {
+          "time": "22:50",
+          "tags": [],
+          "url": "https://ucicinemas.it/movies/avengers-doomsday/acquista/5119/8745/1280545"
+        }
+      ],
+      "2027-01-06": [
+        {
+          "time": "10:10",
+          "tags": [],
+          "url": "https://ucicinemas.it/movies/avengers-doomsday/acquista/5119/8745/1280625"
+        },
+        {
+          "time": "12:00",
+          "tags": [
+            "VO"
+          ],
+          "url": "https://ucicinemas.it/movies/avengers-doomsday/acquista/5119/8743/1280631"
+        },
+        {
+          "time": "13:40",
+          "tags": [],
+          "url": "https://ucicinemas.it/movies/avengers-doomsday/acquista/5119/8745/1280626"
+        },
+        {
+          "time": "17:20",
+          "tags": [],
+          "url": "https://ucicinemas.it/movies/avengers-doomsday/acquista/5119/8745/1280627"
+        },
+        {
+          "time": "18:30",
+          "tags": [],
+          "url": "https://ucicinemas.it/movies/avengers-doomsday/acquista/5119/8745/1280638"
+        }
       ]
     },
-    "room": null,
+    "room": "Sala 5 XL",
     "vo": false,
     "url": "https://ucicinemas.it/cinema/uci-cinemas-porta-di-roma-roma",
     "smart": {
-      "2027-01-02": 34
+      "2027-01-02": 28,
+      "2027-01-03": 32,
+      "2027-01-04": 33,
+      "2027-01-05": 33,
+      "2027-01-06": 29
     },
-    "rankUscita": 9,
-    "rankVoto": 10
+    "rankUscita": 13,
+    "rankVoto": 13
   },
   {
     "id": "tmdb-1300926",
@@ -796,32 +2356,42 @@
     },
     "releaseDate": "2027-01-01",
     "showtimes": [
-      "11:30",
-      "14:10",
       "16:50",
       "18:10"
     ],
     "showtimesDate": "2027-01-02",
     "days": {
       "2027-01-02": [
-        "11:30",
-        "14:10",
         "16:50",
         "18:10"
+      ],
+      "2027-01-03": [
+        "11:30",
+        "13:00",
+        "14:10",
+        "16:50",
+        "19:30"
+      ],
+      "2027-01-04": [
+        "11:30",
+        "13:00",
+        "14:10",
+        "16:50"
+      ],
+      "2027-01-05": [
+        "11:30",
+        "13:00",
+        "14:10",
+        "16:50"
+      ],
+      "2027-01-06": [
+        "11:30",
+        "14:10",
+        "16:50"
       ]
     },
     "shows": {
       "2027-01-02": [
-        {
-          "time": "11:30",
-          "tags": [],
-          "url": "https://ucicinemas.it/movies/angry-birds-3-terremoto-in-famiglia/acquista/5119/9014/1279868"
-        },
-        {
-          "time": "14:10",
-          "tags": [],
-          "url": "https://ucicinemas.it/movies/angry-birds-3-terremoto-in-famiglia/acquista/5119/9014/1279869"
-        },
         {
           "time": "16:50",
           "tags": [],
@@ -830,17 +2400,338 @@
         {
           "time": "18:10",
           "tags": [],
-          "url": null
+          "url": "https://ucicinemas.it/movies/angry-birds-3-terremoto-in-famiglia/acquista/5119/9014/1280517"
+        }
+      ],
+      "2027-01-03": [
+        {
+          "time": "11:30",
+          "tags": [],
+          "url": "https://ucicinemas.it/movies/angry-birds-3-terremoto-in-famiglia/acquista/5119/9014/1279872"
+        },
+        {
+          "time": "13:00",
+          "tags": [],
+          "url": "https://ucicinemas.it/movies/angry-birds-3-terremoto-in-famiglia/acquista/5119/9014/1280397"
+        },
+        {
+          "time": "14:10",
+          "tags": [],
+          "url": "https://ucicinemas.it/movies/angry-birds-3-terremoto-in-famiglia/acquista/5119/9014/1279873"
+        },
+        {
+          "time": "16:50",
+          "tags": [],
+          "url": "https://ucicinemas.it/movies/angry-birds-3-terremoto-in-famiglia/acquista/5119/9014/1279874"
+        },
+        {
+          "time": "19:30",
+          "tags": [],
+          "url": "https://ucicinemas.it/movies/angry-birds-3-terremoto-in-famiglia/acquista/5119/9014/1279875"
+        }
+      ],
+      "2027-01-04": [
+        {
+          "time": "11:30",
+          "tags": [],
+          "url": "https://ucicinemas.it/movies/angry-birds-3-terremoto-in-famiglia/acquista/5119/9014/1279876"
+        },
+        {
+          "time": "13:00",
+          "tags": [],
+          "url": "https://ucicinemas.it/movies/angry-birds-3-terremoto-in-famiglia/acquista/5119/9014/1280401"
+        },
+        {
+          "time": "14:10",
+          "tags": [],
+          "url": "https://ucicinemas.it/movies/angry-birds-3-terremoto-in-famiglia/acquista/5119/9014/1279877"
+        },
+        {
+          "time": "16:50",
+          "tags": [],
+          "url": "https://ucicinemas.it/movies/angry-birds-3-terremoto-in-famiglia/acquista/5119/9014/1279878"
+        }
+      ],
+      "2027-01-05": [
+        {
+          "time": "11:30",
+          "tags": [],
+          "url": "https://ucicinemas.it/movies/angry-birds-3-terremoto-in-famiglia/acquista/5119/9014/1280562"
+        },
+        {
+          "time": "13:00",
+          "tags": [],
+          "url": "https://ucicinemas.it/movies/angry-birds-3-terremoto-in-famiglia/acquista/5119/9014/1280542"
+        },
+        {
+          "time": "14:10",
+          "tags": [],
+          "url": "https://ucicinemas.it/movies/angry-birds-3-terremoto-in-famiglia/acquista/5119/9014/1280563"
+        },
+        {
+          "time": "16:50",
+          "tags": [],
+          "url": "https://ucicinemas.it/movies/angry-birds-3-terremoto-in-famiglia/acquista/5119/9014/1280564"
+        }
+      ],
+      "2027-01-06": [
+        {
+          "time": "11:30",
+          "tags": [],
+          "url": "https://ucicinemas.it/movies/angry-birds-3-terremoto-in-famiglia/acquista/5119/9014/1280616"
+        },
+        {
+          "time": "14:10",
+          "tags": [],
+          "url": "https://ucicinemas.it/movies/angry-birds-3-terremoto-in-famiglia/acquista/5119/9014/1280617"
+        },
+        {
+          "time": "16:50",
+          "tags": [],
+          "url": "https://ucicinemas.it/movies/angry-birds-3-terremoto-in-famiglia/acquista/5119/9014/1280618"
         }
       ]
     },
-    "room": null,
+    "room": "Sala 8",
     "vo": false,
     "url": "https://ucicinemas.it/cinema/uci-cinemas-porta-di-roma-roma",
     "smart": {
-      "2027-01-02": 38
+      "2027-01-02": 33,
+      "2027-01-03": 39,
+      "2027-01-04": 37,
+      "2027-01-05": 37,
+      "2027-01-06": 35
+    },
+    "rankUscita": 6,
+    "rankVoto": 14
+  },
+  {
+    "id": "tmdb-1882441",
+    "title": "Vietato ai minorati",
+    "poster": "https://image.tmdb.org/t/p/w185/6AUPTAtrUXATdcfSaHc0NRsQJoO.jpg",
+    "rating": null,
+    "ratings": {
+      "letterboxd": null,
+      "imdb": null,
+      "metacritic": null,
+      "mubi": null
+    },
+    "releaseDate": "2027-01-06",
+    "showtimes": [
+      "00:35",
+      "10:30",
+      "13:00",
+      "15:20",
+      "16:00",
+      "17:40",
+      "19:00",
+      "20:00",
+      "21:20",
+      "22:20",
+      "22:50"
+    ],
+    "showtimesDate": "2027-01-06",
+    "days": {
+      "2027-01-06": [
+        "00:35",
+        "10:30",
+        "13:00",
+        "15:20",
+        "16:00",
+        "17:40",
+        "19:00",
+        "20:00",
+        "21:20",
+        "22:20",
+        "22:50"
+      ],
+      "2027-01-07": [
+        "10:30",
+        "13:00",
+        "15:20",
+        "17:40",
+        "20:00",
+        "22:20"
+      ],
+      "2027-01-08": [
+        "10:30",
+        "13:00",
+        "15:20",
+        "17:40",
+        "20:00",
+        "22:20"
+      ]
+    },
+    "shows": {
+      "2027-01-06": [
+        {
+          "time": "00:35",
+          "tags": [
+            "XL"
+          ],
+          "url": "https://ucicinemas.it/movies/vietato-ai-minorati/acquista/5119/9007/1280700"
+        },
+        {
+          "time": "10:30",
+          "tags": [
+            "XL"
+          ],
+          "url": "https://ucicinemas.it/movies/vietato-ai-minorati/acquista/5119/9007/1279813"
+        },
+        {
+          "time": "13:00",
+          "tags": [
+            "XL"
+          ],
+          "url": "https://ucicinemas.it/movies/vietato-ai-minorati/acquista/5119/9007/1279814"
+        },
+        {
+          "time": "15:20",
+          "tags": [
+            "XL"
+          ],
+          "url": "https://ucicinemas.it/movies/vietato-ai-minorati/acquista/5119/9007/1279815"
+        },
+        {
+          "time": "16:00",
+          "tags": [],
+          "url": "https://ucicinemas.it/movies/vietato-ai-minorati/acquista/5119/9008/1280644"
+        },
+        {
+          "time": "17:40",
+          "tags": [
+            "XL"
+          ],
+          "url": "https://ucicinemas.it/movies/vietato-ai-minorati/acquista/5119/9007/1279816"
+        },
+        {
+          "time": "19:00",
+          "tags": [],
+          "url": "https://ucicinemas.it/movies/vietato-ai-minorati/acquista/5119/9008/1280604"
+        },
+        {
+          "time": "20:00",
+          "tags": [
+            "XL"
+          ],
+          "url": "https://ucicinemas.it/movies/vietato-ai-minorati/acquista/5119/9007/1279817"
+        },
+        {
+          "time": "21:20",
+          "tags": [],
+          "url": "https://ucicinemas.it/movies/vietato-ai-minorati/acquista/5119/9008/1280605"
+        },
+        {
+          "time": "22:20",
+          "tags": [
+            "XL"
+          ],
+          "url": "https://ucicinemas.it/movies/vietato-ai-minorati/acquista/5119/9007/1279818"
+        },
+        {
+          "time": "22:50",
+          "tags": [],
+          "url": "https://ucicinemas.it/movies/vietato-ai-minorati/acquista/5119/9008/1280651"
+        }
+      ],
+      "2027-01-07": [
+        {
+          "time": "10:30",
+          "tags": [
+            "XL"
+          ],
+          "url": "https://ucicinemas.it/movies/vietato-ai-minorati/acquista/5119/9007/1279819"
+        },
+        {
+          "time": "13:00",
+          "tags": [
+            "XL"
+          ],
+          "url": "https://ucicinemas.it/movies/vietato-ai-minorati/acquista/5119/9007/1279820"
+        },
+        {
+          "time": "15:20",
+          "tags": [
+            "XL"
+          ],
+          "url": "https://ucicinemas.it/movies/vietato-ai-minorati/acquista/5119/9007/1279821"
+        },
+        {
+          "time": "17:40",
+          "tags": [
+            "XL"
+          ],
+          "url": "https://ucicinemas.it/movies/vietato-ai-minorati/acquista/5119/9007/1279822"
+        },
+        {
+          "time": "20:00",
+          "tags": [
+            "XL"
+          ],
+          "url": "https://ucicinemas.it/movies/vietato-ai-minorati/acquista/5119/9007/1279823"
+        },
+        {
+          "time": "22:20",
+          "tags": [
+            "XL"
+          ],
+          "url": "https://ucicinemas.it/movies/vietato-ai-minorati/acquista/5119/9007/1279824"
+        }
+      ],
+      "2027-01-08": [
+        {
+          "time": "10:30",
+          "tags": [
+            "XL"
+          ],
+          "url": "https://ucicinemas.it/movies/vietato-ai-minorati/acquista/5119/9007/1279825"
+        },
+        {
+          "time": "13:00",
+          "tags": [
+            "XL"
+          ],
+          "url": "https://ucicinemas.it/movies/vietato-ai-minorati/acquista/5119/9007/1279826"
+        },
+        {
+          "time": "15:20",
+          "tags": [
+            "XL"
+          ],
+          "url": "https://ucicinemas.it/movies/vietato-ai-minorati/acquista/5119/9007/1279827"
+        },
+        {
+          "time": "17:40",
+          "tags": [
+            "XL"
+          ],
+          "url": "https://ucicinemas.it/movies/vietato-ai-minorati/acquista/5119/9007/1279828"
+        },
+        {
+          "time": "20:00",
+          "tags": [
+            "XL"
+          ],
+          "url": "https://ucicinemas.it/movies/vietato-ai-minorati/acquista/5119/9007/1279829"
+        },
+        {
+          "time": "22:20",
+          "tags": [
+            "XL"
+          ],
+          "url": "https://ucicinemas.it/movies/vietato-ai-minorati/acquista/5119/9007/1279830"
+        }
+      ]
+    },
+    "room": "Sala 5 XL",
+    "vo": false,
+    "url": "https://ucicinemas.it/cinema/uci-cinemas-porta-di-roma-roma",
+    "smart": {
+      "2027-01-06": 79,
+      "2027-01-07": 79,
+      "2027-01-08": 79
     },
     "rankUscita": 2,
-    "rankVoto": 11
+    "rankVoto": 15
   }
 ]

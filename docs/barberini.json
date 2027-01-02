@@ -12,16 +12,12 @@
     },
     "releaseDate": "2027-01-01",
     "showtimes": [
-      "15:00",
-      "15:30",
       "18:45",
       "20:40"
     ],
     "showtimesDate": "2027-01-02",
     "days": {
       "2027-01-02": [
-        "15:00",
-        "15:30",
         "18:45",
         "20:40"
       ],
@@ -57,18 +53,6 @@
     },
     "shows": {
       "2027-01-02": [
-        {
-          "time": "15:00",
-          "tags": [
-            "VO"
-          ],
-          "url": "https://cinema.barberini.18tickets.it/film/118584/a3706ddc-8ec0-46f9-a240-320e4fa9e21c"
-        },
-        {
-          "time": "15:30",
-          "tags": [],
-          "url": "https://cinema.barberini.18tickets.it/film/119640/5bf8e894-8f06-40d1-9baa-af7810e7e62c"
-        },
         {
           "time": "18:45",
           "tags": [
@@ -241,7 +225,7 @@
     "vo": false,
     "url": "https://cinema.barberini.18tickets.it/film/118584",
     "smart": {
-      "2027-01-02": 84,
+      "2027-01-02": 75,
       "2027-01-03": 89,
       "2027-01-04": 89,
       "2027-01-05": 89,
@@ -263,7 +247,6 @@
     },
     "releaseDate": "2026-12-16",
     "showtimes": [
-      "14:00",
       "16:45",
       "19:30",
       "22:30"
@@ -271,7 +254,6 @@
     "showtimesDate": "2027-01-02",
     "days": {
       "2027-01-02": [
-        "14:00",
         "16:45",
         "19:30",
         "22:30"
@@ -306,13 +288,6 @@
     },
     "shows": {
       "2027-01-02": [
-        {
-          "time": "14:00",
-          "tags": [
-            "VO"
-          ],
-          "url": "https://cinema.barberini.18tickets.it/film/87266/52ddb7d8-49a8-4554-95ce-790cbc4d9900"
-        },
         {
           "time": "16:45",
           "tags": [
@@ -481,7 +456,7 @@
     "vo": true,
     "url": "https://cinema.barberini.18tickets.it/film/87266",
     "smart": {
-      "2027-01-02": 69,
+      "2027-01-02": 67,
       "2027-01-03": 74,
       "2027-01-04": 74,
       "2027-01-05": 66,
@@ -503,14 +478,12 @@
     },
     "releaseDate": "2026-12-31",
     "showtimes": [
-      "14:15",
       "19:20",
       "21:45"
     ],
     "showtimesDate": "2027-01-02",
     "days": {
       "2027-01-02": [
-        "14:15",
         "19:20",
         "21:45"
       ],
@@ -544,13 +517,6 @@
     },
     "shows": {
       "2027-01-02": [
-        {
-          "time": "14:15",
-          "tags": [
-            "VO"
-          ],
-          "url": "https://cinema.barberini.18tickets.it/film/117957/5e8936d0-f076-4df4-9980-e9b57d8a8c54"
-        },
         {
           "time": "19:20",
           "tags": [],
@@ -684,9 +650,9 @@
     },
     "room": "Sala 3",
     "vo": false,
-    "url": "https://cinema.barberini.18tickets.it/film/117957",
+    "url": "https://cinema.barberini.18tickets.it/film/117956",
     "smart": {
-      "2027-01-02": 72,
+      "2027-01-02": 69,
       "2027-01-03": 83,
       "2027-01-04": 78,
       "2027-01-05": 79,
@@ -708,7 +674,6 @@
     },
     "releaseDate": "2027-01-01",
     "showtimes": [
-      "15:45",
       "18:00",
       "20:15",
       "22:30"
@@ -716,7 +681,6 @@
     "showtimesDate": "2027-01-02",
     "days": {
       "2027-01-02": [
-        "15:45",
         "18:00",
         "20:15",
         "22:30"
@@ -754,13 +718,6 @@
     },
     "shows": {
       "2027-01-02": [
-        {
-          "time": "15:45",
-          "tags": [
-            "VO"
-          ],
-          "url": "https://cinema.barberini.18tickets.it/film/118583/c7099eae-a8fb-4c54-84b5-fcd85584ab05"
-        },
         {
           "time": "18:00",
           "tags": [
@@ -950,7 +907,7 @@
     "vo": true,
     "url": "https://cinema.barberini.18tickets.it/film/118583",
     "smart": {
-      "2027-01-02": 77,
+      "2027-01-02": 76,
       "2027-01-03": 83,
       "2027-01-04": 83,
       "2027-01-05": 79,
@@ -1124,7 +1081,7 @@
     "vo": false,
     "url": "https://cinema.barberini.18tickets.it/film/116636",
     "smart": {
-      "2027-01-02": 57,
+      "2027-01-02": 59,
       "2027-01-03": 74,
       "2027-01-04": 74,
       "2027-01-05": 62,
@@ -1249,7 +1206,7 @@
     "vo": true,
     "url": "https://cinema.barberini.18tickets.it/film/117923",
     "smart": {
-      "2027-01-02": 31,
+      "2027-01-02": 33,
       "2027-01-03": 37,
       "2027-01-04": 43,
       "2027-01-05": 30,
@@ -1418,7 +1375,7 @@
     "vo": false,
     "url": "https://cinema.barberini.18tickets.it/film/113006",
     "smart": {
-      "2027-01-02": 38,
+      "2027-01-02": 42,
       "2027-01-03": 49,
       "2027-01-04": 49,
       "2027-01-05": 33,
@@ -1574,7 +1531,7 @@
     "vo": false,
     "url": "https://cinema.barberini.18tickets.it/film/116637",
     "smart": {
-      "2027-01-02": 35,
+      "2027-01-02": 37,
       "2027-01-03": 46,
       "2027-01-04": 52,
       "2027-01-05": 35,
@@ -1596,7 +1553,6 @@
     },
     "releaseDate": "2026-12-16",
     "showtimes": [
-      "14:15",
       "16:40",
       "17:00",
       "19:45",
@@ -1605,7 +1561,6 @@
     "showtimesDate": "2027-01-02",
     "days": {
       "2027-01-02": [
-        "14:15",
         "16:40",
         "17:00",
         "19:45",
@@ -1637,13 +1592,6 @@
     },
     "shows": {
       "2027-01-02": [
-        {
-          "time": "14:15",
-          "tags": [
-            "VO"
-          ],
-          "url": "https://cinema.barberini.18tickets.it/film/95417/4666f0ca-1dc7-4dc4-9f6e-64bef35bcf5e"
-        },
         {
           "time": "16:40",
           "tags": [],
@@ -1783,9 +1731,9 @@
         }
       ]
     },
-    "room": "Sala 5 ATMOS",
+    "room": "Sala 3",
     "vo": false,
-    "url": "https://cinema.barberini.18tickets.it/film/95417",
+    "url": "https://cinema.barberini.18tickets.it/film/103404",
     "smart": {
       "2027-01-02": 45,
       "2027-01-03": 39,

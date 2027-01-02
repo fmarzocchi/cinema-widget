@@ -14,18 +14,18 @@
     "showtimes": [
       "16:00"
     ],
-    "showtimesDate": "2027-01-02",
+    "showtimesDate": "2027-01-03",
     "days": {
-      "2027-01-02": [
+      "2027-01-03": [
         "16:00"
       ]
     },
     "shows": {
-      "2027-01-02": [
+      "2027-01-03": [
         {
           "time": "16:00",
           "tags": [],
-          "url": "https://roma.andromeda.18tickets.it/film/76088/2d5299e2-4dc4-41d6-89ef-68ee1297f9af"
+          "url": "https://roma.andromeda.18tickets.it/film/76088/eb43fb86-324a-4bfc-97ee-5f816ecebfd8"
         }
       ]
     },
@@ -33,7 +33,7 @@
     "vo": false,
     "url": "https://roma.andromeda.18tickets.it/film/76088",
     "smart": {
-      "2027-01-02": 50
+      "2027-01-03": 74
     },
     "rankUscita": 7,
     "rankVoto": 0
@@ -79,7 +79,7 @@
     "vo": false,
     "url": "https://roma.andromeda.18tickets.it/film/103181",
     "smart": {
-      "2027-01-02": 64
+      "2027-01-02": 66
     },
     "rankUscita": 2,
     "rankVoto": 1
@@ -125,7 +125,7 @@
     "vo": false,
     "url": "https://roma.andromeda.18tickets.it/film/101069",
     "smart": {
-      "2027-01-02": 64
+      "2027-01-02": 66
     },
     "rankUscita": 0,
     "rankVoto": 2
@@ -188,7 +188,7 @@
     "vo": false,
     "url": "https://roma.andromeda.18tickets.it/film/101102",
     "smart": {
-      "2027-01-02": 59,
+      "2027-01-02": 62,
       "2027-01-04": 74
     },
     "rankUscita": 3,
@@ -242,7 +242,7 @@
     "vo": false,
     "url": "https://roma.andromeda.18tickets.it/film/100772",
     "smart": {
-      "2027-01-02": 40
+      "2027-01-02": 43
     },
     "rankUscita": 4,
     "rankVoto": 4
@@ -260,25 +260,18 @@
     },
     "releaseDate": "2026-12-17",
     "showtimes": [
-      "16:00",
       "18:45",
       "21:20"
     ],
     "showtimesDate": "2027-01-02",
     "days": {
       "2027-01-02": [
-        "16:00",
         "18:45",
         "21:20"
       ]
     },
     "shows": {
       "2027-01-02": [
-        {
-          "time": "16:00",
-          "tags": [],
-          "url": "https://roma.andromeda.18tickets.it/film/98759/97451788-067b-4d1f-bd84-6a667ef92c91"
-        },
         {
           "time": "18:45",
           "tags": [],
@@ -291,11 +284,11 @@
         }
       ]
     },
-    "room": "Sala 7",
+    "room": "Sala 8",
     "vo": false,
     "url": "https://roma.andromeda.18tickets.it/film/98759",
     "smart": {
-      "2027-01-02": 35
+      "2027-01-02": 32
     },
     "rankUscita": 6,
     "rankVoto": 5
@@ -313,7 +306,6 @@
     },
     "releaseDate": "2026-12-25",
     "showtimes": [
-      "15:30",
       "16:30",
       "18:45",
       "19:20",
@@ -323,7 +315,6 @@
     "showtimesDate": "2027-01-02",
     "days": {
       "2027-01-02": [
-        "15:30",
         "16:30",
         "18:45",
         "19:20",
@@ -333,11 +324,6 @@
     },
     "shows": {
       "2027-01-02": [
-        {
-          "time": "15:30",
-          "tags": [],
-          "url": "https://roma.andromeda.18tickets.it/film/99023/38b907bc-430e-4b0e-b418-a34da273a8df"
-        },
         {
           "time": "16:30",
           "tags": [],
@@ -415,7 +401,7 @@
     "vo": false,
     "url": "https://roma.andromeda.18tickets.it/film/81401",
     "smart": {
-      "2027-01-02": 26
+      "2027-01-02": 28
     },
     "rankUscita": 8,
     "rankVoto": 7
@@ -433,25 +419,18 @@
     },
     "releaseDate": "2027-01-01",
     "showtimes": [
-      "15:30",
       "16:20",
       "17:20"
     ],
     "showtimesDate": "2027-01-02",
     "days": {
       "2027-01-02": [
-        "15:30",
         "16:20",
         "17:20"
       ]
     },
     "shows": {
       "2027-01-02": [
-        {
-          "time": "15:30",
-          "tags": [],
-          "url": "https://roma.andromeda.18tickets.it/film/103214/cf367b1c-9f1a-4968-b84f-cee1af5342c8"
-        },
         {
           "time": "16:20",
           "tags": [],
@@ -464,11 +443,11 @@
         }
       ]
     },
-    "room": "Sala 6",
+    "room": "Sala 4",
     "vo": false,
     "url": "https://roma.andromeda.18tickets.it/film/103214",
     "smart": {
-      "2027-01-02": 42
+      "2027-01-02": 39
     },
     "rankUscita": 1,
     "rankVoto": 8
