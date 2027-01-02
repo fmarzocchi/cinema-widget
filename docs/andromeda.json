@@ -195,119 +195,13 @@
     "rankVoto": 3
   },
   {
-    "id": "tmdb-1260649",
-    "title": "Jumanji: Open World",
-    "poster": "https://image.tmdb.org/t/p/w185/bYf5PYiiN9qjuhHpj9aCU6YAv9F.jpg",
-    "rating": 5.3,
-    "ratings": {
-      "letterboxd": null,
-      "imdb": 6.2,
-      "metacritic": 4.3,
-      "mubi": null
-    },
-    "releaseDate": "2026-12-25",
-    "showtimes": [
-      "16:30",
-      "19:00",
-      "21:30"
-    ],
-    "showtimesDate": "2027-01-02",
-    "days": {
-      "2027-01-02": [
-        "16:30",
-        "19:00",
-        "21:30"
-      ]
-    },
-    "shows": {
-      "2027-01-02": [
-        {
-          "time": "16:30",
-          "tags": [],
-          "url": "https://roma.andromeda.18tickets.it/film/100772/0c83f958-08cf-4129-8e8d-90a70b70c46e"
-        },
-        {
-          "time": "19:00",
-          "tags": [],
-          "url": "https://roma.andromeda.18tickets.it/film/100772/3452beda-a130-4358-97f6-febb22cda81c"
-        },
-        {
-          "time": "21:30",
-          "tags": [],
-          "url": "https://roma.andromeda.18tickets.it/film/100772/c649e512-ff79-4ba5-933f-fdf0df9aac19"
-        }
-      ]
-    },
-    "room": "Sala 3",
-    "vo": false,
-    "url": "https://roma.andromeda.18tickets.it/film/100772",
-    "smart": {
-      "2027-01-02": 40
-    },
-    "rankUscita": 4,
-    "rankVoto": 4
-  },
-  {
-    "id": "tmdb-1632174",
-    "title": "Nella gioia e nel dolore",
-    "poster": "https://image.tmdb.org/t/p/w185/3JMWodmlFZj0SFzQ1z03pHFlh3A.jpg",
-    "rating": 5.3,
-    "ratings": {
-      "letterboxd": null,
-      "imdb": 6.6,
-      "metacritic": null,
-      "mubi": 4
-    },
-    "releaseDate": "2026-12-17",
-    "showtimes": [
-      "16:00",
-      "18:45",
-      "21:20"
-    ],
-    "showtimesDate": "2027-01-02",
-    "days": {
-      "2027-01-02": [
-        "16:00",
-        "18:45",
-        "21:20"
-      ]
-    },
-    "shows": {
-      "2027-01-02": [
-        {
-          "time": "16:00",
-          "tags": [],
-          "url": "https://roma.andromeda.18tickets.it/film/98759/97451788-067b-4d1f-bd84-6a667ef92c91"
-        },
-        {
-          "time": "18:45",
-          "tags": [],
-          "url": "https://roma.andromeda.18tickets.it/film/98759/9570eee6-167b-4965-9e48-f4c044f8e776"
-        },
-        {
-          "time": "21:20",
-          "tags": [],
-          "url": "https://roma.andromeda.18tickets.it/film/98759/be685d71-978f-4448-a922-6431c1b36483"
-        }
-      ]
-    },
-    "room": "Sala 7",
-    "vo": false,
-    "url": "https://roma.andromeda.18tickets.it/film/98759",
-    "smart": {
-      "2027-01-02": 35
-    },
-    "rankUscita": 6,
-    "rankVoto": 5
-  },
-  {
     "id": "tmdb-1493004",
     "title": "Bentornati al Sud",
     "poster": "https://image.tmdb.org/t/p/w185/ke6Hc1yMzZ45P8mZ73DmatJGJpY.jpg",
-    "rating": 5.1,
+    "rating": 5.3,
     "ratings": {
       "letterboxd": null,
-      "imdb": 5.1,
+      "imdb": 5.3,
       "metacritic": null,
       "mubi": null
     },
@@ -369,9 +263,115 @@
     "vo": false,
     "url": "https://roma.andromeda.18tickets.it/film/99023",
     "smart": {
-      "2027-01-02": 52
+      "2027-01-02": 54
+    },
+    "rankUscita": 4,
+    "rankVoto": 4
+  },
+  {
+    "id": "tmdb-1260649",
+    "title": "Jumanji: Open World",
+    "poster": "https://image.tmdb.org/t/p/w185/bYf5PYiiN9qjuhHpj9aCU6YAv9F.jpg",
+    "rating": 5.3,
+    "ratings": {
+      "letterboxd": null,
+      "imdb": 6.2,
+      "metacritic": 4.3,
+      "mubi": null
+    },
+    "releaseDate": "2026-12-25",
+    "showtimes": [
+      "16:30",
+      "19:00",
+      "21:30"
+    ],
+    "showtimesDate": "2027-01-02",
+    "days": {
+      "2027-01-02": [
+        "16:30",
+        "19:00",
+        "21:30"
+      ]
+    },
+    "shows": {
+      "2027-01-02": [
+        {
+          "time": "16:30",
+          "tags": [],
+          "url": "https://roma.andromeda.18tickets.it/film/100772/0c83f958-08cf-4129-8e8d-90a70b70c46e"
+        },
+        {
+          "time": "19:00",
+          "tags": [],
+          "url": "https://roma.andromeda.18tickets.it/film/100772/3452beda-a130-4358-97f6-febb22cda81c"
+        },
+        {
+          "time": "21:30",
+          "tags": [],
+          "url": "https://roma.andromeda.18tickets.it/film/100772/c649e512-ff79-4ba5-933f-fdf0df9aac19"
+        }
+      ]
+    },
+    "room": "Sala 3",
+    "vo": false,
+    "url": "https://roma.andromeda.18tickets.it/film/100772",
+    "smart": {
+      "2027-01-02": 40
     },
     "rankUscita": 5,
+    "rankVoto": 5
+  },
+  {
+    "id": "tmdb-1632174",
+    "title": "Nella gioia e nel dolore",
+    "poster": "https://image.tmdb.org/t/p/w185/3JMWodmlFZj0SFzQ1z03pHFlh3A.jpg",
+    "rating": 5.3,
+    "ratings": {
+      "letterboxd": null,
+      "imdb": 6.6,
+      "metacritic": null,
+      "mubi": 4
+    },
+    "releaseDate": "2026-12-17",
+    "showtimes": [
+      "16:00",
+      "18:45",
+      "21:20"
+    ],
+    "showtimesDate": "2027-01-02",
+    "days": {
+      "2027-01-02": [
+        "16:00",
+        "18:45",
+        "21:20"
+      ]
+    },
+    "shows": {
+      "2027-01-02": [
+        {
+          "time": "16:00",
+          "tags": [],
+          "url": "https://roma.andromeda.18tickets.it/film/98759/97451788-067b-4d1f-bd84-6a667ef92c91"
+        },
+        {
+          "time": "18:45",
+          "tags": [],
+          "url": "https://roma.andromeda.18tickets.it/film/98759/9570eee6-167b-4965-9e48-f4c044f8e776"
+        },
+        {
+          "time": "21:20",
+          "tags": [],
+          "url": "https://roma.andromeda.18tickets.it/film/98759/be685d71-978f-4448-a922-6431c1b36483"
+        }
+      ]
+    },
+    "room": "Sala 7",
+    "vo": false,
+    "url": "https://roma.andromeda.18tickets.it/film/98759",
+    "smart": {
+      "2027-01-02": 35
+    },
+    "rankUscita": 6,
     "rankVoto": 6
   },
   {

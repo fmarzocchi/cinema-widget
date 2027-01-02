@@ -1,14 +1,14 @@
 {
-  "updatedAt": "2027-01-02T11:14:07.799Z",
+  "updatedAt": "2027-01-02T11:19:50.070Z",
   "today": "2027-01-02",
   "ratingScale": 10,
   "ratingSources": {
-    "film": 17,
+    "film": 22,
     "letterboxd": 2,
-    "imdb": 15,
-    "metacritic": 9,
-    "mubi": 11,
-    "media": 16
+    "imdb": 16,
+    "metacritic": 10,
+    "mubi": 12,
+    "media": 17
   },
   "widgetUrl": "https://fmarzocchi.github.io/cinema-widget/cinema.json",
   "feeds": [
@@ -40,8 +40,8 @@
       "key": "barberini",
       "label": "BARBERINI",
       "cinema": "Cinema Barberini",
-      "count": 0,
-      "state": "empty",
+      "count": 10,
+      "state": "ok",
       "url": "https://fmarzocchi.github.io/cinema-widget/barberini.json"
     }
   ],
@@ -55,17 +55,16 @@
     "Porta 2027-01-07: HTTP 404",
     "Porta 2027-01-08: HTTP 404",
     "PORTA: nessun dato nuovo, resta pubblicato il precedente (13 film)",
-    "Barberini: fetch failed",
     "Nessuna chiave Anthropic: le schede nuove hanno trama ufficiale e voti, senza recensioni"
   ],
   "sheets": {
-    "film": 21,
+    "film": 22,
     "persone": {
-      "persone": 376,
-      "scaricate": 0,
+      "persone": 381,
+      "scaricate": 5,
       "tolte": 0
     },
-    "conTrailer": 18,
+    "conTrailer": 19,
     "conCritica": 1,
     "conRecensioni": 1,
     "nuoveOggi": 0

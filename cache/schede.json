@@ -4123,5 +4123,69 @@
       ],
       "il": "2026-12-30T09:33:10.386Z"
     }
+  },
+  "tmdb-1882441": {
+    "tmdb": {
+      "lingua": "it",
+      "plot": "Il film segna il ritorno al cinema di Duro con uno stile provocatorio e fuori dagli schemi, affrontando con ironia dissacrante i temi legati alla paternità e al mondo della sindrome di Down.",
+      "director": "Gennaro Nunziante",
+      "runtime": 84,
+      "backdrop": "https://image.tmdb.org/t/p/w780/pHbcrhNHcDVkH0KEfj4L0G0Rv1B.jpg",
+      "trailer": "https://www.youtube.com/watch?v=VrLgoVX_6yM",
+      "cast": [
+        {
+          "id": 1582549,
+          "name": "Angelo Duro",
+          "role": null,
+          "photo": "https://image.tmdb.org/t/p/w185/tSf2YzSAtPQMWEfa13L5nx9X5iB.jpg"
+        },
+        {
+          "id": 6744941,
+          "name": "Luca Sala",
+          "role": null,
+          "photo": null
+        },
+        {
+          "id": 2894842,
+          "name": "Michele Maccagno",
+          "role": null,
+          "photo": null
+        },
+        {
+          "id": 6744945,
+          "name": "Giovanna Scotti",
+          "role": "Irene Palumbo",
+          "photo": null
+        }
+      ],
+      "crew": [
+        {
+          "job": "Regia",
+          "people": [
+            {
+              "id": 120127,
+              "name": "Gennaro Nunziante",
+              "photo": "https://image.tmdb.org/t/p/w185/d9TTizK1tyXbiwBW62b4RGmkEBx.jpg"
+            }
+          ]
+        },
+        {
+          "job": "Sceneggiatura",
+          "people": [
+            {
+              "id": 120127,
+              "name": "Gennaro Nunziante",
+              "photo": "https://image.tmdb.org/t/p/w185/d9TTizK1tyXbiwBW62b4RGmkEBx.jpg"
+            },
+            {
+              "id": 1582549,
+              "name": "Angelo Duro",
+              "photo": "https://image.tmdb.org/t/p/w185/tSf2YzSAtPQMWEfa13L5nx9X5iB.jpg"
+            }
+          ]
+        }
+      ],
+      "il": "2027-01-02T11:19:50.173Z"
+    }
   }
 }
