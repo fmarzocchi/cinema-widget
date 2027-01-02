@@ -5,7 +5,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { aggiornaPersone, leggiPersona, leggiPersone } from './persone.mjs';
 import { scegliTrailer, leggiTmdb, citazionePresente, verifica, componi, daRifare } from './schede.mjs';
-import { acquistiAndromeda, acquistiTroisi, costruisciFeed, leggiSchedaBarberini, unisciEdizioni } from './feeds.mjs';
+import { ancoraDiIeri, completaDaUci, leggiMymovies, acquistiAndromeda, acquistiTroisi, costruisciFeed, leggiSchedaBarberini, unisciEdizioni } from './feeds.mjs';
 
 test('trailer: lingua originale, non finale, mai doppiato', () => {
   const v = (key, name, lingua, type = 'Trailer') => ({ key, name, iso_639_1: lingua, type, site: 'YouTube', official: true });
@@ -101,4 +101,24 @@ test('Barberini: edizioni unite, con etichette e acquisto', () => {
   assert.match(feed[0].title, /^the debut - la grande occasione$/i);
   assert.deepEqual(feed[0].shows['2027-01-02'], [{ time: '13:30', tags: [], url: 'https://b/film/2/b' }, { time: '13:30', tags: ['VO'], url: 'https://b/film/1/a' }]);
   assert.deepEqual(feed[0].shows['2027-01-03'], [{ time: '21:15', tags: ['CENA', 'VO'], url: 'https://b/film/3/c' }]);
+});
+
+test('Porta: orari di oggi da MYmovies quando UCI non risponde', () => {
+  const ora = (o) => `<div class="mm-btn"><span class="mm-medium mm-weight-700">${o}</span><br /></div>`;
+  const blocco = (titolo, corpo) => `<div class="mm-padding-8 orari-dettaglio" style="x">${corpo}</div><a href="https://f/" title="Recensione del film ${titolo}">Recensione</a>`;
+  const film = leggiMymovies(blocco('Dune - Parte tre', `${ora('10:00')}${ora('13:20')}<div>Versione originale con sottotitoli:</div>${ora('12:00')}`) + blocco('L&#39;altro', ora('19:30')), '2027-01-02');
+  assert.deepEqual(film.map((f) => [f.titolo, f.proiezioni.map((p) => p.ora + p.tags.join())]), [['Dune - Parte tre', ['10:00', '13:20', '12:00VO']], ["L'altro", ['19:30']]]);
+
+  const ultima = [{ titolo: 'DUNE - PARTE TRE', proiezioni: [
+    { data: '2027-01-02', ora: '10:00', sala: 'Sala 1', tags: ['IMAX'], link: 'https://u/1' },
+    { data: '2027-01-02', ora: '12:00', sala: null, tags: [], link: 'https://u/2' },
+    { data: '2027-01-03', ora: '13:20', sala: null, tags: ['IMAX'], link: 'https://u/3' },
+  ] }];
+  const dune = completaDaUci(film, ultima)[0].proiezioni;
+  assert.deepEqual(dune.map((p) => [p.ora, p.tags.join(), p.link]), [['10:00', 'IMAX', 'https://u/1'], ['13:20', '', null], ['12:00', 'VO', null]]);
+
+  const ieri = [{ title: 'Dune - Parte tre', shows: { '2027-01-01': [{ time: '10:00' }, { time: '12:00' }, { time: '13:20' }] } }, { title: "L'altro", shows: { '2027-01-01': [{ time: '19:30' }] } }];
+  assert.equal(ancoraDiIeri(film, ieri, '2027-01-01', 1), true);
+  assert.equal(ancoraDiIeri(film, ieri, '2027-01-01', 12), false);
+  assert.equal(ancoraDiIeri(film.slice(1), ieri, '2027-01-01', 1), false);
 });
