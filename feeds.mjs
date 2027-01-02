@@ -4,7 +4,7 @@
  * Recupera la programmazione di quattro sale e scrive in docs/:
  *   cinema.json      tutte le sale insieme: è il file che legge il widget
  *   schede.json      trama, trailer, critica, pubblico e recensioni (app; vedi schede.mjs)
- *   porta.json       UCI Cinemas Porta di Roma   (API JSON del sito UCI)
+ *   porta.json       UCI Cinemas Porta di Roma   (API JSON del sito UCI; se non risponde, oggi da MYmovies)
  *   troisi.json      Cinema Troisi               (pagina settimanale Liveticket)
  *   andromeda.json   Multisala Andromeda         (schede film 18tickets)
  *   barberini.json   Cinema Barberini            (schede film 18tickets)
@@ -344,7 +344,44 @@ export function leggiUci(risposta, data, acc = new Map()) {
   return acc;
 }
 
-async function scaricaPorta(oggi) {
+// Riserva quando UCI non risponde: gli orari di oggi di MYmovies (i giorni dopo non li pubblica).
+const MYMOVIES_PORTA = 'https://www.mymovies.it/cinema/roma/20642/';
+const LINK_PORTA = 'https://ucicinemas.it/cinema/uci-cinemas-porta-di-roma-roma';
+const ULTIMA_UCI = join(ROOT, 'cache', 'porta-uci.json'); // l'ultima programmazione letta da UCI
+
+/** La pagina non scrive la data: gli orari sono quelli di [oggi]. */
+export function leggiMymovies(html, oggi) {
+  const film = [];
+  const pezzi = String(html).split(/<div[^>]*\borari-dettaglio\b[^>]*>/i).slice(1);
+  for (const pezzo of pezzi) {
+    const titolo = decodificaEntita(/title="Recensione del film ([^"]+)"/i.exec(pezzo)?.[1] || '').trim();
+    if (!titolo) continue;
+    const [italiano, originale = ''] = pezzo.slice(0, pezzo.indexOf('Recensione del film')).split(/Versione originale[^<]*/i);
+    const leggi = (testo, tags) =>
+      [...testo.matchAll(/>\s*(\d{2}:\d{2})\s*<\/span>/g)].map((m) => ({ data: oggi, ora: m[1], sala: null, tags, link: null }));
+    const proiezioni = [...leggi(italiano, []), ...leggi(originale, ['VO'])];
+    if (proiezioni.length) film.push({ titolo, poster: null, link: LINK_PORTA, proiezioni });
+  }
+  return film;
+}
+
+/** Uno spettacolo che UCI aveva già con lo stesso film, orario e lingua tiene formato, sala e pagina d'acquisto; MYmovies a volte non segna la VO. */
+export function completaDaUci(film, ultima) {
+  const vo = (p) => (p.tags || []).includes('VO');
+  const chiave = (f, p) => `${chiaveTitolo(f.titolo)}|${p.data}|${p.ora}|${vo(p)}`;
+  const noti = new Map((ultima || []).flatMap((f) => (f.proiezioni || []).map((p) => [chiave(f, p), p])));
+  return film.map((f) => ({ ...f, proiezioni: f.proiezioni.map((p) => ({ ...p, ...(noti.get(chiave(f, p)) || noti.get(chiave(f, { ...p, tags: ['VO'] }))) })) }));
+}
+
+/** Subito dopo mezzanotte la pagina può avere ancora gli orari di ieri: in quel caso non si usa. */
+export function ancoraDiIeri(film, pubblicato, ieri, oraRoma) {
+  if (oraRoma >= 6) return false;
+  const firma = (coppie) => coppie.sort().join();
+  const nuovi = firma(film.flatMap((f) => f.proiezioni.map((p) => `${chiaveTitolo(f.titolo)} ${p.ora}`)));
+  return nuovi === firma((pubblicato || []).flatMap((v) => (v.shows?.[ieri] || []).map((p) => `${chiaveTitolo(v.title)} ${p.time}`)));
+}
+
+export async function scaricaPorta(oggi) {
   const avvisi = [];
   const acc = new Map();
   for (const data of intervallo(oggi, GIORNI)) {
@@ -359,7 +396,24 @@ async function scaricaPorta(oggi) {
       avvisi.push(`Porta ${data}: ${err.message}`);
     }
   }
-  return { film: [...acc.values()], avvisi };
+  if (acc.size) {
+    const film = [...acc.values()];
+    await writeFile(ULTIMA_UCI, `${JSON.stringify(film)}\n`, 'utf8');
+    return { film, avvisi };
+  }
+
+  const leggi = (percorso) => readFile(percorso, 'utf8').then(JSON.parse).catch(() => []);
+  try {
+    const film = leggiMymovies(await fetchText(MYMOVIES_PORTA), oggi);
+    if (!film.length) return { film, avvisi: [...avvisi, 'Porta: nessun orario su MYmovies'] };
+    const oraRoma = Number(new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Rome', hour: '2-digit', hourCycle: 'h23' }).format(new Date()));
+    if (ancoraDiIeri(film, await leggi(join(DOCS, 'porta.json')), piuGiorni(oggi, -1), oraRoma)) {
+      return { film: [], avvisi: [...avvisi, 'Porta: MYmovies ha ancora gli orari di ieri'] };
+    }
+    return { film: completaDaUci(film, await leggi(ULTIMA_UCI)), avvisi: [...avvisi, 'Porta: UCI non risponde, orari di oggi da MYmovies'] };
+  } catch (err) {
+    return { film: [], avvisi: [...avvisi, `Porta, MYmovies: ${err.message}`] };
+  }
 }
 
 /* ============================================ TROISI — pagina Liveticket == */

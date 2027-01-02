@@ -4,7 +4,7 @@ Programmazione di quattro sale di Roma, per l'app Android "Cinema" (cartella `an
 
 | Sala | Fonte |
 | --- | --- |
-| UCI Cinemas Porta di Roma | API JSON del sito UCI |
+| UCI Cinemas Porta di Roma | API JSON del sito UCI; se non risponde, gli orari di oggi da MYmovies |
 | Cinema Troisi | pagina settimanale Liveticket |
 | Multisala Andromeda | schede film 18tickets |
 | Cinema Barberini | schede film 18tickets |
