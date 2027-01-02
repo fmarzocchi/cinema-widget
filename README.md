@@ -7,7 +7,7 @@ Programmazione di quattro sale di Roma, per l'app Android "Cinema" (cartella `an
 | UCI Cinemas Porta di Roma | API JSON del sito UCI |
 | Cinema Troisi | pagina settimanale Liveticket |
 | Multisala Andromeda | schede film 18tickets |
-| Cinema Barberini | JSON dell'acquisto rapido del sito |
+| Cinema Barberini | schede film 18tickets |
 
 Quattro volte al giorno (06, 12, 18, 24 ora italiana) il workflow `Aggiorna feed cinema` esegue `feeds.mjs` e pubblica su GitHub Pages:
 
