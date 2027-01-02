@@ -12,6 +12,7 @@
         <ImageView android:id="@+id/tasto0" android:layout_width="wrap_content" android:layout_height="wrap_content" />
         <ImageView android:id="@+id/tasto1" android:layout_width="wrap_content" android:layout_height="wrap_content" />
         <ImageView android:id="@+id/tasto2" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+        <ImageView android:id="@+id/tasto3" android:layout_width="wrap_content" android:layout_height="wrap_content" />
         <FrameLayout android:layout_width="0dp" android:layout_height="1dp" android:layout_weight="1" />
         <ImageView android:id="@+id/ordine" android:layout_width="wrap_content" android:layout_height="wrap_content" />
         <ImageView android:id="@+id/aggiorna" android:layout_width="wrap_content" android:layout_height="wrap_content" />

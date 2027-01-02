@@ -7,4 +7,5 @@
     <ImageView android:id="@+id/tasto0" android:layout_width="match_parent" android:layout_height="wrap_content" android:adjustViewBounds="true" android:scaleType="fitCenter" />
     <ImageView android:id="@+id/tasto1" android:layout_width="match_parent" android:layout_height="wrap_content" android:adjustViewBounds="true" android:scaleType="fitCenter" />
     <ImageView android:id="@+id/tasto2" android:layout_width="match_parent" android:layout_height="wrap_content" android:adjustViewBounds="true" android:scaleType="fitCenter" />
+    <ImageView android:id="@+id/tasto3" android:layout_width="match_parent" android:layout_height="wrap_content" android:adjustViewBounds="true" android:scaleType="fitCenter" />
 </LinearLayout>

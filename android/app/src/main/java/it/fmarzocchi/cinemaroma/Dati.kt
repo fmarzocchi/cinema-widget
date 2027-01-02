@@ -14,11 +14,12 @@ import java.util.Locale
 
 val ROMA: ZoneId = ZoneId.of("Europe/Rome")
 
-/** Le tre sale sono fisse. */
+/** Le sale sono fisse. */
 enum class Sala(val chiave: String, val nome: String, val sigla: String) {
     PORTA("porta", "Porta di Roma", "PORTA"),
     TROISI("troisi", "Troisi", "TROISI"),
     ANDROMEDA("andromeda", "Andromeda", "ANDROM"),
+    BARBERINI("barberini", "Barberini", "BARBER"),
 }
 
 enum class Ordine(val nome: String) {

@@ -268,7 +268,7 @@ fun PaginaElenco(
 }
 
 /**
- * I tre cinema scritti in grande su una riga sola: la riga scorre insieme alle pagine e il colore
+ * I cinema scritti in grande su una riga sola: la riga scorre insieme alle pagine e il colore
  * passa da un nome all'altro seguendo il dito. Quando l'elenco sale, la riga si rimpicciolisce.
  */
 @Composable

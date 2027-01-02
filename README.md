@@ -1,18 +1,19 @@
 # cinema-widget
 
-Programmazione di tre sale di Roma, per l'app Android "Cinema" (cartella `android/`) e per il vecchio widget di Nothing OS (Essential Apps).
+Programmazione di quattro sale di Roma, per l'app Android "Cinema" (cartella `android/`) e per il vecchio widget di Nothing OS (Essential Apps).
 
 | Sala | Fonte |
 | --- | --- |
 | UCI Cinemas Porta di Roma | API JSON del sito UCI |
 | Cinema Troisi | pagina settimanale Liveticket |
 | Multisala Andromeda | schede film 18tickets |
+| Cinema Barberini | JSON dell'acquisto rapido del sito |
 
 Quattro volte al giorno (06, 12, 18, 24 ora italiana) il workflow `Aggiorna feed cinema` esegue `feeds.mjs` e pubblica su GitHub Pages:
 
-- **`cinema.json`** — le tre sale insieme: è il file che legge il widget
+- **`cinema.json`** — le quattro sale insieme: è il file che legge il widget
 - **`schede.json`** — trama, trailer, critica, pubblico e recensioni dei film: lo legge l'app
-- `porta.json`, `troisi.json`, `andromeda.json` — le singole sale
+- `porta.json`, `troisi.json`, `andromeda.json`, `barberini.json` — le singole sale
 - `index.html` — pagina di controllo: quanti film per sala e gli eventuali avvisi
 
 Se una sala non risponde, resta pubblicato il suo ultimo feed buono e l'HTML ricevuto finisce in `debug/`.
@@ -46,7 +47,7 @@ Ogni film ha un `id` che collega `cinema.json` a `schede.json`.
 
 ## Orari
 
-`shows` ha, per ogni giorno, tutti gli spettacoli in ordine di orario: `{ "time": "18:00", "tags": ["IMAX"], "url": "https://…" }`. `url` apre la pagina d'acquisto di quello spettacolo, o è `null` se il sito non la espone. Le etichette possibili sono `IMAX`, `4DX`, `SCREENX`, `XL`, `3D` (sala o formato speciale) e `VO` (lingua originale con sottotitoli). La versione originale non è più una scheda separata: è un'etichetta sugli orari dello stesso film. `days` resta la lista semplice degli orari.
+`shows` ha, per ogni giorno, tutti gli spettacoli in ordine di orario: `{ "time": "18:00", "tags": ["IMAX"], "url": "https://…" }`. `url` apre la pagina d'acquisto di quello spettacolo, o è `null` se il sito non la espone. Le etichette possibili sono `IMAX`, `4DX`, `SCREENX`, `XL`, `3D` (sala o formato speciale), `CENA` (biglietto con la cena compresa, al Barberini) e `VO` (lingua originale con sottotitoli). La versione originale non è più una scheda separata: è un'etichetta sugli orari dello stesso film. `days` resta la lista semplice degli orari.
 
 ## Ordinamenti
 

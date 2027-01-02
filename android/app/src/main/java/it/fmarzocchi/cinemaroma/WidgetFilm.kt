@@ -124,8 +124,8 @@ abstract class WidgetFilm : AppWidgetProvider() {
 
         // Ogni widget ricorda le sue scelte: se ne possono mettere due con cinema diversi.
         private fun scelte(c: Context) = c.getSharedPreferences("widget", Context.MODE_PRIVATE)
-        private fun sala(c: Context, id: Int) = Sala.entries[scelte(c).getInt("sala-$id", 0).coerceIn(0, 2)]
-        private fun ordine(c: Context, id: Int) = Ordine.entries[scelte(c).getInt("ordine-$id", 0).coerceIn(0, 2)]
+        private fun sala(c: Context, id: Int) = Sala.entries[scelte(c).getInt("sala-$id", 0).coerceIn(0, Sala.entries.lastIndex)]
+        private fun ordine(c: Context, id: Int) = Ordine.entries[scelte(c).getInt("ordine-$id", 0).coerceIn(0, Sala.entries.lastIndex)]
 
         /** Il giorno scelto vale solo per oggi: domani il widget riparte da oggi. */
         private fun giornoScelto(c: Context, id: Int, oggi: LocalDate): LocalDate = runCatching {
@@ -196,7 +196,7 @@ abstract class WidgetFilm : AppWidgetProvider() {
                 val m = Matita(c, u, min(schermo.density, 3f) * (1 - passo * 0.12f), tinte)
                 v = RemoteViews(c.packageName, pannello(tipo))
                 v.setColorStateList(android.R.id.background, "setBackgroundTintList", ColorStateList.valueOf(tinte.chiaro.pannello), ColorStateList.valueOf(tinte.scuro.pannello))
-                v.testata(c, tipo, id, m, sala, ordine, stretto)
+                v.testata(c, tipo, id, m, largo, sala, ordine, stretto)
                 v.vuoto(m, programma, giorni.isEmpty())
                 if (tipo == WidgetGrande::class.java) v.indice(c, id, m, largo, u, giorni, sala, locandine, adesso)
                 else v.righe(c, id, m, largo, u, giorni, sala, locandine, adesso, oraAggiornamento(programma?.aggiornato))
@@ -386,10 +386,11 @@ abstract class WidgetFilm : AppWidgetProvider() {
             PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE,
         )
 
-        private fun RemoteViews.testata(c: Context, tipo: Class<*>, id: Int, m: Matita, sala: Sala, ordine: Ordine, piccolo: Boolean) {
-            listOf(R.id.tasto0, R.id.tasto1, R.id.tasto2).forEachIndexed { n, vista ->
+        private fun RemoteViews.testata(c: Context, tipo: Class<*>, id: Int, m: Matita, largo: Float, sala: Sala, ordine: Ordine, piccolo: Boolean) {
+            val misura = if (piccolo) 13f to 20f else m.misuraLinguette(largo - 12 - 2 - m.larga(m.due { ordine(ordine) }.scuro) - 28)
+            listOf(R.id.tasto0, R.id.tasto1, R.id.tasto2, R.id.tasto3).forEachIndexed { n, vista ->
                 val s = Sala.entries[n]
-                immagine(vista, m.due { linguetta(s, s == sala, piccolo) }, if (s == sala) "${s.nome}, selezionato" else s.nome)
+                immagine(vista, m.due { linguetta(s, s == sala, piccolo, misura) }, if (s == sala) "${s.nome}, selezionato" else s.nome)
                 setOnClickPendingIntent(vista, tocco(c, tipo, id, SALA, n))
             }
             if (piccolo) {
@@ -630,12 +631,20 @@ internal class Matita(c: Context, val unita: Float, fitto: Float, private val ti
 
     /* --------------------------------------------------------------- testata -- */
 
-    /** Nel 2x2 il cinema scelto ha il nome, gli altri due l'iniziale: si passa a quello che si vuole con un tocco. */
-    fun linguetta(s: Sala, scelta: Boolean, piccolo: Boolean): Bitmap {
-        val nome = if (piccolo && !scelta) s.nome.take(1) else if (s == Sala.PORTA) "Porta" else s.nome
-        val t = penna(if (piccolo) 13f else 13.5f, if (scelta) tinte.suAccento else tinte.testo)
+    private fun breve(s: Sala) = if (s == Sala.PORTA) "Porta" else s.nome
+
+    /** Il corpo e il margine più grandi con cui i nomi di tutti i cinema stanno su una riga. */
+    fun misuraLinguette(largo: Float): Pair<Float, Float> {
+        val prove = listOf(13.5f to 23f, 13f to 19f, 13f to 16f, 12.5f to 14f, 12f to 12f, 11.5f to 11f, 11f to 9f)
+        return prove.firstOrNull { (corpo, margine) -> Sala.entries.sumOf { (penna(corpo, 0).measureText(breve(it)) + margine + 4.5f).toDouble() } <= largo } ?: prove.last()
+    }
+
+    /** Nel 2x2 il cinema scelto ha il nome, gli altri l'iniziale: si passa a quello che si vuole con un tocco. */
+    fun linguetta(s: Sala, scelta: Boolean, piccolo: Boolean, misura: Pair<Float, Float>): Bitmap {
+        val nome = if (piccolo && !scelta) s.nome.take(1) else breve(s)
+        val t = penna(misura.first, if (scelta) tinte.suAccento else tinte.testo)
         val alto = if (piccolo) 26f else 29f
-        val l = if (nome.length == 1) alto else t.measureText(nome) + if (piccolo) 20 else 23
+        val l = if (nome.length == 1) alto else t.measureText(nome) + misura.second
         return tela(l + 4, alto + 12) {
             translate(0f, 7.5f)
             drawRoundRect(0f, 0f, l, alto, alto / 2, alto / 2, pieno(if (scelta) tinte.accento else tinte.velo))

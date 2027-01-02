@@ -15,8 +15,8 @@
     <string name="widget_grande_descrizione">Tutte le locandine del cinema: toccane una per vedere i suoi orari.</string>
     <string name="widget_verticale">Cinema in verticale</string>
     <string name="widget_di_lato">Cinema di lato</string>
-    <string name="widget_descrizione">Porta di Roma, Troisi e Andromeda. Scorri i film di lato.</string>
-    <string name="widget_descrizione_verticale">Porta di Roma, Troisi e Andromeda. Scorri i film in su e in giù: la Home resta ferma.</string>
+    <string name="widget_descrizione">Porta di Roma, Troisi, Andromeda e Barberini. Scorri i film di lato.</string>
+    <string name="widget_descrizione_verticale">Porta di Roma, Troisi, Andromeda e Barberini. Scorri i film in su e in giù: la Home resta ferma.</string>
     <style name="Tema" parent="android:Theme.Material.NoActionBar">
         <item name="android:windowBackground">@android:color/black</item>
         <item name="android:colorBackground">@android:color/black</item>

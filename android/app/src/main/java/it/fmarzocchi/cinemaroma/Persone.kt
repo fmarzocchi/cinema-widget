@@ -264,7 +264,7 @@ private fun ChiediChiave(rifiutata: Boolean, fatto: () -> Unit) {
     var avviso by remember { mutableStateOf(if (rifiutata) "TMDB non accetta la chiave salvata. Copiala di nuovo." else null) }
     Column(Modifier.padding(horizontal = 20.dp, vertical = 24.dp).fillMaxWidth().clip(RoundedCornerShape(14.dp)).background(Carta).padding(16.dp)) {
         Titolo("Collega TMDB", 22.sp, Modifier.semantics { heading() })
-        Corpo("Serve una volta sola, per aprire film e persone fuori dalle tre sale.", 15.sp, modifier = Modifier.padding(top = 6.dp))
+        Corpo("Serve una volta sola, per aprire film e persone fuori dalle sale.", 15.sp, modifier = Modifier.padding(top = 6.dp))
         Corpo("1. Apri TMDB e copia la chiave API.\n2. Torna qui e tocca Incolla.", 15.sp, Color.White, Modifier.padding(top = 10.dp))
         Row(Modifier.padding(top = 10.dp), Arrangement.spacedBy(8.dp)) {
             Pillola("Apri TMDB", false) {
