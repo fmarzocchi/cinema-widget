@@ -284,8 +284,9 @@ function meta(html, prop) {
 
 /* ================================================== PORTA — API UCI JSON == */
 
+// L'indirizzo principale del servizio: quello con l'etichetta davanti ("myuci---") è sparito il 31/12/2026.
 const UCI_API =
-  'https://myuci---uci-backend-production-nfluwp7wga-oc.a.run.app/api/theatres/uci-cinemas-porta-di-roma-roma/programming/';
+  'https://uci-backend-production-nfluwp7wga-oc.a.run.app/api/theatres/uci-cinemas-porta-di-roma-roma/programming/';
 
 /** Pagina d'acquisto di un singolo spettacolo ("/movies/<film>/acquista/…"), verificata il 29/12/2026. */
 const linkUci = (percorso) => (/^\/[^/]/.test(String(percorso || '')) ? `https://ucicinemas.it${percorso}` : null);
