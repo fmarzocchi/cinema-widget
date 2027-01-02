@@ -7,7 +7,7 @@
  *   porta.json       UCI Cinemas Porta di Roma   (API JSON del sito UCI)
  *   troisi.json      Cinema Troisi               (pagina settimanale Liveticket)
  *   andromeda.json   Multisala Andromeda         (schede film 18tickets)
- *   barberini.json   Cinema Barberini            (JSON dell'acquisto rapido del suo sito)
+ *   barberini.json   Cinema Barberini            (schede film 18tickets)
  *
  * Gira con Node 22; l'unica libreria (@anthropic-ai/sdk) serve alle schede ed è facoltativa.
  * Se una sala non risponde, il suo feed precedente resta pubblicato e l'HTML
@@ -510,7 +510,7 @@ const DATA_O_ORA = /(\d{1,2}\/\d{1,2}\/\d{4})|([0-2]?\d:[0-5]\d)(?:\s*-?\s*(Sala
 const PRIMA_ORA_PLAUSIBILE = 6; // sotto le 06:00 è la durata del film, non uno spettacolo
 const PAUSA_ANDROMEDA_MS = Number(process.env.PAUSA_ANDROMEDA_MS ?? 3000);
 
-export function leggiLinkAndromeda(html) {
+export function leggiLinkAndromeda(html, base = ANDROMEDA_BASE) {
   const trovati = new Map();
   for (const m of String(html).matchAll(/<a[^>]+href=["'][^"']*\/film\/(\d+)[^"']*["'][^>]*>([\s\S]*?)<\/a>/gi)) {
     const id = m[1];
@@ -519,7 +519,7 @@ export function leggiLinkAndromeda(html) {
     // Lo stesso film compare più volte (locandina + titolo): si tiene il testo migliore.
     if (!precedente || testo.length > precedente.length) trovati.set(id, testo);
   }
-  return [...trovati.entries()].map(([id, titolo]) => ({ id, titolo, url: `${ANDROMEDA_BASE}/film/${id}` }));
+  return [...trovati.entries()].map(([id, titolo]) => ({ id, titolo, url: `${base}/film/${id}` }));
 }
 
 /** "data|orario" -> pagina dello spettacolo già selezionato (…/film/<film>/<proiezione>). */
@@ -573,18 +573,19 @@ export function leggiSchedaAndromeda(html, { titolo: ripiego, url }) {
   return { titolo, poster, link: url, proiezioni };
 }
 
-async function scaricaAndromeda() {
+/** Legge in ordine tutte le schede film di una biglietteria 18tickets. */
+async function scarica18tickets(nome, base, leggi) {
   const avvisi = [];
   let home;
   try {
-    home = await fetchText(ANDROMEDA_BASE);
+    home = await fetchText(base);
   } catch (err) {
-    return { film: [], avvisi: [`Andromeda: ${err.message}`] };
+    return { film: [], avvisi: [`${nome}: ${err.message}`] };
   }
 
-  const link = leggiLinkAndromeda(home);
+  const link = leggiLinkAndromeda(home, base);
   if (!link.length) {
-    return { film: [], avvisi: ['Andromeda: nessuna scheda film trovata in home'], grezzo: home };
+    return { film: [], avvisi: [`${nome}: nessuna scheda film trovata in home`], grezzo: home };
   }
 
   const film = [];
@@ -596,76 +597,56 @@ async function scaricaAndromeda() {
     try {
       const html = await fetchText(l.url);
       primaScheda ||= html;
-      const scheda = leggiSchedaAndromeda(html, l);
+      const scheda = leggi(html, l);
       if (scheda.proiezioni.length) film.push(scheda);
     } catch (err) {
-      avvisi.push(`Andromeda ${l.id}: ${err.message}`);
+      avvisi.push(`${nome} ${l.id}: ${err.message}`);
     }
   }
-  if (!film.length) avvisi.push(`Andromeda: ${link.length} schede lette, nessuno spettacolo estratto`);
+  if (!film.length) avvisi.push(`${nome}: ${link.length} schede lette, nessuno spettacolo estratto`);
   return { film, avvisi, grezzo: film.length ? null : primaScheda };
 }
 
-/* ============================================ BARBERINI — JSON del sito == */
+const scaricaAndromeda = () => scarica18tickets('Andromeda', ANDROMEDA_BASE, leggiSchedaAndromeda);
 
-// Lo stesso file che usa il riquadro "Acquisto rapido" del sito: tutti i film in una sola richiesta.
-const BARBERINI_JSON = 'https://cinemabarberini.it/_app/data/movies_scheduling.json';
+/* ============================================ BARBERINI — schede 18tickets == */
 
-/**
- * Ogni edizione (italiana, "- v. o.", "- film+cena") è un film a sé: qui prendono lo stesso titolo, così
- * poi diventano una scheda sola con le etichette sugli orari. Si riconoscono dal tmdb_id; quando manca
- * (spesso nelle edizioni v. o.) dal regista e dal titolo, che può perdere il sottotitolo italiano:
- * "The debut - v. o." e "The debut - la grande occasione".
- */
-export function leggiBarberini(risposta) {
-  const elenco = (Array.isArray(risposta?.films) ? risposta.films : [])
-    .map((f) => ({ ...f, titolo: String(f?.title || '').replace(/\s+/g, ' ').trim() }))
-    .filter((f) => f.titolo);
-  const titoli = new Map();
-  const peso = (t) => etichetteTitolo(t).length;
-  for (const f of elenco) {
-    const attuale = titoli.get(f.tmdb_id);
-    if (f.tmdb_id && (!attuale || peso(f.titolo) < peso(attuale))) titoli.set(f.tmdb_id, f.titolo);
+// Il sito del cinema chiede un controllo anti-robot: la programmazione si legge dalla sua biglietteria.
+const BARBERINI_BASE = 'https://cinema.barberini.18tickets.it';
+
+export function leggiSchedaBarberini(html, { titolo: ripiego, url }) {
+  const voce = (nome) => senzaTag(new RegExp(`<strong>\\s*${nome}:?\\s*</strong>([\\s\\S]*?)</p>`, 'i').exec(html)?.[1] || '').replace(/\s+/g, ' ').trim();
+  const titolo = (meta(html, 'og:title') || ripiego).replace(/\s+/g, ' ').trim();
+  const tags = unisciEtichette(etichetteTitolo(titolo), /originale/i.test(voce('Lingua')) ? ['VO'] : []);
+  const proiezioni = new Map();
+  for (const [a] of String(html).matchAll(/<a\b[^>]*film-projection[^>]*>/gi)) {
+    const quando = /data-date-extended=["'][^"']*?(\d{1,2}\/\d{1,2}\/\d{4}) ore (\d{1,2}:\d{2})/i.exec(a);
+    const id = /\sdata-id=["']([\w-]+)["']/i.exec(a)?.[1];
+    if (!quando || !id) continue;
+    const sala = nomeSala(/data-theater-name=["']([^"']*)["']/i.exec(a)?.[1]);
+    proiezioni.set(id, { data: dataItaISO(quando[1]), ora: orario(quando[2]), sala, tags: unisciEtichette(tags, etichetteFormato(sala)), link: `${url}/${id}` });
   }
-  const cognome = (f) => chiaveTitolo(f.director).split(' ').at(-1); // "Jesse Eisenberg" e "J. EISENBERG"
-  const titoloComune = (f) => {
-    const titolo = titoli.get(f.tmdb_id) || f.titolo;
-    const chiave = chiaveTitolo(titolo);
-    const esteso = cognome(f) && elenco.find((g) => cognome(g) === cognome(f) && !inLinguaOriginale(g.titolo) && chiaveTitolo(g.titolo).startsWith(`${chiave} `));
-    return esteso ? esteso.titolo : titolo;
-  };
-
-  const film = [];
-  for (const f of elenco) {
-    const tags = unisciEtichette(etichetteTitolo(f.titolo), /lingua originale|original version/i.test(`${f.language} ${f.technologies}`) ? ['VO'] : [], /servito/i.test(f.technologies || '') ? ['CENA'] : []);
-    const proiezioni = [];
-    for (const p of f.film_occupations || []) {
-      const m = /^(\d{4}-\d{2}-\d{2})T(\d{2}:\d{2})/.exec(String(p?.start || '')); // già ora di Roma
-      if (!m) continue;
-      const sala = nomeSala(p.theater_name);
-      const link = /^https:\/\//.test(p.projection_url || '') ? p.projection_url : null;
-      proiezioni.push({ data: m[1], ora: m[2], sala, tags: unisciEtichette(tags, etichetteFormato(sala)), link });
-    }
-    if (!proiezioni.length) continue;
-    film.push({
-      titolo: titoloComune(f),
-      poster: /^https:\/\//.test(f.playbill_path || '') ? f.playbill_path : null,
-      link: f.film_url_for_cinema || 'https://cinemabarberini.it/',
-      proiezioni,
-    });
-  }
-  return film;
+  const immagine = meta(html, 'og:image');
+  return { titolo, regista: voce('Regia'), poster: immagine ? assoluto(immagine, BARBERINI_BASE) : null, link: url, proiezioni: [...proiezioni.values()] };
 }
 
-async function scaricaBarberini() {
-  let risposta;
-  try {
-    risposta = await fetchJson(BARBERINI_JSON);
-  } catch (err) {
-    return { film: [], avvisi: [`Barberini: ${err.message}`] };
-  }
-  const film = leggiBarberini(risposta);
-  return { film, avvisi: film.length ? [] : ['Barberini: nessuno spettacolo nel JSON del sito'] };
+/**
+ * Ogni edizione (italiana, "- v. o.", "- film+cena") ha la sua scheda. Quando il titolo cambia solo per
+ * il sottotitolo italiano ("The debut - v. o." e "The debut - la grande occasione") e il regista è lo
+ * stesso, prendono il titolo italiano: così diventano un film solo, con le etichette sugli orari.
+ */
+export function unisciEdizioni(film) {
+  const cognome = (f) => chiaveTitolo(f.regista).split(' ').at(-1); // "Jesse Eisenberg" e "J. EISENBERG"
+  return film.map((f) => {
+    const chiave = chiaveTitolo(f.titolo);
+    const esteso = cognome(f) && film.find((g) => cognome(g) === cognome(f) && !inLinguaOriginale(g.titolo) && chiaveTitolo(g.titolo).startsWith(`${chiave} `));
+    return esteso ? { ...f, titolo: esteso.titolo } : f;
+  });
+}
+
+export async function scaricaBarberini() {
+  const esito = await scarica18tickets('Barberini', BARBERINI_BASE, leggiSchedaBarberini);
+  return { ...esito, film: unisciEdizioni(esito.film) };
 }
 
 /* ============================ locandine, voti e date (TMDB + altre fonti) == */

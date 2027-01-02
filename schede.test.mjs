@@ -5,7 +5,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { aggiornaPersone, leggiPersona, leggiPersone } from './persone.mjs';
 import { scegliTrailer, leggiTmdb, citazionePresente, verifica, componi, daRifare } from './schede.mjs';
-import { acquistiAndromeda, acquistiTroisi, costruisciFeed, leggiBarberini } from './feeds.mjs';
+import { acquistiAndromeda, acquistiTroisi, costruisciFeed, leggiSchedaBarberini, unisciEdizioni } from './feeds.mjs';
 
 test('trailer: lingua originale, non finale, mai doppiato', () => {
   const v = (key, name, lingua, type = 'Trailer') => ({ key, name, iso_639_1: lingua, type, site: 'YouTube', official: true });
@@ -86,20 +86,19 @@ test('persone: scarica le nuove, tiene le fresche, toglie le altre', async () =>
 });
 
 test('Barberini: edizioni unite, con etichette e acquisto', () => {
-  const o = (start, n) => ({ start: `${start}:00.000+01:00`, theater_name: 'Sala 3 ', projection_url: `https://b/${n}` });
-  const base = { tmdb_id: null, director: 'Jesse Eisenberg', language: 'Italiano', technologies: '', playbill_path: 'https://b/p.jpg' };
-  const film = leggiBarberini({ films: [
-    { ...base, title: 'The debut - v. o.', technologies: 'ORIGINAL VERSION', film_occupations: [o('2027-01-02T13:30', 1)] },
-    { ...base, tmdb_id: 7, director: 'J. EISENBERG ', title: 'The debut - la grande occasione', film_occupations: [o('2027-01-02T13:30', 2)] },
-    { ...base, title: 'The debut - v. o. - film + cena', technologies: 'IL FILM È SERVITO', film_occupations: [o('2027-01-03T21:15', 3)] },
-    { ...base, director: 'Altro', title: 'The', film_occupations: [o('2027-01-20T21:15', 4)] },
-    { ...base, tmdb_id: 8, title: 'Bianco', film_occupations: [] },
-  ] });
-  const feed = costruisciFeed(film, { oggi: '2027-01-02' });
+  const scheda = (n, titolo, lingua, regia, spettacoli) => leggiSchedaBarberini(`<meta content='${titolo}' property='og:title'>
+    <p><strong> Lingua: </strong> ${lingua} </p><p><strong> Regia: </strong> ${regia} </p>
+    ${spettacoli.map(([quando, id]) => `<a class='film-projection' data-date-extended='Sabato ${quando}' data-film='f' data-id='${id}' data-theater-name='Sala 3'>`).join('')}`, { titolo: '', url: `https://b/film/${n}` });
+  const vo = 'Lingua originale con sott. in italiano';
+  const feed = costruisciFeed(unisciEdizioni([
+    scheda(1, 'THE DEBUT - V. O.', vo, 'Jesse Eisenberg', [['02/01/2027 ore 13:30', 'a']]),
+    scheda(2, 'THE DEBUT - LA GRANDE OCCASIONE', 'Italiano', 'J. EISENBERG', [['02/01/2027 ore 13:30', 'b']]),
+    scheda(3, 'THE DEBUT - V. O. - FILM + CENA', vo, 'Jesse Eisenberg', [['03/01/2027 ore 21:15', 'c']]),
+    scheda(4, 'THE', 'Italiano', 'Altro', [['20/01/2027 ore 21:15', 'd']]),
+    scheda(5, 'BIANCO - FILM+CENA', 'Italiano', '', []),
+  ]), { oggi: '2027-01-02' });
   assert.equal(feed.length, 1);
-  assert.equal(feed[0].title, 'The debut - la grande occasione');
-  assert.deepEqual(feed[0].shows['2027-01-02'], [{ time: '13:30', tags: [], url: 'https://b/2' }, { time: '13:30', tags: ['VO'], url: 'https://b/1' }]);
-  assert.deepEqual(feed[0].shows['2027-01-03'], [{ time: '21:15', tags: ['CENA', 'VO'], url: 'https://b/3' }]);
-  assert.equal(costruisciFeed([{ titolo: 'Bianco - film+cena', proiezioni: [{ data: '2027-01-02', ora: '19:15' }] }], { oggi: '2027-01-02' })[0].title, 'Bianco');
-  assert.deepEqual(leggiBarberini({}), []);
+  assert.match(feed[0].title, /^the debut - la grande occasione$/i);
+  assert.deepEqual(feed[0].shows['2027-01-02'], [{ time: '13:30', tags: [], url: 'https://b/film/2/b' }, { time: '13:30', tags: ['VO'], url: 'https://b/film/1/a' }]);
+  assert.deepEqual(feed[0].shows['2027-01-03'], [{ time: '21:15', tags: ['CENA', 'VO'], url: 'https://b/film/3/c' }]);
 });
