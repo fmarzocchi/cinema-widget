@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 4x4: in alto il film scelto, sotto tutte le locandine del cinema. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@android:id/background"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/widget_pannello"
+    android:backgroundTint="#C2141414"
+    android:clipToOutline="true"
+    android:orientation="vertical">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:paddingStart="8dp" android:paddingEnd="4dp">
+        <ImageView android:id="@+id/tasto0" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+        <ImageView android:id="@+id/tasto1" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+        <ImageView android:id="@+id/tasto2" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+        <ImageView android:id="@+id/tasto3" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+        <FrameLayout android:layout_width="0dp" android:layout_height="1dp" android:layout_weight="1" />
+        <ImageView android:id="@+id/ordine" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+        <ImageView android:id="@+id/aggiorna" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+    </LinearLayout>
+    <ImageView android:id="@+id/dettaglio" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="12dp" android:layout_marginTop="1dp" android:layout_marginBottom="5dp" />
+    <FrameLayout android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1">
+        <GridView android:id="@+id/elenco" android:clipToPadding="false" android:listSelector="@android:color/transparent" android:overScrollMode="never" android:scrollbars="none" android:layout_width="match_parent" android:layout_height="match_parent" android:numColumns="5" android:stretchMode="columnWidth" android:paddingHorizontal="9dp" android:paddingBottom="8dp" />
+        <ImageView android:id="@+id/vuoto" android:layout_width="match_parent" android:layout_height="match_parent" android:scaleType="center" android:visibility="gone" />
+    </FrameLayout>
+</LinearLayout>

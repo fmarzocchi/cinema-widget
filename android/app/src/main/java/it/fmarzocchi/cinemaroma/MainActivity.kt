@@ -120,15 +120,22 @@ class MainActivity : ComponentActivity() {
     }
 }
 
-/** Una pagina sopra l'elenco: un film, o una persona con [nome] e [foto] già noti. [livello] è quante ce ne sono sotto. */
-private data class Pagina(val livello: Int, val id: String, val nome: String? = null, val foto: String? = null) {
+/**
+ * Una pagina sopra l'elenco: un film, una serie o una persona, con [nome] e [foto] già noti. [livello] è quante
+ * ce ne sono sotto; [origine] è l'immagine toccata, che si trasforma in quella in testa alla pagina.
+ */
+private data class Pagina(val livello: Int, val id: String, val nome: String?, val foto: String?, val origine: String?) {
     val chiave get() = "$livello/$id"
 }
 
-// Nella pila salvata ogni pagina è un testo: l'identificativo del film, oppure persona, nome e foto su tre righe.
+// Nella pila salvata ogni pagina è un testo su quattro righe; per i film toccati nell'elenco basta la prima.
 private const val PERSONA = "persona:"
-private fun Persona.pagina() = listOf(PERSONA + id, nome, foto.orEmpty()).joinToString("\n")
-private fun pagina(livello: Int, testo: String): Pagina = testo.split('\n').let { Pagina(livello, it[0], it.getOrNull(1), it.getOrNull(2)?.ifEmpty { null }) }
+private fun riga(id: String, nome: String, foto: String?, origine: String) = listOf(id, nome.replace('\n', ' '), foto.orEmpty(), origine).joinToString("\n")
+private fun pagina(livello: Int, testo: String): Pagina =
+    testo.split('\n').let { r -> Pagina(livello, r[0], r.getOrNull(1), r.getOrNull(2)?.ifEmpty { null }, r.getOrNull(3)) }
+
+/** Le pagine che non dipendono dalla programmazione: le persone, e i film e le serie che hanno un numero su TMDB. */
+private val LIBERE = Regex("(persona:|tmdb-|tv-)\\d+")
 
 @OptIn(ExperimentalSharedTransitionApi::class)
 @Composable
@@ -160,7 +167,7 @@ private fun App(richiesta: Richiesta?, volta: Int) {
             try {
                 programma = Archivio.aggiorna(contesto)
                 errore = false
-                CinemaWidget.disegna(contesto)
+                disegnaWidget(contesto)
             } catch (e: CancellationException) {
                 throw e
             } catch (_: Exception) {
@@ -175,7 +182,7 @@ private fun App(richiesta: Richiesta?, volta: Int) {
         adesso = adessoRoma()
         ambito.launch {
             // Il widget può aver scaricato film che qui non ci sono ancora.
-            if (programma == null || aperto?.let { !it.startsWith(PERSONA) && programma?.film(it) == null } == true) Archivio.locale(contesto)?.let { programma = it }
+            if (programma == null || aperto?.let { !it.startsWith(PERSONA) && programma?.film(it.substringBefore('\n')) == null } == true) Archivio.locale(contesto)?.let { programma = it }
             letto = true
             if (programma == null || Archivio.eta(contesto) > 30 * 60 * 1000L) aggiorna()
         }
@@ -188,7 +195,7 @@ private fun App(richiesta: Richiesta?, volta: Int) {
     }
 
     // La scheda aperta. Il gesto "indietro" la accompagna col dito, poi la chiude o la riporta su.
-    fun pagina(livello: Int) = pila.getOrNull(livello)?.takeIf { programma != null && (it.startsWith(PERSONA) || programma?.film(it) != null) }?.let { pagina(livello, it) }
+    fun pagina(livello: Int) = pila.getOrNull(livello)?.let { pagina(livello, it) }?.takeIf { programma?.film(it.id) != null || programma != null && LIBERE.matches(it.id) }
     val mostrato = pagina(pila.lastIndex)
     val sotto = pagina(pila.lastIndex - 1)
     // Il film toccato nel widget compare senza passaggi: aspetta i dati e prende il posto di quel che c'era.
@@ -226,14 +233,19 @@ private fun App(richiesta: Richiesta?, volta: Int) {
             if (p != null && aperta != null) ricordi.SaveableStateProvider(aperta.chiave) {
                 // Chiusa la pagina, si dimentica dov'era arrivato lo scorrimento.
                 DisposableEffect(Unit) { onDispose { if (pila.size <= aperta.livello) ricordi.removeState(aperta.chiave) } }
-                if (film != null) PaginaScheda(
-                    p, film, giorno, adesso, condivisa("${Sala.entries[pagine.currentPage].name}/${film.id}"), subito = aperta == iniziale,
-                    volto = { condivisa("${aperta.livello}/$it") }, apriPersona = { apri(it.pagina()) }, chiudi = ::indietro,
-                ) else PaginaPersona(
-                    aperta.id.removePrefix(PERSONA), aperta.nome.orEmpty(), aperta.foto, p, adesso.toLocalDate(),
-                    condivisa("${aperta.livello - 1}/${aperta.id.removePrefix(PERSONA)}"), apriFilm = { apri(it.id) }, chiudi = ::indietro,
-                )
-            } else {
+                val volto: @Composable (String) -> Modifier = { condivisa("${aperta.livello}/$it") }
+                val apriPersona = { x: Persona -> apri(riga(PERSONA + x.id, x.nome, x.foto, "${aperta.livello}/${x.id}")) }
+                val testa = condivisa(aperta.origine ?: "${Sala.entries[pagine.currentPage].name}/${aperta.id}")
+                when {
+                    film != null -> PaginaScheda(p, film, giorno, adesso, testa, aperta == iniziale, volto, apriPersona, chiudi = ::indietro)
+                    aperta.id.startsWith(PERSONA) -> PaginaPersona(
+                        aperta.id.removePrefix(PERSONA), aperta.nome.orEmpty(), aperta.foto, p, adesso.toLocalDate(), testa, copertina = volto,
+                        apriOpera = { o, dove -> apri(riga(o.id, o.titolo, o.locandina, "${aperta.livello}/$dove/${o.id}")) }, chiudi = ::indietro,
+                    )
+                    else -> PaginaOpera(aperta.id, aperta.nome.orEmpty(), aperta.foto, p, adesso, testa, volto, apriPersona, ::indietro)
+                }
+            }
+            else {
                 fun daCapo() { ambito.launch { griglie[pagine.currentPage].animateScrollToItem(0) } }
                 PaginaElenco(
                     p, pagine, griglie, ordine, giorno, adesso, carica, errore,

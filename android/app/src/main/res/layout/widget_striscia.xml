@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Un film: la locandina, la sfumatura che la porta nel fondo, e i testi divisi per colore. -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:paddingBottom="4dp">
+    <FrameLayout
+        android:id="@+id/scheda"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@drawable/widget_striscia"
+        android:clipToOutline="true"
+        android:foreground="?android:attr/selectableItemBackground">
+        <ImageView android:id="@+id/locandina" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+        <ImageView android:id="@+id/velo" android:layout_width="match_parent" android:layout_height="wrap_content" android:scaleType="fitXY" />
+        <ImageView android:id="@+id/testi" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+        <ImageView android:id="@+id/tenui" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+        <ImageView android:id="@+id/accento" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+        <ImageView android:id="@+id/rosso" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+    </FrameLayout>
+</FrameLayout>

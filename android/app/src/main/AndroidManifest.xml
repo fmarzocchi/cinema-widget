@@ -24,6 +24,54 @@
                 <data android:scheme="cinemaroma" android:host="film" />
             </intent-filter>
         </activity>
+        <receiver android:name=".WidgetPiccolo" android:exported="false" android:label="@string/widget_piccolo">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_info_piccolo" />
+        </receiver>
+        <receiver android:name=".WidgetAlto" android:exported="false" android:label="@string/widget_alto">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_info_alto" />
+        </receiver>
+        <receiver android:name=".WidgetMedio" android:exported="false" android:label="@string/widget_medio">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_info_medio" />
+        </receiver>
+        <receiver android:name=".WidgetStriscePiccolo" android:exported="false" android:label="@string/widget_strisce_piccolo">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_info_strisce_piccolo" />
+        </receiver>
+        <receiver android:name=".WidgetStrisceAlto" android:exported="false" android:label="@string/widget_strisce_alto">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_info_strisce_alto" />
+        </receiver>
+        <receiver android:name=".WidgetStrisceMedio" android:exported="false" android:label="@string/widget_strisce_medio">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_info_strisce_medio" />
+        </receiver>
+        <receiver android:name=".WidgetLargo" android:exported="false" android:label="@string/widget_largo">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_info_largo" />
+        </receiver>
+        <receiver android:name=".WidgetGrande" android:exported="false" android:label="@string/widget_grande">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_info_grande" />
+        </receiver>
         <receiver android:name=".CinemaWidgetVerticale" android:exported="false" android:label="@string/widget_verticale">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />

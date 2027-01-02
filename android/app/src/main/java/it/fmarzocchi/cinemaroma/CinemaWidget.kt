@@ -46,9 +46,7 @@ class CinemaWidgetVerticale : CinemaWidget()
 
 open class CinemaWidget : AppWidgetProvider() {
     override fun onEnabled(c: Context) = Aggiornatore.programma(c)
-    override fun onDisabled(c: Context) {
-        if (TIPI.all { AppWidgetManager.getInstance(c).getAppWidgetIds(ComponentName(c, it)).isEmpty() }) Aggiornatore.ferma(c)
-    }
+    override fun onDisabled(c: Context) = Aggiornatore.fermaSeInutile(c)
 
     override fun onUpdate(c: Context, m: AppWidgetManager, ids: IntArray) {
         Aggiornatore.programma(c)
@@ -87,12 +85,12 @@ open class CinemaWidget : AppWidgetProvider() {
         private const val AGGIORNA = "it.fmarzocchi.cinemaroma.AGGIORNA"
         private const val INGRANDITO = 5f // l'inverso di scaleX e scaleY in layout/widget.xml
         private const val INGRANDITO_TASTI = 4f
-        private val TIPI = listOf(CinemaWidget::class.java, CinemaWidgetVerticale::class.java)
+        internal val TIPI = listOf(CinemaWidget::class.java, CinemaWidgetVerticale::class.java)
         private val turno = Mutex()
 
         private fun scelte(c: Context) = c.getSharedPreferences("widget", Context.MODE_PRIVATE)
-        private fun sala(c: Context) = Sala.entries[scelte(c).getInt("sala", 0).coerceIn(0, 2)]
-        private fun ordine(c: Context) = Ordine.entries[scelte(c).getInt("ordine", 0).coerceIn(0, 2)]
+        private fun sala(c: Context) = Sala.entries[scelte(c).getInt("sala", 0).coerceIn(0, Sala.entries.lastIndex)]
+        private fun ordine(c: Context) = Ordine.entries[scelte(c).getInt("ordine", 0).coerceIn(0, Sala.entries.lastIndex)]
 
         /** [daCapo]: cinema o ordine cambiati, l'elenco torna al primo film. */
         suspend fun disegna(c: Context, daCapo: Boolean = false) = turno.withLock {
@@ -203,7 +201,7 @@ open class CinemaWidget : AppWidgetProvider() {
         private fun RemoteViews.tasti(c: Context, p: Pennello, u: Float, riquadro: Int, elenco: Int, azione: String, tasti: List<Tasto>) {
             var largo = 0f
             val voce = RemoteViews(c.packageName, R.layout.widget_tasti)
-            listOf(R.id.tasto0, R.id.tasto1, R.id.tasto2).forEachIndexed { n, vista ->
+            listOf(R.id.tasto0, R.id.tasto1, R.id.tasto2, R.id.tasto3).forEachIndexed { n, vista ->
                 val t = tasti.getOrNull(n) ?: return@forEachIndexed voce.setViewVisibility(vista, View.GONE)
                 val chiaro = t.disegno(CHIARO)
                 largo += p.unita(chiaro)
@@ -251,7 +249,7 @@ open class CinemaWidget : AppWidgetProvider() {
             return true to out
         }
 
-        private suspend fun locandina(c: Context, url: String): Bitmap? =
+        internal suspend fun locandina(c: Context, url: String): Bitmap? =
             (c.imageLoader.execute(ImageRequest.Builder(c).data(url).allowHardware(false).size(190, 285).build()).drawable as? BitmapDrawable)?.bitmap
     }
 }

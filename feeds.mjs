@@ -1,12 +1,13 @@
 /**
  * Feed film per il widget Nothing OS — Roma.
  *
- * Recupera la programmazione di tre sale e scrive in docs/:
- *   cinema.json      tutte e tre le sale insieme: è il file che legge il widget
+ * Recupera la programmazione di quattro sale e scrive in docs/:
+ *   cinema.json      tutte le sale insieme: è il file che legge il widget
  *   schede.json      trama, trailer, critica, pubblico e recensioni (app; vedi schede.mjs)
  *   porta.json       UCI Cinemas Porta di Roma   (API JSON del sito UCI)
  *   troisi.json      Cinema Troisi               (pagina settimanale Liveticket)
  *   andromeda.json   Multisala Andromeda         (schede film 18tickets)
+ *   barberini.json   Cinema Barberini            (JSON dell'acquisto rapido del suo sito)
  *
  * Gira con Node 22; l'unica libreria (@anthropic-ai/sdk) serve alle schede ed è facoltativa.
  * Se una sala non risponde, il suo feed precedente resta pubblicato e l'HTML
@@ -135,6 +136,7 @@ const RUMORE = [
   /\(cinemini\)/gi,
   /\bcinemini\b/gi,
   /\bcinema in festa\b/gi,
+  /-?\s*\bfilm\s*\+\s*cena\b/gi, // Barberini: biglietto con la cena compresa
   /\bevento\s*\d*\b/gi,
   /\(\s*\d+\s*h\s*\d{0,2}\s*['’]?\s*\)/gi, // durata tipo "(1H50')" nei titoli dell'Andromeda
   /\bc\.a\.(?=\s|$)/gi, // "Contenuto Alternativo": così UCI marca concerti ed eventi
@@ -192,7 +194,7 @@ export const inLinguaOriginale = (raw) =>
 /* ------------------------------------------------ spettacoli speciali -- */
 
 // Ordine fisso delle etichette: prima il tipo di sala, poi la lingua.
-const ETICHETTE = ['IMAX', '4DX', 'SCREENX', 'XL', '3D', 'VO'];
+const ETICHETTE = ['IMAX', '4DX', 'SCREENX', 'XL', '3D', 'CENA', 'VO'];
 const ordinaEtichette = (tags) => ETICHETTE.filter((t) => tags.includes(t));
 
 /** Formato o sala speciale da un testo tecnico ("IMAX", "SALA5 XL", "3D"). "2D" non è speciale. */
@@ -214,6 +216,7 @@ export function etichetteTitolo(titolo) {
   if (/imax/i.test(t)) out.push('IMAX');
   if (/\b4dx\b/i.test(t)) out.push('4DX');
   if (/\b3d\b/i.test(t)) out.push('3D');
+  if (/\bfilm\s*\+\s*cena\b/i.test(t)) out.push('CENA');
   if (inLinguaOriginale(t)) out.push('VO');
   return ordinaEtichette(out);
 }
@@ -601,6 +604,68 @@ async function scaricaAndromeda() {
   }
   if (!film.length) avvisi.push(`Andromeda: ${link.length} schede lette, nessuno spettacolo estratto`);
   return { film, avvisi, grezzo: film.length ? null : primaScheda };
+}
+
+/* ============================================ BARBERINI — JSON del sito == */
+
+// Lo stesso file che usa il riquadro "Acquisto rapido" del sito: tutti i film in una sola richiesta.
+const BARBERINI_JSON = 'https://cinemabarberini.it/_app/data/movies_scheduling.json';
+
+/**
+ * Ogni edizione (italiana, "- v. o.", "- film+cena") è un film a sé: qui prendono lo stesso titolo, così
+ * poi diventano una scheda sola con le etichette sugli orari. Si riconoscono dal tmdb_id; quando manca
+ * (spesso nelle edizioni v. o.) dal regista e dal titolo, che può perdere il sottotitolo italiano:
+ * "The debut - v. o." e "The debut - la grande occasione".
+ */
+export function leggiBarberini(risposta) {
+  const elenco = (Array.isArray(risposta?.films) ? risposta.films : [])
+    .map((f) => ({ ...f, titolo: String(f?.title || '').replace(/\s+/g, ' ').trim() }))
+    .filter((f) => f.titolo);
+  const titoli = new Map();
+  const peso = (t) => etichetteTitolo(t).length;
+  for (const f of elenco) {
+    const attuale = titoli.get(f.tmdb_id);
+    if (f.tmdb_id && (!attuale || peso(f.titolo) < peso(attuale))) titoli.set(f.tmdb_id, f.titolo);
+  }
+  const cognome = (f) => chiaveTitolo(f.director).split(' ').at(-1); // "Jesse Eisenberg" e "J. EISENBERG"
+  const titoloComune = (f) => {
+    const titolo = titoli.get(f.tmdb_id) || f.titolo;
+    const chiave = chiaveTitolo(titolo);
+    const esteso = cognome(f) && elenco.find((g) => cognome(g) === cognome(f) && !inLinguaOriginale(g.titolo) && chiaveTitolo(g.titolo).startsWith(`${chiave} `));
+    return esteso ? esteso.titolo : titolo;
+  };
+
+  const film = [];
+  for (const f of elenco) {
+    const tags = unisciEtichette(etichetteTitolo(f.titolo), /lingua originale|original version/i.test(`${f.language} ${f.technologies}`) ? ['VO'] : [], /servito/i.test(f.technologies || '') ? ['CENA'] : []);
+    const proiezioni = [];
+    for (const p of f.film_occupations || []) {
+      const m = /^(\d{4}-\d{2}-\d{2})T(\d{2}:\d{2})/.exec(String(p?.start || '')); // già ora di Roma
+      if (!m) continue;
+      const sala = nomeSala(p.theater_name);
+      const link = /^https:\/\//.test(p.projection_url || '') ? p.projection_url : null;
+      proiezioni.push({ data: m[1], ora: m[2], sala, tags: unisciEtichette(tags, etichetteFormato(sala)), link });
+    }
+    if (!proiezioni.length) continue;
+    film.push({
+      titolo: titoloComune(f),
+      poster: /^https:\/\//.test(f.playbill_path || '') ? f.playbill_path : null,
+      link: f.film_url_for_cinema || 'https://cinemabarberini.it/',
+      proiezioni,
+    });
+  }
+  return film;
+}
+
+async function scaricaBarberini() {
+  let risposta;
+  try {
+    risposta = await fetchJson(BARBERINI_JSON);
+  } catch (err) {
+    return { film: [], avvisi: [`Barberini: ${err.message}`] };
+  }
+  const film = leggiBarberini(risposta);
+  return { film, avvisi: film.length ? [] : ['Barberini: nessuno spettacolo nel JSON del sito'] };
 }
 
 /* ============================ locandine, voti e date (TMDB + altre fonti) == */
@@ -1071,7 +1136,7 @@ export function titoliMigliori(elenchiDiFilm) {
   return migliori;
 }
 
-/** Identificativo del film, uguale nelle tre sale: collega cinema.json a schede.json. */
+/** Identificativo del film, uguale in tutte le sale: collega cinema.json a schede.json. */
 export const idFilm = (titolo, info) => (info?.esatto && info.id ? `tmdb-${info.id}` : chiaveTitolo(titolo));
 
 function titoloDaMostrare(raw, info, titoli) {
@@ -1295,6 +1360,7 @@ const SALE = [
   { key: 'porta', label: 'PORTA', cinema: 'UCI Cinemas Porta di Roma', scarica: (oggi) => scaricaPorta(oggi) },
   { key: 'troisi', label: 'TROISI', cinema: 'Cinema Troisi', scarica: (oggi) => scaricaTroisi(oggi) },
   { key: 'andromeda', label: 'ANDROMEDA', cinema: 'Multisala Andromeda', scarica: () => scaricaAndromeda() },
+  { key: 'barberini', label: 'BARBERINI', cinema: 'Cinema Barberini', scarica: () => scaricaBarberini() },
 ];
 
 async function main() {
@@ -1396,7 +1462,7 @@ async function main() {
     avvisi.push(`Schede film: ${err.message}`);
   }
 
-  // Il file che legge il widget: tutte e tre le sale in una sola richiesta.
+  // Il file che legge il widget: tutte le sale in una sola richiesta.
   const cinema = { updatedAt: stato.updatedAt, cinemas: perSala };
   await writeFile(join(DOCS, 'cinema.json'), `${JSON.stringify(cinema)}\n`, 'utf8');
   await writeFile(join(DOCS, 'status.json'), `${JSON.stringify(stato, null, 2)}\n`, 'utf8');

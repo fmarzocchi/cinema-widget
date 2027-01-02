@@ -1,6 +1,7 @@
-<!-- La pianta della sala: lo schermo curvo, le file di posti e uno rosso in prima fila, il tuo. -->
+<!-- Rimpicciolito perché Android mostra solo i 72 dp centrali. Un biglietto appena strappato: il pezzo rosso è quello che resta a te. -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="108dp" android:height="108dp" android:viewportWidth="108" android:viewportHeight="108">
-    <path android:strokeColor="#FFFFFF" android:strokeWidth="4.6" android:strokeLineCap="round" android:pathData="M34.5,36.5Q54,31.500 73.5,36.5" />
-    <path android:fillColor="#FFFFFF" android:pathData="M32.9,47.8a3.9,3.9 0,1 0,7.8 0a3.9,3.9 0,1 0,-7.8 0 M44.4,50.0a3.9,3.9 0,1 0,7.8 0a3.9,3.9 0,1 0,-7.8 0 M67.3,47.8a3.9,3.9 0,1 0,7.8 0a3.9,3.9 0,1 0,-7.8 0 M32.9,59.3a3.9,3.9 0,1 0,7.8 0a3.9,3.9 0,1 0,-7.8 0 M44.4,61.5a3.9,3.9 0,1 0,7.8 0a3.9,3.9 0,1 0,-7.8 0 M55.9,61.5a3.9,3.9 0,1 0,7.8 0a3.9,3.9 0,1 0,-7.8 0 M67.3,59.3a3.9,3.9 0,1 0,7.8 0a3.9,3.9 0,1 0,-7.8 0 M32.9,70.8a3.9,3.9 0,1 0,7.8 0a3.9,3.9 0,1 0,-7.8 0 M44.4,73.0a3.9,3.9 0,1 0,7.8 0a3.9,3.9 0,1 0,-7.8 0 M55.9,73.0a3.9,3.9 0,1 0,7.8 0a3.9,3.9 0,1 0,-7.8 0 M67.3,70.8a3.9,3.9 0,1 0,7.8 0a3.9,3.9 0,1 0,-7.8 0" />
-    <path android:fillColor="#E5202B" android:pathData="M55.9,50.0a3.9,3.9 0,1 0,7.8 0a3.9,3.9 0,1 0,-7.8 0" />
+    <group android:pivotX="54" android:pivotY="54" android:rotation="-24" android:scaleX="0.7" android:scaleY="0.7">
+        <path android:fillColor="#F4F4F2" android:pathData="M31,37H61.5V71H31A6,6 0,0 1,25 65V60.5A6.5,6.5 0,0 0,25 47.5V43A6,6 0,0 1,31 37Z" />
+        <path android:fillColor="#D71921" android:pathData="M66,37H77A6,6 0,0 1,83 43V47.5A6.5,6.5 0,0 0,83 60.5V65A6,6 0,0 1,77 71H66Z" />
+    </group>
 </vector>

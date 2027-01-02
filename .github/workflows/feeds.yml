@@ -33,7 +33,7 @@ jobs:
         run: npm ci
         continue-on-error: true
 
-      - name: Scarica la programmazione delle tre sale
+      - name: Scarica la programmazione delle sale
         env:
           TMDB_API_KEY: ${{ secrets.TMDB_API_KEY }}
           # Facoltativa: critica, pubblico e recensioni nelle schede dell'app.

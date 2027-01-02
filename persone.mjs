@@ -5,6 +5,7 @@
  * un file a persona, che l'app scarica solo quando si tocca il nome. Si rifà ogni 30 giorni.
  */
 
+import { readFileSync } from 'node:fs';
 import { mkdir, readdir, readFile, rm, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 
@@ -17,90 +18,15 @@ const MAX_OPERE = 100;
 
 const giorniDa = (iso) => (Date.now() - Date.parse(iso)) / 86400000;
 
-/** I reparti mostrati nella scheda del film, in quest'ordine. */
-const TROUPE = [
-  ['Regia', ['Director']],
-  ['Sceneggiatura', ['Screenplay', 'Writer', 'Co-Writer']],
-  ['Soggetto', ['Story', 'Novel', 'Book', 'Characters', 'Comic Book', 'Graphic Novel', 'Theatre Play', 'Short Story', 'Original Story']],
-  ['Fotografia', ['Director of Photography']],
-  ['Musiche', ['Original Music Composer', 'Music']],
-  ['Montaggio', ['Editor', 'Co-Editor']],
-  ['Scenografia', ['Production Design']],
-  ['Costumi', ['Costume Design', 'Costume Designer']],
-  ['Effetti visivi', ['Visual Effects Supervisor']],
-  ['Suono', ['Sound Designer', 'Supervising Sound Editor']],
-  ['Produzione', ['Producer']],
-];
-
-/** Tutti gli altri mestieri che possono comparire in una filmografia. */
-const MESTIERI = {
-  ...Object.fromEntries(TROUPE.flatMap(([nome, lavori]) => lavori.map((l) => [l, nome]))),
-  'Co-Director': 'Regia',
-  'Executive Producer': 'Produzione esecutiva',
-  'Co-Executive Producer': 'Produzione esecutiva',
-  'Co-Producer': 'Coproduzione',
-  'Associate Producer': 'Produzione associata',
-  'Line Producer': 'Produzione',
-  Creator: 'Ideazione',
-  Teleplay: 'Sceneggiatura',
-  Dialogue: 'Dialoghi',
-  Adaptation: 'Adattamento',
-  'Script Consultant': 'Consulenza alla sceneggiatura',
-  'Script Supervisor': 'Segreteria di edizione',
-  'First Assistant Director': 'Aiuto regia',
-  'Second Assistant Director': 'Aiuto regia',
-  'Assistant Director': 'Aiuto regia',
-  'Second Unit Director': 'Regia della seconda unità',
-  'Second Unit Director of Photography': 'Fotografia della seconda unità',
-  'Additional Photography': 'Fotografia aggiuntiva',
-  'Camera Operator': 'Operatore di ripresa',
-  Cinematography: 'Fotografia',
-  'Additional Music': 'Musiche aggiuntive',
-  'Main Title Theme Composer': 'Tema musicale',
-  Songs: 'Canzoni',
-  Conductor: 'Direzione d’orchestra',
-  Orchestrator: 'Orchestrazione',
-  'Music Producer': 'Produzione musicale',
-  'Music Supervisor': 'Supervisione musicale',
-  'Additional Editing': 'Montaggio aggiuntivo',
-  'Additional Editor': 'Montaggio aggiuntivo',
-  'Assistant Editor': 'Assistente al montaggio',
-  'Supervising Editor': 'Supervisione al montaggio',
-  'Art Direction': 'Direzione artistica',
-  'Supervising Art Director': 'Direzione artistica',
-  'Assistant Art Director': 'Direzione artistica',
-  'Set Decoration': 'Arredamento',
-  'Visual Effects': 'Effetti visivi',
-  'Visual Effects Producer': 'Effetti visivi',
-  'Special Effects Supervisor': 'Effetti speciali',
-  'Sound Editor': 'Montaggio del suono',
-  'Sound Re-Recording Mixer': 'Missaggio del suono',
-  'Makeup Artist': 'Trucco',
-  Hairstylist: 'Acconciature',
-  Stunts: 'Controfigura',
-  'Stunt Coordinator': 'Coordinamento degli stunt',
-  Choreographer: 'Coreografie',
-  Casting: 'Casting',
-  Animation: 'Animazione',
-  'Storyboard Artist': 'Storyboard',
-  Thanks: null,
-  'Special Thanks': null,
-  'In Memory Of': null,
-};
-
-const REPARTI = {
-  Directing: 'Regia (reparto)',
-  Writing: 'Scrittura',
-  Production: 'Produzione',
-  Camera: 'Fotografia (reparto)',
-  Editing: 'Montaggio (reparto)',
-  Sound: 'Suono',
-  Art: 'Scenografia (reparto)',
-  'Costume & Make-Up': 'Costumi e trucco',
-  'Visual Effects': 'Effetti visivi',
-  Lighting: 'Luci',
-  Crew: 'Troupe',
-};
+/**
+ * I mestieri in italiano, in un file solo per questo script e per l'app: "troupe" sono i reparti della
+ * scheda del film, nell'ordine in cui si mostrano; "mestieri" gli altri lavori di una filmografia (null: da
+ * non mostrare); "reparti" il ripiego per i lavori non elencati.
+ */
+const { troupe: TROUPE, mestieri, reparti: REPARTI } = JSON.parse(
+  readFileSync(new URL('./android/app/src/main/assets/mestieri.json', import.meta.url), 'utf8'),
+);
+const MESTIERI = { ...Object.fromEntries(TROUPE.flatMap(([nome, lavori]) => lavori.map((l) => [l, nome]))), ...mestieri };
 
 const mestiere = (c) => (c.job in MESTIERI ? MESTIERI[c.job] : REPARTI[c.department] || null);
 

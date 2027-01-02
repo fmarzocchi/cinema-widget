@@ -1,5 +1,6 @@
 package it.fmarzocchi.cinemaroma
 
+import android.content.ClipboardManager
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
@@ -34,6 +35,7 @@ import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
@@ -43,6 +45,7 @@ import androidx.compose.ui.unit.sp
 import coil.compose.AsyncImage
 import kotlinx.coroutines.CancellationException
 import java.time.LocalDate
+import java.time.LocalDateTime
 import java.time.Period
 import java.time.format.DateTimeFormatter
 import java.util.Locale
@@ -119,21 +122,21 @@ internal fun Opera.descrizione(): String = ruoli.joinToString(", ") {
     if (it != RECITAZIONE) it.lowercase(Locale.ITALY) else if (personaggio != null) "nel ruolo di $personaggio" else "recitazione"
 }.replaceFirstChar { it.uppercase() }
 
-/** La filmografia di chi ha lavorato a un film. Le opere ora in sala si toccano e aprono la loro scheda. */
+/** La filmografia di una persona. Ogni opera si tocca e apre la sua scheda; quelle ora in sala hanno anche i biglietti. */
 @Composable
-internal fun PaginaPersona(id: String, nome: String, foto: String?, programma: Programma, oggi: LocalDate, condivisa: Modifier, apriFilm: (Film) -> Unit, chiudi: () -> Unit) {
+internal fun PaginaPersona(id: String, nome: String, foto: String?, programma: Programma, oggi: LocalDate, condivisa: Modifier, copertina: @Composable (String) -> Modifier, apriOpera: (Opera, String) -> Unit, chiudi: () -> Unit) {
     val contesto = LocalContext.current
-    var carriera by remember { mutableStateOf(Archivio.inMemoria(id)) }
-    var errore by remember { mutableStateOf(false) }
+    var carriera by remember { mutableStateOf(Archivio.personaInMemoria(id)) }
+    var errore by remember { mutableStateOf<Exception?>(null) }
     var tentativo by remember { mutableIntStateOf(0) }
     LaunchedEffect(tentativo) {
-        errore = false
+        errore = null
         if (carriera == null) try {
-            carriera = Archivio.persona(contesto, id)
+            carriera = Archivio.persona(contesto, id, id in programma.persone)
         } catch (e: CancellationException) {
             throw e
-        } catch (_: Exception) {
-            errore = true
+        } catch (e: Exception) {
+            errore = e
         }
     }
     val c = carriera
@@ -159,25 +162,14 @@ internal fun PaginaPersona(id: String, nome: String, foto: String?, programma: P
                     }
                 }
             }
-            if (c == null) item(key = "attesa") {
-                if (errore) Column(Modifier.padding(20.dp, 28.dp)) {
-                    Corpo("Non riesco a scaricare le opere. Controlla la connessione.", 15.sp)
-                    Pillola("Riprova", true) { tentativo++ }
-                } else {
-                    val luce by respiro()
-                    Column(Modifier.padding(20.dp, 28.dp).graphicsLayer { alpha = luce }, Arrangement.spacedBy(12.dp)) {
-                        repeat(5) { Box(Modifier.fillMaxWidth().height(72.dp).clip(RoundedCornerShape(12.dp)).background(Tasto)) }
-                    }
-                }
-                return@item
-            }
+            if (c == null) item(key = "attesa") { Attesa(errore) { tentativo++ } }
             if (c != null && c.opere.isEmpty()) item(key = "nulla") { Corpo("Nessun'altra opera trovata.", 15.sp, Tenue, Modifier.padding(20.dp, 28.dp)) }
             if (note.size >= 4) item(key = "note") {
                 Column(Modifier.cascata(ingresso, 1).padding(top = 26.dp)) {
                     Titolo("Le più note", 19.sp, Modifier.padding(horizontal = 20.dp).semantics { heading() })
                     Row(Modifier.padding(top = 12.dp).horizontalScroll(rememberScrollState()).padding(horizontal = 20.dp), Arrangement.spacedBy(8.dp)) {
-                        for (o in note) Column(Modifier.width(100.dp).then(inSala[o.id]?.let { f -> Modifier.premi("Apri la scheda") { apriFilm(f) } } ?: Modifier)) {
-                            AsyncImage(o.locandina, null, Modifier.size(100.dp, 150.dp).clip(RoundedCornerShape(10.dp)).background(Tasto), contentScale = ContentScale.Crop)
+                        for (o in note) Column(Modifier.width(100.dp).premi("Apri la scheda") { apriOpera(o, "note") }) {
+                            AsyncImage(o.locandina, null, Modifier.size(100.dp, 150.dp).then(copertina("note/${o.id}")).clip(RoundedCornerShape(10.dp)).background(Tasto), contentScale = ContentScale.Crop)
                             Corpo(o.titolo, 13.sp, Color.White, Modifier.padding(top = 6.dp), righe = 1)
                             Corpo(o.descrizione(), 12.sp, Tenue, righe = 2)
                         }
@@ -200,11 +192,11 @@ internal fun PaginaPersona(id: String, nome: String, foto: String?, programma: P
                 val film = inSala[o.id]
                 Row(
                     Modifier.animateItem().cascata(ingresso, 4).fillMaxWidth().semantics(mergeDescendants = true) {}
-                        .then(if (film != null) Modifier.premi("Apri la scheda") { apriFilm(film) } else Modifier)
+                        .premi("Apri la scheda") { apriOpera(o, "opere") }
                         .padding(horizontal = 20.dp, vertical = 7.dp),
                     Arrangement.spacedBy(14.dp), Alignment.CenterVertically,
                 ) {
-                    AsyncImage(o.locandina, null, Modifier.size(48.dp, 72.dp).clip(RoundedCornerShape(7.dp)).background(Tasto), contentScale = ContentScale.Crop)
+                    AsyncImage(o.locandina, null, Modifier.size(48.dp, 72.dp).then(copertina("opere/${o.id}")).clip(RoundedCornerShape(7.dp)).background(Tasto), contentScale = ContentScale.Crop)
                     Column(Modifier.weight(1f)) {
                         Titolo(o.titolo, 17.sp, righe = 2)
                         Corpo(o.descrizione(), 13.sp, Tenue, righe = 2)
@@ -219,9 +211,74 @@ internal fun PaginaPersona(id: String, nome: String, foto: String?, programma: P
                     }
                 }
             }
-            item(key = "fine") { Spacer(Modifier.height(24.dp)) }
+            item(key = "fine") { Corpo("Dati di TMDB", 12.sp, Tenue, Modifier.padding(20.dp, 24.dp)) }
         }
         Indietro(Modifier, chiudi)
+    }
+}
+
+/** Un film o una serie fuori programmazione: subito titolo e locandina, il resto appena arriva da TMDB. */
+@Composable
+internal fun PaginaOpera(id: String, titolo: String, locandina: String?, programma: Programma, adesso: LocalDateTime, condivisa: Modifier, volto: @Composable (String) -> Modifier, apriPersona: (Persona) -> Unit, chiudi: () -> Unit) {
+    val contesto = LocalContext.current
+    var opera by remember { mutableStateOf(Archivio.operaInMemoria(id)) }
+    var errore by remember { mutableStateOf<Exception?>(null) }
+    var tentativo by remember { mutableIntStateOf(0) }
+    LaunchedEffect(tentativo) {
+        errore = null
+        if (opera == null) try {
+            opera = Archivio.opera(contesto, id)
+        } catch (e: CancellationException) {
+            throw e
+        } catch (e: Exception) {
+            errore = e
+        }
+    }
+    val o = opera
+    PaginaScheda(
+        programma, o?.first ?: Film(id, titolo, locandina, null, emptyMap(), null, emptyMap(), emptyMap(), Int.MAX_VALUE, Int.MAX_VALUE), null, adesso, condivisa,
+        volto = volto, apriPersona = apriPersona, scheda = o?.second, sotto = if (o != null) null else ({ Attesa(errore) { tentativo++ } }), chiudi = chiudi,
+    )
+}
+
+/** Il posto di quel che sta arrivando; se non arriva dice perché, e se manca la chiave di TMDB la chiede. */
+@Composable
+private fun Attesa(errore: Exception?, riprova: () -> Unit) = when (errore) {
+    null -> {
+        val luce by respiro()
+        Column(Modifier.padding(20.dp, 28.dp).graphicsLayer { alpha = luce }, Arrangement.spacedBy(12.dp)) {
+            repeat(4) { Box(Modifier.fillMaxWidth().height(72.dp).clip(RoundedCornerShape(12.dp)).background(Tasto)) }
+        }
+    }
+    is SenzaChiave -> ChiediChiave(errore.rifiutata, riprova)
+    else -> Column(Modifier.padding(20.dp, 28.dp)) {
+        Corpo(if (errore is Archivio.Rifiuto && errore.codice == 404) "TMDB non ha questa scheda." else "Non riesco a scaricare i dati. Controlla la connessione.", 15.sp)
+        Pillola("Riprova", true, riprova)
+    }
+}
+
+@Composable
+private fun ChiediChiave(rifiutata: Boolean, fatto: () -> Unit) {
+    val contesto = LocalContext.current
+    val sistema = LocalUriHandler.current
+    var avviso by remember { mutableStateOf(if (rifiutata) "TMDB non accetta la chiave salvata. Copiala di nuovo." else null) }
+    Column(Modifier.padding(horizontal = 20.dp, vertical = 24.dp).fillMaxWidth().clip(RoundedCornerShape(14.dp)).background(Carta).padding(16.dp)) {
+        Titolo("Collega TMDB", 22.sp, Modifier.semantics { heading() })
+        Corpo("Serve una volta sola, per aprire film e persone fuori dalle sale.", 15.sp, modifier = Modifier.padding(top = 6.dp))
+        Corpo("1. Apri TMDB e copia la chiave API.\n2. Torna qui e tocca Incolla.", 15.sp, Color.White, Modifier.padding(top = 10.dp))
+        Row(Modifier.padding(top = 10.dp), Arrangement.spacedBy(8.dp)) {
+            Pillola("Apri TMDB", false) {
+                runCatching { sistema.openUri("https://www.themoviedb.org/settings/api") }.onFailure { avviso = "Nessuna app per aprire il link." }
+            }
+            Pillola("Incolla", true) {
+                val appunti = contesto.getSystemService(ClipboardManager::class.java)
+                val chiave = Tmdb.valida(appunti?.primaryClip?.takeIf { it.itemCount > 0 }?.getItemAt(0)?.coerceToText(contesto)?.toString().orEmpty())
+                if (chiave == null) avviso = "Quello che hai copiato non sembra una chiave TMDB."
+                else { Tmdb.salva(contesto, chiave); fatto() }
+            }
+        }
+        avviso?.let { Corpo(it, 14.sp, Rosso, Modifier.padding(top = 6.dp)) }
+        Corpo("La chiave resta solo su questo telefono.", 12.sp, Tenue, Modifier.padding(top = 8.dp))
     }
 }
 
