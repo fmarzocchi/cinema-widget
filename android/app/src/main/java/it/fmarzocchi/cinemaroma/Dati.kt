@@ -95,6 +95,14 @@ data class Programma(
             .flatMap { f -> f.spettacoli.keys.filter { f.futuri(it, adesso).isNotEmpty() } }
             .distinct().sorted()
 
+    /**
+     * La pagina UCI di quel giorno, quando per Porta di Roma i dati non hanno nemmeno un orario:
+     * se UCI non risponde arrivano solo gli orari di oggi, e un giorno vuoto non vuol dire senza film.
+     */
+    fun sitoUci(sala: Sala, giorno: LocalDate): String? =
+        if (sala != Sala.PORTA || sale[sala].orEmpty().any { !it.spettacoli[giorno].isNullOrEmpty() }) null
+        else "https://ucicinemas.it/cinema/uci-cinemas-porta-di-roma-roma?day=$giorno"
+
     fun elenco(sala: Sala, giorno: LocalDate, ordine: Ordine, adesso: LocalDateTime): List<Film> {
         val perVoto = compareByDescending<Film> { it.voto ?: -1.0 }
         val perUscita = compareByDescending<Film> { it.uscita ?: LocalDate.MIN }

@@ -190,6 +190,7 @@ fun PaginaElenco(
     val oggi = adesso.toLocalDate()
     val giorni = programma?.giorni(adesso).orEmpty()
     val scelto = giorno?.takeIf { it in giorni } ?: giorni.firstOrNull()
+    val collegamenti = collegamenti()
     val ambito = rememberCoroutineScope()
     val tatto = LocalHapticFeedback.current
     val ingresso = rememberCascata(programma != null, salta = true)
@@ -240,6 +241,13 @@ fun PaginaElenco(
                     if (film.isEmpty()) item("vuoto", intera) {
                         val primo = programma.giorni(adesso, listOf(sala)).firstOrNull()
                         Column(Modifier.animateItem().padding(horizontal = 4.dp, vertical = 28.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                            val uci = scelto?.let { programma.sitoUci(sala, it) }
+                            if (uci != null) {
+                                Titolo("Gli orari di ${nomeGiorno(scelto, oggi).lowercase()} sono sul sito UCI", 22.sp)
+                                Pillola("Apri gli orari", true) { collegamenti.openUri(uci) }
+                                primo?.let { Pillola("Vai a ${nomeGiorno(it, oggi).lowercase()}", false) { scegliGiorno(it) } }
+                                return@Column
+                            }
                             Titolo(if (primo == null) "Nessuno spettacolo in programma" else "Qui non c'è niente in questo giorno", 22.sp)
                             primo?.let { Pillola("Vai a ${nomeGiorno(it, oggi).lowercase()}", true) { scegliGiorno(it) } }
                         }
@@ -427,16 +435,14 @@ private fun Trailer(apri: () -> Unit) = Row(
 private val NOMI_VOTI = listOf("letterboxd" to "Letterboxd", "imdb" to "IMDb", "metacritic" to "Metacritic", "mubi" to "MUBI", "tmdb" to "TMDB")
 
 @OptIn(ExperimentalLayoutApi::class)
+/** Senza browser openUri lancia un'eccezione: meglio un avviso che la chiusura dell'app. */
 @Composable
-fun PaginaScheda(programma: Programma, film: Film, giornoIniziale: LocalDate?, adesso: LocalDateTime, condivisa: Modifier = Modifier, subito: Boolean = false, volto: @Composable (String) -> Modifier = { Modifier }, apriPersona: (Persona) -> Unit = {},
-    scheda: Scheda? = programma.schede[film.id], sotto: (@Composable () -> Unit)? = null, chiudi: () -> Unit,
-) {
+private fun collegamenti(): UriHandler {
     val contesto = LocalContext.current
     val sistema = LocalUriHandler.current
-    val collegamenti = remember(sistema) {
+    return remember(sistema) {
         object : UriHandler {
             override fun openUri(uri: String) {
-                // Senza browser openUri lancia un'eccezione: meglio un avviso che la chiusura dell'app.
                 try {
                     sistema.openUri(uri)
                 } catch (_: IllegalArgumentException) {
@@ -447,6 +453,13 @@ fun PaginaScheda(programma: Programma, film: Film, giornoIniziale: LocalDate?, a
             }
         }
     }
+}
+
+@Composable
+fun PaginaScheda(programma: Programma, film: Film, giornoIniziale: LocalDate?, adesso: LocalDateTime, condivisa: Modifier = Modifier, subito: Boolean = false, volto: @Composable (String) -> Modifier = { Modifier }, apriPersona: (Persona) -> Unit = {},
+    scheda: Scheda? = programma.schede[film.id], sotto: (@Composable () -> Unit)? = null, chiudi: () -> Unit,
+) {
+    val collegamenti = collegamenti()
     val scorri = rememberScrollState()
     val ingresso = rememberCascata(pronta = true, salta = subito)
     val oggi = adesso.toLocalDate()
@@ -510,10 +523,12 @@ fun PaginaScheda(programma: Programma, film: Film, giornoIniziale: LocalDate?, a
                     ) { g -> Column(Modifier.fillMaxWidth()) {
                     for (sala in Sala.entries) {
                         val spettacoli = programma.film(film.id, sala)?.futuri(g, adesso).orEmpty()
-                        if (spettacoli.isEmpty()) continue
+                        val uci = if (spettacoli.isEmpty() && programma.film(film.id, sala) != null) programma.sitoUci(sala, g) else null
+                        if (spettacoli.isEmpty() && uci == null) continue
                         Row(Modifier.padding(start = 20.dp, end = 20.dp, top = 10.dp)) {
                             Box(Modifier.width(100.dp).heightIn(min = 44.dp), contentAlignment = Alignment.CenterStart) { Corpo(sala.nome, colore = Tenue) }
                             FlowRow(Modifier.weight(1f), Arrangement.spacedBy(6.dp), Arrangement.spacedBy(6.dp)) {
+                                uci?.let { Pillola("Vedi sul sito UCI", false) { collegamenti.openUri(it) } }
                                 for (s in spettacoli) Box(
                                     Modifier.height(44.dp).premi("Compra il biglietto", attivo = s.link != null) { s.link?.let(collegamenti::openUri) }
                                         .clip(RoundedCornerShape(10.dp)).background(Tasto)
